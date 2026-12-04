@@ -176,14 +176,14 @@ ably channels publish my-channel "hello" --url http://localhost:8081
 For the data plane, the first source that supplies routing wins:
 
 ```
---url  >  ABLY_URL  >  ABLY_ENDPOINT  >  profile  >  SDK default
+--url  >  --endpoint  >  ABLY_URL  >  ABLY_ENDPOINT  >  profile  >  SDK default
 ```
 
 `--port`, `--tls-port` and `--tls` are applied on top of whichever source won, so they can override a single field — `--url http://localhost:8081 --port 1234` targets `localhost:1234`.
 
-`ABLY_ENDPOINT` predates the URL forms and sets the **host only**, keeping the port and TLS setting from the profile. Prefer `ABLY_URL` unless you specifically want that behaviour.
+`--endpoint` (alias `--host`) sets the SDK's endpoint (a routing policy ID such as `main`, `nonprod:<id>`, or a hostname) and uses the SDK's default port with TLS, so it ignores a local profile's port and TLS setting. `ABLY_ENDPOINT` predates it and sets the **endpoint only**, keeping the port and TLS setting from the profile. Prefer `--url` / `ABLY_URL` for a local server, since it needs all three.
 
-`--url`, `--port`, `--tls-port` and `--tls` are hidden from `--help` by default; set `ABLY_SHOW_DEV_FLAGS=true` to show them.
+`--url` and `--endpoint` appear in `--help`. `--port`, `--tls-port` and `--tls` are hidden by default; set `ABLY_SHOW_DEV_FLAGS=true` to show them.
 
 ---
 
