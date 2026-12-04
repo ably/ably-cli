@@ -850,12 +850,14 @@ export abstract class AblyBaseCommand extends InteractiveBaseCommand {
 
   /**
    * Resolve host, port and TLS for the data plane from the first source that
-   * supplies them: `--url`, `ABLY_URL`, `ABLY_ENDPOINT`, then the account
-   * profile. The individual `--port`/`--tls-port`/`--tls` flags are applied by
-   * the caller on top, so they can override a single field.
+   * supplies them: `--url`, `--endpoint`, `ABLY_URL`, `ABLY_ENDPOINT`, then the
+   * account profile. Flags beat environment variables. The individual
+   * `--port`/`--tls-port`/`--tls` flags are applied by the caller on top, so
+   * they can override a single field.
    *
-   * `ABLY_ENDPOINT` names a host only and predates the URL forms, so it keeps
-   * the profile's port and TLS rather than resetting them.
+   * `--endpoint` and `ABLY_ENDPOINT` name a different server, so they start
+   * from the SDK's default port and TLS rather than inheriting a profile's
+   * (e.g. a local profile's `localhost:8081` without TLS).
    */
   private resolveDataPlaneRouting(
     flags: BaseFlags,
@@ -864,21 +866,19 @@ export abstract class AblyBaseCommand extends InteractiveBaseCommand {
       return this.routingFromUrl(flags.url, "--url", flags);
     }
 
+    if (flags.endpoint) {
+      return { endpoint: flags.endpoint };
+    }
+
     if (process.env.ABLY_URL) {
       return this.routingFromUrl(process.env.ABLY_URL, "ABLY_URL", flags);
     }
 
-    const profile = this.configManager.getDataPlane();
-
     if (process.env.ABLY_ENDPOINT) {
-      return {
-        endpoint: process.env.ABLY_ENDPOINT,
-        port: profile?.port,
-        tls: profile?.tls,
-      };
+      return { endpoint: process.env.ABLY_ENDPOINT };
     }
 
-    return profile;
+    return this.configManager.getDataPlane();
   }
 
   /** Parse a routing URL, failing the command with the source named. */
@@ -1286,10 +1286,12 @@ export abstract class AblyBaseCommand extends InteractiveBaseCommand {
       }
     }
 
-    // Data plane routing: --url → ABLY_URL → ABLY_ENDPOINT → account config,
-    // with the individual --port/--tls-port/--tls flags overriding single
-    // fields on top. The URL forms set host, port and TLS together, which is
-    // what a local server needs; ABLY_ENDPOINT is host-only and predates them.
+    // Data plane routing: --url → --endpoint → ABLY_URL → ABLY_ENDPOINT →
+    // account config, with the individual --port/--tls-port/--tls flags
+    // overriding single fields on top. The URL forms set host, port and TLS
+    // together, which is what a local server needs; --endpoint and
+    // ABLY_ENDPOINT set only the SDK's endpoint, leaving port and TLS at the
+    // SDK defaults.
     const dataPlane = this.resolveDataPlaneRouting(flags);
 
     if (dataPlane?.endpoint) {

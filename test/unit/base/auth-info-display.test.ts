@@ -279,11 +279,12 @@ describe("Auth Info Display", function () {
           tls: false,
         });
 
-        // Port and TLS still come from the profile, so the displayed URL is
-        // the combination traffic will actually use.
+        // The profile's port and TLS don't carry over to another server, so
+        // traffic (and the displayed URL) uses the SDK's defaults.
         expect(await usingLine()).toContain(
-          "Endpoint=http://other.example.com:8081",
+          "Endpoint=https://other.example.com",
         );
+        expect(await usingLine()).not.toContain(":8081");
       });
 
       it("shows the endpoint from --url", async function () {
