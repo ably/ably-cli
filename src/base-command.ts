@@ -545,67 +545,49 @@ export abstract class AblyBaseCommand extends InteractiveBaseCommand {
         return client;
       }
 
-      // Wait for the connection to be established or fail
+      // Wait for the connection to be established or fail. The SDK owns the
+      // timing: an attempt that gets no response within its
+      // realtimeRequestTimeout (and any fallback hosts) ends in "disconnected"
+      // with a reason, so there's no separate CLI timer to fall out of step.
       return await new Promise((resolve, reject) => {
-        // Add timeout for connection attempt (especially important for E2E tests with fake credentials)
-        const connectionTimeout = setTimeout(() => {
-          client.connection.off(); // Remove event listeners
-          reject(
-            Object.assign(new Error("Connection timeout after 3 seconds"), {
-              code: 80003,
-            }),
-          );
-        }, 3000); // 3 second timeout
-
-        client.connection.once("connected", () => {
-          clearTimeout(connectionTimeout);
-          // Use logCliEvent for connection success if verbose
-          this.logCliEvent(
-            flags,
-            "realtimeClient",
-            "connection",
-            "Successfully connected to Ably Realtime.",
-          );
-          resolve(client);
-        });
-
-        client.connection.once("failed", (stateChange) => {
-          clearTimeout(connectionTimeout);
-          // Handle authentication errors specifically
-          if (stateChange.reason && stateChange.reason.code === 40_100) {
-            // Unauthorized
-            if (clientOptions.key) {
-              // Check the original options object
-              void this.handleInvalidKey(flags);
-              reject(
-                Object.assign(
-                  new Error(
-                    "Invalid API key. Ensure you have a valid key configured.",
-                  ),
-                  {
-                    code: stateChange.reason.code,
-                    statusCode: stateChange.reason.statusCode,
-                  },
-                ),
+        const onStateChange = (stateChange: Ably.ConnectionStateChange) => {
+          switch (stateChange.current) {
+            case "connected": {
+              client.connection.off(onStateChange);
+              this.logCliEvent(
+                flags,
+                "realtimeClient",
+                "connection",
+                "Successfully connected to Ably Realtime.",
               );
-            } else {
-              reject(
-                Object.assign(
-                  new Error(
-                    "Invalid token. Please provide a valid Ably Token or JWT.",
-                  ),
-                  {
-                    code: stateChange.reason.code,
-                    statusCode: stateChange.reason.statusCode,
-                  },
-                ),
-              );
+              resolve(client);
+              break;
             }
-          } else {
-            const reason = stateChange.reason;
-            reject(reason || new Error("Connection failed"));
+
+            case "failed": {
+              client.connection.off(onStateChange);
+              reject(
+                this.connectionFailureError(stateChange, clientOptions, flags),
+              );
+              break;
+            }
+
+            // The SDK would keep retrying from here, but a CLI command
+            // should report the failure rather than wait out its retries.
+            case "disconnected":
+            case "suspended": {
+              client.connection.off(onStateChange);
+              client.close();
+              reject(
+                stateChange.reason ||
+                  new Error(`Connection ${stateChange.current}`),
+              );
+              break;
+            }
           }
-        });
+        };
+
+        client.connection.on(onStateChange);
       });
     } catch (error: unknown) {
       // Handle any synchronous errors when creating the client
@@ -621,6 +603,33 @@ export abstract class AblyBaseCommand extends InteractiveBaseCommand {
       // Re-throw the error
       throw error;
     }
+  }
+
+  /**
+   * Turn a "failed" connection state change into the error the command
+   * reports, with friendlier messages for invalid credentials.
+   */
+  private connectionFailureError(
+    stateChange: Ably.ConnectionStateChange,
+    clientOptions: Ably.ClientOptions,
+    flags: BaseFlags,
+  ): Error {
+    const reason = stateChange.reason;
+    if (reason?.code !== 40_100) {
+      return reason || new Error("Connection failed");
+    }
+
+    if (clientOptions.key) {
+      void this.handleInvalidKey(flags);
+    }
+
+    const message = clientOptions.key
+      ? "Invalid API key. Ensure you have a valid key configured."
+      : "Invalid token. Please provide a valid Ably Token or JWT.";
+    return Object.assign(new Error(message), {
+      code: reason.code,
+      statusCode: reason.statusCode,
+    });
   }
 
   /**
