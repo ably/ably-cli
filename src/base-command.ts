@@ -545,67 +545,49 @@ export abstract class AblyBaseCommand extends InteractiveBaseCommand {
         return client;
       }
 
-      // Wait for the connection to be established or fail
+      // Wait for the connection to be established or fail. The SDK owns the
+      // timing: an attempt that gets no response within its
+      // realtimeRequestTimeout (and any fallback hosts) ends in "disconnected"
+      // with a reason, so there's no separate CLI timer to fall out of step.
       return await new Promise((resolve, reject) => {
-        // Add timeout for connection attempt (especially important for E2E tests with fake credentials)
-        const connectionTimeout = setTimeout(() => {
-          client.connection.off(); // Remove event listeners
-          reject(
-            Object.assign(new Error("Connection timeout after 3 seconds"), {
-              code: 80003,
-            }),
-          );
-        }, 3000); // 3 second timeout
-
-        client.connection.once("connected", () => {
-          clearTimeout(connectionTimeout);
-          // Use logCliEvent for connection success if verbose
-          this.logCliEvent(
-            flags,
-            "realtimeClient",
-            "connection",
-            "Successfully connected to Ably Realtime.",
-          );
-          resolve(client);
-        });
-
-        client.connection.once("failed", (stateChange) => {
-          clearTimeout(connectionTimeout);
-          // Handle authentication errors specifically
-          if (stateChange.reason && stateChange.reason.code === 40_100) {
-            // Unauthorized
-            if (clientOptions.key) {
-              // Check the original options object
-              void this.handleInvalidKey(flags);
-              reject(
-                Object.assign(
-                  new Error(
-                    "Invalid API key. Ensure you have a valid key configured.",
-                  ),
-                  {
-                    code: stateChange.reason.code,
-                    statusCode: stateChange.reason.statusCode,
-                  },
-                ),
+        const onStateChange = (stateChange: Ably.ConnectionStateChange) => {
+          switch (stateChange.current) {
+            case "connected": {
+              client.connection.off(onStateChange);
+              this.logCliEvent(
+                flags,
+                "realtimeClient",
+                "connection",
+                "Successfully connected to Ably Realtime.",
               );
-            } else {
-              reject(
-                Object.assign(
-                  new Error(
-                    "Invalid token. Please provide a valid Ably Token or JWT.",
-                  ),
-                  {
-                    code: stateChange.reason.code,
-                    statusCode: stateChange.reason.statusCode,
-                  },
-                ),
-              );
+              resolve(client);
+              break;
             }
-          } else {
-            const reason = stateChange.reason;
-            reject(reason || new Error("Connection failed"));
+
+            case "failed": {
+              client.connection.off(onStateChange);
+              reject(
+                this.connectionFailureError(stateChange, clientOptions, flags),
+              );
+              break;
+            }
+
+            // The SDK would keep retrying from here, but a CLI command
+            // should report the failure rather than wait out its retries.
+            case "disconnected":
+            case "suspended": {
+              client.connection.off(onStateChange);
+              client.close();
+              reject(
+                stateChange.reason ||
+                  new Error(`Connection ${stateChange.current}`),
+              );
+              break;
+            }
           }
-        });
+        };
+
+        client.connection.on(onStateChange);
       });
     } catch (error: unknown) {
       // Handle any synchronous errors when creating the client
@@ -621,6 +603,33 @@ export abstract class AblyBaseCommand extends InteractiveBaseCommand {
       // Re-throw the error
       throw error;
     }
+  }
+
+  /**
+   * Turn a "failed" connection state change into the error the command
+   * reports, with friendlier messages for invalid credentials.
+   */
+  private connectionFailureError(
+    stateChange: Ably.ConnectionStateChange,
+    clientOptions: Ably.ClientOptions,
+    flags: BaseFlags,
+  ): Error {
+    const reason = stateChange.reason;
+    if (reason?.code !== 40_100) {
+      return reason || new Error("Connection failed");
+    }
+
+    if (clientOptions.key) {
+      void this.handleInvalidKey(flags);
+    }
+
+    const message = clientOptions.key
+      ? "Invalid API key. Ensure you have a valid key configured."
+      : "Invalid token. Please provide a valid Ably Token or JWT.";
+    return Object.assign(new Error(message), {
+      code: reason.code,
+      statusCode: reason.statusCode,
+    });
   }
 
   /**
@@ -820,18 +829,25 @@ export abstract class AblyBaseCommand extends InteractiveBaseCommand {
 
   /**
    * Resolve host, port and TLS for the data plane from the first source that
-   * supplies them: `--url`, `ABLY_URL`, `ABLY_ENDPOINT`, then the account
-   * profile. The individual `--port`/`--tls-port`/`--tls` flags are applied by
-   * the caller on top, so they can override a single field.
+   * supplies them: `--url`, `--endpoint`, `ABLY_URL`, `ABLY_ENDPOINT`, then the
+   * account profile. Flags beat environment variables. The individual
+   * `--port`/`--tls-port`/`--tls` flags are applied by the caller on top, so
+   * they can override a single field.
    *
-   * `ABLY_ENDPOINT` names a host only and predates the URL forms, so it keeps
-   * the profile's port and TLS rather than resetting them.
+   * `--endpoint` names a different server, so it starts from the SDK's
+   * default port and TLS rather than inheriting a profile's (e.g. a local
+   * profile's `localhost:8081` without TLS). `ABLY_ENDPOINT` predates it and
+   * keeps the profile's port and TLS, as it always has.
    */
   private resolveDataPlaneRouting(
     flags: BaseFlags,
   ): DataPlaneConfig | undefined {
     if (flags.url) {
       return this.routingFromUrl(flags.url, "--url", flags);
+    }
+
+    if (flags.endpoint) {
+      return { endpoint: flags.endpoint };
     }
 
     if (process.env.ABLY_URL) {
@@ -1256,10 +1272,11 @@ export abstract class AblyBaseCommand extends InteractiveBaseCommand {
       }
     }
 
-    // Data plane routing: --url → ABLY_URL → ABLY_ENDPOINT → account config,
-    // with the individual --port/--tls-port/--tls flags overriding single
-    // fields on top. The URL forms set host, port and TLS together, which is
-    // what a local server needs; ABLY_ENDPOINT is host-only and predates them.
+    // Data plane routing: --url → --endpoint → ABLY_URL → ABLY_ENDPOINT →
+    // account config, with the individual --port/--tls-port/--tls flags
+    // overriding single fields on top. The URL forms set host, port and TLS
+    // together, which is what a local server needs; --endpoint sets only the
+    // SDK's endpoint, leaving port and TLS at the SDK defaults.
     const dataPlane = this.resolveDataPlaneRouting(flags);
 
     if (dataPlane?.endpoint) {
