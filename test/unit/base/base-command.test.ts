@@ -16,6 +16,11 @@ import {
 import { InteractiveHelper } from "../../../src/services/interactive-helper.js";
 import { BaseFlags } from "../../../src/types/cli.js";
 import { Command, Config } from "@oclif/core";
+import type * as Ably from "@ably/pubsub-server";
+import {
+  getMockAblyRealtime,
+  resetMockAblyRealtime,
+} from "../../helpers/mock-ably-realtime.js";
 
 // Create a testable implementation of the abstract AblyBaseCommand
 class TestCommand extends AblyBaseCommand {
@@ -84,6 +89,20 @@ class TestCommand extends AblyBaseCommand {
 
   public testGetClientOptions(flags: BaseFlags): Record<string, unknown> {
     return this.getClientOptions(flags);
+  }
+
+  public testWaitForRealtimeConnection(
+    client: Ably.PubSubRealtimeClient,
+    clientOptions?: Ably.ClientOptions,
+  ): Promise<Ably.PubSubRealtimeClient> {
+    return this.waitForRealtimeConnection(client, {}, clientOptions);
+  }
+
+  // Capture warnings rather than writing them to stderr
+  public warnings: string[] = [];
+
+  protected override logWarning(message: string): void {
+    this.warnings.push(message);
   }
 
   async run(): Promise<void> {
@@ -739,6 +758,124 @@ describe("AblyBaseCommand", function () {
 
       delete process.env.ABLY_ENDPOINT;
       delete process.env.ABLY_API_KEY;
+    });
+  });
+
+  describe("waitForRealtimeConnection", function () {
+    let mock: ReturnType<typeof getMockAblyRealtime>;
+    let client: Ably.PubSubRealtimeClient;
+
+    // Move the mock connection to a state, notifying listeners once (the
+    // mock's own state setter also emits a "stateChange" event, which a
+    // catch-all listener would see as a second change).
+    const emitState = (current: string, reason?: unknown) => {
+      mock.connection.errorReason = reason ?? null;
+      mock.connection._emit({
+        current,
+        previous: "connecting",
+        reason,
+      } as unknown as Parameters<typeof mock.connection._emit>[0]);
+    };
+
+    beforeEach(function () {
+      resetMockAblyRealtime();
+      mock = getMockAblyRealtime();
+      mock.connection._setState("connecting");
+      client = mock as unknown as Ably.PubSubRealtimeClient;
+    });
+
+    it("resolves at once for a connected client", async function () {
+      mock.connection._setState("connected");
+
+      await expect(command.testWaitForRealtimeConnection(client)).resolves.toBe(
+        client,
+      );
+    });
+
+    it("keeps waiting through the SDK's immediate retry after a server error", async function () {
+      const wait = command.testWaitForRealtimeConnection(client);
+
+      emitState("disconnected", {
+        message: "Service unavailable",
+        code: 50_003,
+        statusCode: 503,
+      });
+      emitState("connecting");
+      emitState("connected");
+
+      await expect(wait).resolves.toBe(client);
+      expect(mock.connection.close).not.toHaveBeenCalled();
+      expect(command.warnings).toEqual([
+        "Connection disconnected: Service unavailable. Retrying; press Ctrl+C to cancel.",
+      ]);
+    });
+
+    it("warns on each disconnected or suspended state without giving up", async function () {
+      const wait = command.testWaitForRealtimeConnection(client);
+      let settled = false;
+      void wait.then(() => (settled = true));
+
+      emitState("disconnected", { message: "Unable to connect" });
+      emitState("connecting");
+      emitState("disconnected", { message: "Unable to connect" });
+      emitState("suspended");
+      await Promise.resolve();
+
+      expect(settled).toBe(false);
+      expect(command.warnings).toEqual([
+        "Connection disconnected: Unable to connect. Retrying; press Ctrl+C to cancel.",
+        "Connection disconnected: Unable to connect. Retrying; press Ctrl+C to cancel.",
+        "Connection suspended. Retrying; press Ctrl+C to cancel.",
+      ]);
+
+      emitState("connected");
+      await expect(wait).resolves.toBe(client);
+    });
+
+    it("escapes control characters in the server's reason", async function () {
+      const wait = command.testWaitForRealtimeConnection(client);
+
+      emitState("disconnected", { message: "bad\u001B[2Jreason" });
+      emitState("connected");
+      await wait;
+
+      expect(command.warnings[0]).not.toContain("\u001B");
+    });
+
+    it("rejects with the SDK's reason when the connection fails", async function () {
+      const wait = command.testWaitForRealtimeConnection(client);
+      const reason = Object.assign(new Error("Account disabled"), {
+        code: 40_300,
+        statusCode: 403,
+      });
+
+      emitState("failed", reason);
+
+      await expect(wait).rejects.toBe(reason);
+    });
+
+    it("rejects with an invalid key message for a key auth failure", async function () {
+      const wait = command.testWaitForRealtimeConnection(client, {
+        key: "app.key:secret",
+      });
+
+      emitState(
+        "failed",
+        Object.assign(new Error("Unauthorized"), {
+          code: 40_100,
+          statusCode: 401,
+        }),
+      );
+
+      await expect(wait).rejects.toThrow(/Invalid API key/);
+    });
+
+    it("rejects when the connection is closed", async function () {
+      const wait = command.testWaitForRealtimeConnection(client);
+
+      emitState("closed");
+
+      await expect(wait).rejects.toThrow("Connection closed");
     });
   });
 

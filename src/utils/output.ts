@@ -20,6 +20,22 @@ export function formatWarning(message: string): string {
   return `${chalk.yellow("⚠")} ${message}`;
 }
 
+/**
+ * Warning for a connection that dropped to "disconnected" or "suspended"
+ * while the SDK keeps retrying. `subject` names the connection, e.g.
+ * "WebSocket connection". The reason comes from the server, so its control
+ * characters are escaped.
+ */
+export function formatConnectionRetryWarning(
+  stateChange: Ably.ConnectionStateChange,
+  subject = "Connection",
+): string {
+  const reason = stateChange.reason?.message
+    ? `: ${escapeControlChars(stateChange.reason.message)}`
+    : "";
+  return `${subject} ${stateChange.current}${reason}. Retrying; press Ctrl+C to cancel.`;
+}
+
 export function formatListening(description: string): string {
   return chalk.dim(`${description} Press Ctrl+C to exit.`);
 }
