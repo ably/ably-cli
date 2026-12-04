@@ -886,6 +886,68 @@ describe("AblyBaseCommand", function () {
       delete process.env.ABLY_URL;
     });
 
+    it("uses the SDK default port and TLS for --endpoint, not the stored ones", function () {
+      configManagerStub.getDataPlane.mockReturnValue({
+        endpoint: "localhost",
+        port: 8081,
+        tls: false,
+      });
+
+      const clientOptions = command.testGetClientOptions({
+        endpoint: "other.example.com",
+      });
+
+      expect(clientOptions.endpoint).toBe("other.example.com");
+      expect(clientOptions.port).toBeUndefined();
+      expect(clientOptions.tlsPort).toBeUndefined();
+      expect(clientOptions.tls).toBeUndefined();
+    });
+
+    it("lets explicit --port and --tls flags apply on top of --endpoint", function () {
+      configManagerStub.getDataPlane.mockReturnValue();
+
+      const clientOptions = command.testGetClientOptions({
+        endpoint: "localhost",
+        port: 9999,
+        tls: "false",
+      });
+
+      expect(clientOptions.endpoint).toBe("localhost");
+      expect(clientOptions.port).toBe(9999);
+      expect(clientOptions.tls).toBe(false);
+    });
+
+    it("lets --endpoint win over ABLY_URL and ABLY_ENDPOINT", function () {
+      process.env.ABLY_URL = "http://localhost:9091";
+      process.env.ABLY_ENDPOINT = "ignored.example.com";
+      configManagerStub.getDataPlane.mockReturnValue();
+
+      const clientOptions = command.testGetClientOptions({
+        endpoint: "ap-southeast-2-a.fallback.main.cluster.ably.net",
+      });
+
+      expect(clientOptions.endpoint).toBe(
+        "ap-southeast-2-a.fallback.main.cluster.ably.net",
+      );
+      expect(clientOptions.port).toBeUndefined();
+      expect(clientOptions.tls).toBeUndefined();
+
+      delete process.env.ABLY_URL;
+      delete process.env.ABLY_ENDPOINT;
+    });
+
+    it("lets --url win over --endpoint", function () {
+      configManagerStub.getDataPlane.mockReturnValue();
+
+      const clientOptions = command.testGetClientOptions({
+        endpoint: "ignored.example.com",
+        url: "http://localhost:7071",
+      });
+
+      expect(clientOptions.endpoint).toBe("localhost");
+      expect(clientOptions.port).toBe(7071);
+    });
+
     it("lets an explicit --port override a --url port", function () {
       configManagerStub.getDataPlane.mockReturnValue();
 
