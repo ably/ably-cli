@@ -1,6 +1,11 @@
 import { ChatClient, Room, PresenceEvent, PresenceData } from "@ably/chat";
 import { Args, Flags } from "@oclif/core";
-import { productApiFlags, clientIdFlag, durationFlag } from "../../../flags.js";
+import {
+  clientIdFlag,
+  connectTimeoutFlag,
+  durationFlag,
+  productApiFlags,
+} from "../../../flags.js";
 import { ChatBaseCommand } from "../../../chat-base-command.js";
 import {
   formatMessageData,
@@ -39,6 +44,7 @@ export default class RoomsPresenceEnter extends ChatBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...clientIdFlag,
 
     "show-others": Flags.boolean({

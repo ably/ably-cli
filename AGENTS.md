@@ -102,6 +102,7 @@ Flags are NOT global. Each command explicitly declares only the flags it needs v
 - **`controlApiFlags`** — core + hidden control API flags (`control-host`, `dashboard-host`). Use for commands that talk to the Control API.
 - **`clientIdFlag`** — `--client-id`. Add to commands where acting as a particular client is part of the operation: subscribe, publish, enter, set, acquire, update, delete, append. Do NOT add to read-only queries (get, get-all, occupancy get): every command, reads included, already acts as the session's client ID (`ABLY_CLIENT_ID` > config > generated default, see `docs/Client-Identity.md`) and Ably counts it under MAU billing, but a read has no reason to act as someone else. Do NOT add globally. A `--client-id` that names a *target* (push recipient, token subject) must be a command-local flag, never `clientIdFlag` — the base command treats only `clientIdFlag` as identity.
 - **`durationFlag`** — `--duration` / `-D`. Use for long-running subscribe/stream commands that auto-exit after N seconds.
+- **`connectTimeoutFlag`** — `--connect-timeout` (env `ABLY_CONNECT_TIMEOUT`). Add to every command that opens a realtime connection (`createAblyRealtimeClient()`, Chat, Spaces), and to no others. Unset by default: the CLI waits while the SDK retries, warning on each `disconnected`/`suspended`, and only gives up on `failed`. Don't add other connection timers; `waitForRealtimeConnection()` in the base command owns the wait.
 - **`rewindFlag`** — `--rewind`. Use for subscribe commands that support message replay (default: 0).
 - **`timeRangeFlags`** — `--start`, `--end`. Use for history and stats commands. Parse with `parseTimestamp()` from `src/utils/time.ts`. Accepts ISO 8601, Unix ms, or relative (e.g., `"1h"`, `"30m"`, `"2d"`).
 - **`forceFlag`** — `--force` / `-f`. Use for destructive commands (delete, revoke) that require user confirmation. When `--force` is provided, skip the interactive prompt. When `--json` is used without `--force`, fail with an error requiring `--force`. Use `promptForConfirmation()` from `src/utils/prompt-confirmation.js` for the interactive prompt — do NOT use `interactiveHelper.confirm()` (inquirer-based, inconsistent UX).
@@ -116,7 +117,7 @@ Flags are NOT global. Each command explicitly declares only the flags it needs v
 **When creating a new command:**
 ```typescript
 // Product API command (channels, spaces, rooms, etc.)
-import { productApiFlags, clientIdFlag, durationFlag, rewindFlag } from "../../flags.js";
+import { productApiFlags, clientIdFlag, connectTimeoutFlag, durationFlag, rewindFlag } from "../../flags.js";
 static override args = {
   // entityName should always be camelCase for `Args.*`.
   entityName: Args.string({
@@ -126,6 +127,7 @@ static override args = {
 };
 static override flags = {
   ...productApiFlags,
+  ...connectTimeoutFlag,  // Only if it opens a realtime connection
   ...clientIdFlag,  // Only if command needs client identity
   ...durationFlag,  // Only if long-running (subscribe/stream commands)
   ...rewindFlag,    // Only if supports message replay

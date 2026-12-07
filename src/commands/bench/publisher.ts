@@ -4,7 +4,11 @@ import chalk from "chalk";
 import Table from "cli-table3";
 
 import { AblyBaseCommand } from "../../base-command.js";
-import { clientIdFlag, productApiFlags } from "../../flags.js";
+import {
+  clientIdFlag,
+  connectTimeoutFlag,
+  productApiFlags,
+} from "../../flags.js";
 import { formatClientId } from "../../utils/output.js";
 import { errorMessage } from "../../utils/errors.js";
 import { promptForConfirmation } from "../../utils/prompt-confirmation.js";
@@ -75,6 +79,7 @@ export default class BenchPublisher extends AblyBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...clientIdFlag,
     "message-size": Flags.integer({
       default: 100,

@@ -4,11 +4,12 @@ import { createRealtimeClient } from "@ably/pubsub-server";
 
 import { AblyBaseCommand } from "../../base-command.js";
 import { extractErrorInfo } from "../../utils/errors.js";
-import { clientIdFlag, productApiFlags } from "../../flags.js";
 import {
-  formatConnectionRetryWarning,
-  formatResource,
-} from "../../utils/output.js";
+  clientIdFlag,
+  connectTimeoutFlag,
+  productApiFlags,
+} from "../../flags.js";
+import { formatResource } from "../../utils/output.js";
 
 export default class ConnectionsTest extends AblyBaseCommand {
   static override description = "Test connection to Ably";
@@ -22,6 +23,7 @@ export default class ConnectionsTest extends AblyBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...clientIdFlag,
     transport: Flags.string({
       default: "all",
@@ -288,73 +290,29 @@ export default class ConnectionsTest extends AblyBaseCommand {
         );
       });
 
-      // The SDK owns the timing, and only "failed" ends the test. In
-      // "disconnected" and "suspended" the SDK is still retrying, so report
-      // them and leave it to the user to keep waiting or cancel.
-      await new Promise<void>((resolve) => {
-        const onStateChange = (stateChange: Ably.ConnectionStateChange) => {
-          switch (stateChange.current) {
-            case "connected": {
-              success = true;
-              this.logCliEvent(
-                flags,
-                "connectionTest",
-                `${config.prefix}Success`,
-                `${config.displayName} connection successful`,
-                { connectionId: client!.connection.id },
-              );
-              this.logSuccessMessage(
-                `${config.displayName} connection successful.`,
-                flags,
-              );
-              if (!this.shouldOutputJson(flags)) {
-                this.log(
-                  `  Connection ID: ${formatResource(client!.connection.id || "unknown")}`,
-                );
-              }
-              break;
-            }
-
-            case "failed": {
-              errorResult =
-                stateChange.reason || new Error("Connection failed");
-              this.logCliEvent(
-                flags,
-                "connectionTest",
-                `${config.prefix}Failed`,
-                `${config.displayName} connection failed: ${errorResult.message}`,
-                { error: errorResult.message, reason: stateChange.reason },
-              );
-              this.logWarning(
-                `${config.displayName} connection failed: ${errorResult.message}`,
-                flags,
-              );
-              break;
-            }
-
-            case "disconnected":
-            case "suspended": {
-              this.logWarning(
-                formatConnectionRetryWarning(
-                  stateChange,
-                  `${config.displayName} connection`,
-                ),
-                flags,
-              );
-              return;
-            }
-
-            default: {
-              return;
-            }
-          }
-
-          client!.connection.off(onStateChange);
-          resolve();
-        };
-
-        client!.connection.on(onStateChange);
+      // The shared wait leaves the timing to the SDK: it warns on
+      // "disconnected" and "suspended" while the SDK retries, and ends on
+      // "failed", "closed" or --connect-timeout.
+      await this.waitForRealtimeConnection(client, flags, {
+        subject: `${config.displayName} connection`,
       });
+      success = true;
+      this.logCliEvent(
+        flags,
+        "connectionTest",
+        `${config.prefix}Success`,
+        `${config.displayName} connection successful`,
+        { connectionId: client.connection.id },
+      );
+      this.logSuccessMessage(
+        `${config.displayName} connection successful.`,
+        flags,
+      );
+      if (!this.shouldOutputJson(flags)) {
+        this.log(
+          `  Connection ID: ${formatResource(client.connection.id || "unknown")}`,
+        );
+      }
     } catch (error) {
       errorResult = error as Error;
       this.logCliEvent(

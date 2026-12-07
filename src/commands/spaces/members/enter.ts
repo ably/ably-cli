@@ -1,7 +1,12 @@
 import type { ProfileData } from "@ably/spaces";
 import { Args, Flags } from "@oclif/core";
 
-import { productApiFlags, clientIdFlag, durationFlag } from "../../../flags.js";
+import {
+  clientIdFlag,
+  connectTimeoutFlag,
+  durationFlag,
+  productApiFlags,
+} from "../../../flags.js";
 import { SpacesBaseCommand } from "../../../spaces-base-command.js";
 import {
   formatResource,
@@ -30,6 +35,7 @@ export default class SpacesMembersEnter extends SpacesBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...clientIdFlag,
     profile: Flags.string({
       description:

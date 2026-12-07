@@ -2,7 +2,12 @@ import { Args } from "@oclif/core";
 import type * as Ably from "@ably/pubsub-server";
 
 import { SpacesBaseCommand } from "../../../spaces-base-command.js";
-import { clientIdFlag, durationFlag, productApiFlags } from "../../../flags.js";
+import {
+  clientIdFlag,
+  connectTimeoutFlag,
+  durationFlag,
+  productApiFlags,
+} from "../../../flags.js";
 import {
   formatEventType,
   formatLabel,
@@ -31,6 +36,7 @@ export default class SpacesOccupancySubscribe extends SpacesBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...clientIdFlag,
     ...durationFlag,
   };

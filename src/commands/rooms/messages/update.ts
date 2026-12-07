@@ -6,7 +6,11 @@ import type {
   UpdateMessageParams,
 } from "@ably/chat";
 
-import { productApiFlags, clientIdFlag } from "../../../flags.js";
+import {
+  clientIdFlag,
+  connectTimeoutFlag,
+  productApiFlags,
+} from "../../../flags.js";
 import { ChatBaseCommand } from "../../../chat-base-command.js";
 import { formatResource } from "../../../utils/output.js";
 
@@ -38,6 +42,7 @@ export default class MessagesUpdate extends ChatBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...clientIdFlag,
     description: Flags.string({
       description: "Description of the update operation",

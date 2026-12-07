@@ -3,6 +3,7 @@ import type * as Ably from "@ably/pubsub-server";
 import { AblyBaseCommand } from "../../base-command.js";
 import {
   clientIdFlag,
+  connectTimeoutFlag,
   durationFlag,
   productApiFlags,
   rewindFlag,
@@ -41,6 +42,7 @@ export default class ChannelsSubscribe extends AblyBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...clientIdFlag,
     ...durationFlag,
     ...rewindFlag,

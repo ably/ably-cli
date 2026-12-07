@@ -1,7 +1,7 @@
 import { Flags } from "@oclif/core";
 import { ChatBaseCommand } from "../../chat-base-command.js";
 import { CommandError } from "../../errors/command-error.js";
-import { productApiFlags } from "../../flags.js";
+import { connectTimeoutFlag, productApiFlags } from "../../flags.js";
 import {
   formatCountLabel,
   formatLimitWarning,
@@ -37,6 +37,7 @@ export default class RoomsList extends ChatBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     limit: Flags.integer({
       default: 100,
       description: "Maximum number of results to return",

@@ -185,6 +185,20 @@ export const durationFlag = {
 };
 
 /**
+ * Connect timeout flag for commands that open a realtime connection. Unset by
+ * default: the CLI then waits for as long as the SDK keeps retrying, and
+ * leaves it to the user to cancel.
+ */
+export const connectTimeoutFlag = {
+  "connect-timeout": Flags.integer({
+    description:
+      "Give up connecting to Ably after N seconds. By default the CLI waits for as long as the SDK keeps retrying",
+    env: "ABLY_CONNECT_TIMEOUT",
+    min: 1,
+  }),
+};
+
+/**
  * Force flag for commands that require confirmation.
  */
 export const forceFlag = {

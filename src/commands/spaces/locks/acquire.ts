@@ -2,7 +2,12 @@ import { type LockOptions } from "@ably/spaces";
 import { Args, Flags } from "@oclif/core";
 
 import { errorMessage } from "../../../utils/errors.js";
-import { productApiFlags, clientIdFlag, durationFlag } from "../../../flags.js";
+import {
+  clientIdFlag,
+  connectTimeoutFlag,
+  durationFlag,
+  productApiFlags,
+} from "../../../flags.js";
 import { SpacesBaseCommand } from "../../../spaces-base-command.js";
 import { formatResource } from "../../../utils/output.js";
 import {
@@ -32,6 +37,7 @@ export default class SpacesLocksAcquire extends SpacesBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...clientIdFlag,
     data: Flags.string({
       description: "Optional data to associate with the lock (JSON format)",

@@ -23,17 +23,23 @@ export function formatWarning(message: string): string {
 /**
  * Warning for a connection that dropped to "disconnected" or "suspended"
  * while the SDK keeps retrying. `subject` names the connection, e.g.
- * "WebSocket connection". The reason comes from the server, so its control
+ * "WebSocket connection". Without a `connectTimeout` the warning points at
+ * `--connect-timeout`, so a caller that can't press Ctrl+C learns how to
+ * bound the wait. The reason comes from the server, so its control
  * characters are escaped.
  */
 export function formatConnectionRetryWarning(
   stateChange: Ably.ConnectionStateChange,
-  subject = "Connection",
+  options: { subject?: string; connectTimeout?: number } = {},
 ): string {
+  const subject = options.subject ?? "Connection";
   const reason = stateChange.reason?.message
     ? `: ${escapeControlChars(stateChange.reason.message)}`
     : "";
-  return `${subject} ${stateChange.current}${reason}. Retrying; press Ctrl+C to cancel.`;
+  const next = options.connectTimeout
+    ? `Retrying until the ${options.connectTimeout}s connect timeout.`
+    : "Retrying; press Ctrl+C to cancel, or use --connect-timeout to limit the wait.";
+  return `${subject} ${stateChange.current}${reason}. ${next}`;
 }
 
 export function formatListening(description: string): string {

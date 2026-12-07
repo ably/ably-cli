@@ -30,7 +30,11 @@ import {
   parseServerUrl,
   type ServerUrl,
 } from "./utils/server-url.js";
-import { errorMessage, getFriendlyAblyErrorHint } from "./utils/errors.js";
+import {
+  errorMessage,
+  errorWithReason,
+  getFriendlyAblyErrorHint,
+} from "./utils/errors.js";
 import { clientIdFlag, coreGlobalFlags } from "./flags.js";
 import { InteractiveHelper } from "./services/interactive-helper.js";
 import { promptForConfirmation } from "./utils/prompt-confirmation.js";
@@ -546,7 +550,9 @@ export abstract class AblyBaseCommand extends InteractiveBaseCommand {
         return client;
       }
 
-      return await this.waitForRealtimeConnection(client, flags, clientOptions);
+      return await this.waitForRealtimeConnection(client, flags, {
+        clientOptions,
+      });
     } catch (error: unknown) {
       // Handle any synchronous errors when creating the client
       const err = error as { code?: number } & Error; // Type assertion
@@ -570,25 +576,37 @@ export abstract class AblyBaseCommand extends InteractiveBaseCommand {
    * "suspended" the SDK is still trying: immediately on a fallback host after
    * a server error, with a new token after a token error, or after its retry
    * delay. Those states are reported as warnings, and it's up to the user to
-   * keep waiting or cancel.
+   * keep waiting, cancel, or set `--connect-timeout` to give up after N
+   * seconds. That timeout is the one CLI timer, and only runs when asked for:
+   * no SDK option limits the total time spent retrying.
    *
-   * Pass the client's options to get friendlier messages for invalid
-   * credentials.
+   * Pass `clientOptions` to get friendlier messages for invalid credentials,
+   * and `subject` to name the connection in warnings.
    */
   protected waitForRealtimeConnection(
     client: Ably.PubSubRealtimeClient,
     flags: BaseFlags,
-    clientOptions?: Ably.ClientOptions,
+    options: { clientOptions?: Ably.ClientOptions; subject?: string } = {},
   ): Promise<Ably.PubSubRealtimeClient> {
     if (client.connection.state === "connected") {
       return Promise.resolve(client);
     }
 
+    const connectTimeout = flags["connect-timeout"];
+
     return new Promise((resolve, reject) => {
+      let lastReason: Ably.ErrorInfo | undefined;
+      let timer: NodeJS.Timeout | undefined;
+
+      const settle = () => {
+        client.connection.off(onStateChange);
+        if (timer) clearTimeout(timer);
+      };
+
       const onStateChange = (stateChange: Ably.ConnectionStateChange) => {
         switch (stateChange.current) {
           case "connected": {
-            client.connection.off(onStateChange);
+            settle();
             this.logCliEvent(
               flags,
               "realtimeClient",
@@ -600,27 +618,52 @@ export abstract class AblyBaseCommand extends InteractiveBaseCommand {
           }
 
           case "failed": {
-            client.connection.off(onStateChange);
+            settle();
             reject(
-              this.connectionFailureError(stateChange, clientOptions, flags),
+              this.connectionFailureError(
+                stateChange,
+                options.clientOptions,
+                flags,
+              ),
             );
             break;
           }
 
           // Terminal too: the SDK won't reconnect a closed client.
           case "closed": {
-            client.connection.off(onStateChange);
+            settle();
             reject(stateChange.reason || new Error("Connection closed"));
             break;
           }
 
           case "disconnected":
           case "suspended": {
-            this.logWarning(formatConnectionRetryWarning(stateChange), flags);
+            lastReason = stateChange.reason ?? lastReason;
+            this.logWarning(
+              formatConnectionRetryWarning(stateChange, {
+                subject: options.subject,
+                connectTimeout,
+              }),
+              flags,
+            );
             break;
           }
         }
       };
+
+      if (connectTimeout) {
+        timer = setTimeout(() => {
+          settle();
+          client.close();
+          const reason = lastReason ? `: ${lastReason.message}` : "";
+          reject(
+            errorWithReason(
+              `Timed out after ${connectTimeout}s connecting to Ably${reason}`,
+              lastReason,
+            ),
+          );
+        }, connectTimeout * 1000);
+      }
 
       client.connection.on(onStateChange);
     });

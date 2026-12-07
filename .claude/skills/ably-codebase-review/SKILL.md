@@ -128,10 +128,11 @@ Launch these agents **in parallel**. Each agent gets a focused mandate and uses 
 **Goal:** Verify every command uses the correct flag sets per the skill rules.
 
 **Method (grep — text patterns):**
-1. **Grep** for `productApiFlags`, `clientIdFlag`, `durationFlag`, `rewindFlag`, `timeRangeFlags`, `ControlBaseCommand.globalFlags` in command files to map which commands use which flag sets
+1. **Grep** for `productApiFlags`, `connectTimeoutFlag`, `clientIdFlag`, `durationFlag`, `rewindFlag`, `timeRangeFlags`, `ControlBaseCommand.globalFlags` in command files to map which commands use which flag sets
 2. Cross-reference against the rules:
    - Product API commands must use `productApiFlags`
    - Subscribe/stream commands must have `durationFlag`
+   - Commands that open a realtime connection (`createAblyRealtimeClient`, Chat, Spaces) must have `connectTimeoutFlag`; REST-only commands must NOT
    - Subscribe commands with replay must have `rewindFlag`
    - History/stats commands must have `timeRangeFlags`
    - Commands that perform writes (subscribe, publish, enter, set, acquire, update, delete, append) must have `clientIdFlag`; read-only queries (get, get-all, history, occupancy get) must NOT have `clientIdFlag`

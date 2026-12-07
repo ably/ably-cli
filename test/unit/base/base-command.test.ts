@@ -93,9 +93,16 @@ class TestCommand extends AblyBaseCommand {
 
   public testWaitForRealtimeConnection(
     client: Ably.PubSubRealtimeClient,
-    clientOptions?: Ably.ClientOptions,
+    options: {
+      clientOptions?: Ably.ClientOptions;
+      connectTimeout?: number;
+    } = {},
   ): Promise<Ably.PubSubRealtimeClient> {
-    return this.waitForRealtimeConnection(client, {}, clientOptions);
+    return this.waitForRealtimeConnection(
+      client,
+      { "connect-timeout": options.connectTimeout },
+      { clientOptions: options.clientOptions },
+    );
   }
 
   // Capture warnings rather than writing them to stderr
@@ -804,9 +811,9 @@ describe("AblyBaseCommand", function () {
       emitState("connected");
 
       await expect(wait).resolves.toBe(client);
-      expect(mock.connection.close).not.toHaveBeenCalled();
+      expect(mock.close).not.toHaveBeenCalled();
       expect(command.warnings).toEqual([
-        "Connection disconnected: Service unavailable. Retrying; press Ctrl+C to cancel.",
+        "Connection disconnected: Service unavailable. Retrying; press Ctrl+C to cancel, or use --connect-timeout to limit the wait.",
       ]);
     });
 
@@ -823,9 +830,9 @@ describe("AblyBaseCommand", function () {
 
       expect(settled).toBe(false);
       expect(command.warnings).toEqual([
-        "Connection disconnected: Unable to connect. Retrying; press Ctrl+C to cancel.",
-        "Connection disconnected: Unable to connect. Retrying; press Ctrl+C to cancel.",
-        "Connection suspended. Retrying; press Ctrl+C to cancel.",
+        "Connection disconnected: Unable to connect. Retrying; press Ctrl+C to cancel, or use --connect-timeout to limit the wait.",
+        "Connection disconnected: Unable to connect. Retrying; press Ctrl+C to cancel, or use --connect-timeout to limit the wait.",
+        "Connection suspended. Retrying; press Ctrl+C to cancel, or use --connect-timeout to limit the wait.",
       ]);
 
       emitState("connected");
@@ -856,7 +863,7 @@ describe("AblyBaseCommand", function () {
 
     it("rejects with an invalid key message for a key auth failure", async function () {
       const wait = command.testWaitForRealtimeConnection(client, {
-        key: "app.key:secret",
+        clientOptions: { key: "app.key:secret" },
       });
 
       emitState(
@@ -876,6 +883,68 @@ describe("AblyBaseCommand", function () {
       emitState("closed");
 
       await expect(wait).rejects.toThrow("Connection closed");
+    });
+
+    describe("with --connect-timeout", function () {
+      beforeEach(function () {
+        vi.useFakeTimers();
+      });
+
+      afterEach(function () {
+        vi.useRealTimers();
+      });
+
+      it("gives up after the timeout with the SDK's last reason", async function () {
+        const wait = command.testWaitForRealtimeConnection(client, {
+          connectTimeout: 30,
+        });
+        const failure = wait.catch((error: unknown) => error);
+
+        emitState("disconnected", {
+          message: "Unable to connect (and no more fallback hosts to try)",
+          code: 80_003,
+          statusCode: 404,
+        });
+        emitState("connecting");
+        await vi.advanceTimersByTimeAsync(30_000);
+
+        expect(await failure).toMatchObject({
+          message:
+            "Timed out after 30s connecting to Ably: Unable to connect (and no more fallback hosts to try)",
+          code: 80_003,
+          statusCode: 404,
+        });
+        expect(mock.close).toHaveBeenCalled();
+        expect(command.warnings).toEqual([
+          "Connection disconnected: Unable to connect (and no more fallback hosts to try). Retrying until the 30s connect timeout.",
+        ]);
+      });
+
+      it("gives up after the timeout when the SDK gave no reason yet", async function () {
+        const wait = command.testWaitForRealtimeConnection(client, {
+          connectTimeout: 5,
+        });
+        const failure = wait.catch((error: unknown) => error);
+
+        await vi.advanceTimersByTimeAsync(5000);
+
+        expect(await failure).toBeInstanceOf(Error);
+        expect(((await failure) as Error).message).toBe(
+          "Timed out after 5s connecting to Ably",
+        );
+      });
+
+      it("doesn't time out once connected", async function () {
+        const wait = command.testWaitForRealtimeConnection(client, {
+          connectTimeout: 5,
+        });
+
+        emitState("connected");
+        await vi.advanceTimersByTimeAsync(10_000);
+
+        await expect(wait).resolves.toBe(client);
+        expect(mock.close).not.toHaveBeenCalled();
+      });
     });
   });
 

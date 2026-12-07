@@ -2,7 +2,11 @@ import { Args, Flags } from "@oclif/core";
 import { ChatClient, JsonObject } from "@ably/chat";
 
 import { errorMessage, extractErrorInfo } from "../../../utils/errors.js";
-import { productApiFlags, clientIdFlag } from "../../../flags.js";
+import {
+  clientIdFlag,
+  connectTimeoutFlag,
+  productApiFlags,
+} from "../../../flags.js";
 import { ChatBaseCommand } from "../../../chat-base-command.js";
 import { interpolateMessage } from "../../../utils/message.js";
 import { formatResource } from "../../../utils/output.js";
@@ -55,6 +59,7 @@ export default class MessagesSend extends ChatBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...clientIdFlag,
     count: Flags.integer({
       char: "c",

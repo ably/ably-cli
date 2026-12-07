@@ -289,6 +289,30 @@ const ABLY_CLI_DEFAULT_DURATION = new EnvVarEntry(
   [],
 );
 
+const ABLY_CONNECT_TIMEOUT = new EnvVarEntry(
+  "ABLY_CONNECT_TIMEOUT",
+  "Behavioral Control",
+  "Give up connecting after N seconds",
+  "Whole number of seconds, 1 or more",
+  "None (wait while the SDK retries)",
+  "`--connect-timeout` flag > **`ABLY_CONNECT_TIMEOUT`** > wait while the SDK retries",
+  ["subscribe", "enter", "set", "acquire", "connections test"],
+  "Limit how long commands that open a realtime connection spend connecting to Ably.",
+  new Example([`ABLY_CONNECT_TIMEOUT=30 ably channels subscribe my-channel`]),
+  [
+    new DetailSection("Behaviour", [
+      {
+        kind: "paragraph",
+        text: "Without it, a command keeps waiting while the SDK retries, warning on each disconnect, until the connection fails for good or you press Ctrl+C. With it, the command gives up after N seconds and reports the last reason the SDK gave for not connecting.",
+      },
+      {
+        kind: "note",
+        text: "Covers only connecting. Once connected, `--duration` controls how long a command keeps running.",
+      },
+    ]),
+  ],
+);
+
 const ABLY_CLI_NON_INTERACTIVE = new EnvVarEntry(
   "ABLY_CLI_NON_INTERACTIVE",
   "Behavioral Control",
@@ -571,6 +595,7 @@ export const ENV_VARS_DATA: EnvVarsData = new EnvVarsData(
     ABLY_CLI_CONFIG_DIR,
     ABLY_HISTORY_FILE,
     ABLY_CLI_DEFAULT_DURATION,
+    ABLY_CONNECT_TIMEOUT,
     ABLY_CLI_NON_INTERACTIVE,
   ],
   {

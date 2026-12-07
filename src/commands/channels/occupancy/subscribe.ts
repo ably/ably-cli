@@ -1,7 +1,12 @@
 import { Args } from "@oclif/core";
 import type * as Ably from "@ably/pubsub-server";
 import { AblyBaseCommand } from "../../../base-command.js";
-import { clientIdFlag, durationFlag, productApiFlags } from "../../../flags.js";
+import {
+  clientIdFlag,
+  connectTimeoutFlag,
+  durationFlag,
+  productApiFlags,
+} from "../../../flags.js";
 import {
   formatResource,
   formatTimestamp,
@@ -30,6 +35,7 @@ export default class ChannelsOccupancySubscribe extends AblyBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...clientIdFlag,
     ...durationFlag,
   };
