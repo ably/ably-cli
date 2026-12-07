@@ -20,6 +20,7 @@ Flags for subscribe commands:
 ```typescript
 static override flags = {
   ...productApiFlags,
+  ...connectTimeoutFlag,
   ...clientIdFlag,
   ...durationFlag,
   ...rewindFlag,
@@ -294,6 +295,7 @@ Flags for enter commands:
 ```typescript
 static override flags = {
   ...productApiFlags,
+  ...connectTimeoutFlag,
   ...clientIdFlag,
   ...durationFlag,
   data: Flags.string({ description: "Optional JSON data to associate with the presence" }),

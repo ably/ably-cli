@@ -4,7 +4,12 @@ import chalk from "chalk";
 import Table from "cli-table3";
 
 import { AblyBaseCommand } from "../../base-command.js";
-import { clientIdFlag, durationFlag, productApiFlags } from "../../flags.js";
+import {
+  clientIdFlag,
+  connectTimeoutFlag,
+  durationFlag,
+  productApiFlags,
+} from "../../flags.js";
 import {
   formatClientId,
   formatHeading,
@@ -46,6 +51,7 @@ export default class BenchSubscriber extends AblyBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...clientIdFlag,
     ...durationFlag,
   };

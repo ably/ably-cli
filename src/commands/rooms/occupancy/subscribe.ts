@@ -2,7 +2,12 @@ import { OccupancyEvent, ChatClient } from "@ably/chat";
 import { Args } from "@oclif/core";
 
 import { ChatBaseCommand } from "../../../chat-base-command.js";
-import { clientIdFlag, durationFlag, productApiFlags } from "../../../flags.js";
+import {
+  clientIdFlag,
+  connectTimeoutFlag,
+  durationFlag,
+  productApiFlags,
+} from "../../../flags.js";
 import {
   formatLabel,
   formatResource,
@@ -33,6 +38,7 @@ export default class RoomsOccupancySubscribe extends ChatBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...clientIdFlag,
     ...durationFlag,
   };

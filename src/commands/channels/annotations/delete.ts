@@ -2,7 +2,11 @@ import { Args, Flags } from "@oclif/core";
 import type * as Ably from "@ably/pubsub-server";
 
 import { AblyBaseCommand } from "../../../base-command.js";
-import { clientIdFlag, productApiFlags } from "../../../flags.js";
+import {
+  clientIdFlag,
+  connectTimeoutFlag,
+  productApiFlags,
+} from "../../../flags.js";
 import {
   extractSummarizationType,
   validateAnnotationParams,
@@ -38,6 +42,7 @@ export default class ChannelsAnnotationsDelete extends AblyBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...clientIdFlag,
     name: Flags.string({
       char: "n",

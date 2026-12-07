@@ -2,7 +2,7 @@ import { Args } from "@oclif/core";
 
 import { SpacesBaseCommand } from "../../../spaces-base-command.js";
 import { CommandError } from "../../../errors/command-error.js";
-import { productApiFlags } from "../../../flags.js";
+import { connectTimeoutFlag, productApiFlags } from "../../../flags.js";
 import { formatLabel, formatResource } from "../../../utils/output.js";
 
 const SPACE_CHANNEL_TAG = "::$space";
@@ -30,6 +30,7 @@ export default class SpacesOccupancyGet extends SpacesBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
   };
 
   async run(): Promise<void> {

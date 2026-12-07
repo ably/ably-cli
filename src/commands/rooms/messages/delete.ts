@@ -1,7 +1,11 @@
 import { Args, Flags } from "@oclif/core";
 import type { OperationDetails } from "@ably/chat";
 
-import { productApiFlags, clientIdFlag } from "../../../flags.js";
+import {
+  clientIdFlag,
+  connectTimeoutFlag,
+  productApiFlags,
+} from "../../../flags.js";
 import { ChatBaseCommand } from "../../../chat-base-command.js";
 import { formatResource } from "../../../utils/output.js";
 
@@ -27,6 +31,7 @@ export default class MessagesDelete extends ChatBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...clientIdFlag,
     description: Flags.string({
       description: "Description of the delete operation",

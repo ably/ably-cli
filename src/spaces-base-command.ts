@@ -216,11 +216,7 @@ export abstract class SpacesBaseCommand extends AblyBaseCommand {
       return;
     }
 
-    if (
-      connection.state === "failed" ||
-      connection.state === "closed" ||
-      connection.state === "suspended"
-    ) {
+    if (connection.state === "failed" || connection.state === "closed") {
       const errorMsg = `Connection failed with state: ${connection.state}`;
       this.logCliEvent(flags, "connection", "failed", errorMsg, {
         state: connection.state,
@@ -235,55 +231,13 @@ export abstract class SpacesBaseCommand extends AblyBaseCommand {
       );
     }
 
-    await new Promise<void>((resolve, reject) => {
-      const timeout = setTimeout(() => {
-        cleanup();
-        reject(new Error("Timeout waiting for connection to establish"));
-      }, 10000);
-
-      const cleanup = () => {
-        clearTimeout(timeout);
-        connection.off("connected", onConnected);
-        connection.off("failed", onFailed);
-        connection.off("closed", onClosed);
-        connection.off("suspended", onSuspended);
-      };
-
-      const onConnected = () => {
-        cleanup();
-        this.logCliEvent(
-          flags,
-          "connection",
-          "connected",
-          "Realtime connection established.",
-        );
-        resolve();
-      };
-
-      const onFailed = (stateChange: Ably.ConnectionStateChange) => {
-        cleanup();
-        const errorMsg = `Connection failed: ${stateChange.reason?.message || "Unknown error"}`;
-        this.logCliEvent(flags, "connection", "failed", errorMsg, {
-          state: "failed",
-        });
-        reject(errorWithReason(errorMsg, stateChange.reason));
-      };
-
-      const onClosed = () => {
-        cleanup();
-        reject(new Error("Connection closed unexpectedly"));
-      };
-
-      const onSuspended = (stateChange: Ably.ConnectionStateChange) => {
-        cleanup();
-        reject(errorWithReason("Connection suspended", stateChange.reason));
-      };
-
-      connection.on("connected", onConnected);
-      connection.on("failed", onFailed);
-      connection.on("closed", onClosed);
-      connection.on("suspended", onSuspended);
-    });
+    await this.waitForRealtimeConnection(this.realtimeClient!, flags);
+    this.logCliEvent(
+      flags,
+      "connection",
+      "connected",
+      "Realtime connection established.",
+    );
   }
 
   protected async initializeSpace(

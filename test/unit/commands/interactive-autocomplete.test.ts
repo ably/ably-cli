@@ -740,6 +740,14 @@ describe("Interactive Mode - Autocomplete & Command Filtering", () => {
       expect(batchPublish.flags).toHaveProperty("verbose");
       expect(batchPublish.flags).toHaveProperty("web-cli-help");
 
+      // Check for product API routing flags (visible), with --host as an
+      // alias of --endpoint rather than a flag of its own
+      expect(batchPublish.flags).toHaveProperty("url");
+      expect(batchPublish.flags).toHaveProperty("endpoint");
+      expect(batchPublish.flags.endpoint.aliases).toEqual(["host"]);
+      expect(batchPublish.flags.url.hidden).toBeFalsy();
+      expect(batchPublish.flags.endpoint.hidden).toBeFalsy();
+
       // Check for product API flags (hidden)
       expect(batchPublish.flags).toHaveProperty("port");
       expect(batchPublish.flags).toHaveProperty("tls-port");
@@ -754,7 +762,6 @@ describe("Interactive Mode - Autocomplete & Command Filtering", () => {
       expect(batchPublish.flags).not.toHaveProperty("dashboard-host");
       expect(batchPublish.flags).not.toHaveProperty("env");
       expect(batchPublish.flags).not.toHaveProperty("host");
-      expect(batchPublish.flags).not.toHaveProperty("endpoint");
 
       // Check flag details
       expect(batchPublish.flags.encoding).toHaveProperty("char", "e");

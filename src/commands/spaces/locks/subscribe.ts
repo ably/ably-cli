@@ -1,7 +1,12 @@
 import { type Lock } from "@ably/spaces";
 import { Args } from "@oclif/core";
 
-import { productApiFlags, clientIdFlag, durationFlag } from "../../../flags.js";
+import {
+  clientIdFlag,
+  connectTimeoutFlag,
+  durationFlag,
+  productApiFlags,
+} from "../../../flags.js";
 import { SpacesBaseCommand } from "../../../spaces-base-command.js";
 import {
   formatMessageTimestamp,
@@ -31,6 +36,7 @@ export default class SpacesLocksSubscribe extends SpacesBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...clientIdFlag,
     ...durationFlag,
   };

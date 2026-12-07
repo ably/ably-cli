@@ -1,6 +1,10 @@
 import { Args } from "@oclif/core";
 
-import { productApiFlags, clientIdFlag } from "../../flags.js";
+import {
+  clientIdFlag,
+  connectTimeoutFlag,
+  productApiFlags,
+} from "../../flags.js";
 import { SpacesBaseCommand } from "../../spaces-base-command.js";
 import { formatResource } from "../../utils/output.js";
 
@@ -22,6 +26,7 @@ export default class SpacesCreate extends SpacesBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...clientIdFlag,
   };
 

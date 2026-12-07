@@ -3,7 +3,11 @@ import { Args, Flags } from "@oclif/core";
 
 import { ChatBaseCommand } from "../../../chat-base-command.js";
 import { errorMessage } from "../../../utils/errors.js";
-import { clientIdFlag, productApiFlags } from "../../../flags.js";
+import {
+  clientIdFlag,
+  connectTimeoutFlag,
+  productApiFlags,
+} from "../../../flags.js";
 import { formatResource } from "../../../utils/output.js";
 
 export default class RoomsReactionsSend extends ChatBaseCommand {
@@ -29,6 +33,7 @@ export default class RoomsReactionsSend extends ChatBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...clientIdFlag,
     metadata: Flags.string({
       description:

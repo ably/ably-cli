@@ -3,7 +3,12 @@ import { Args } from "@oclif/core";
 import chalk from "chalk";
 
 import { ChatBaseCommand } from "../../../chat-base-command.js";
-import { clientIdFlag, durationFlag, productApiFlags } from "../../../flags.js";
+import {
+  clientIdFlag,
+  connectTimeoutFlag,
+  durationFlag,
+  productApiFlags,
+} from "../../../flags.js";
 import {
   formatClientId,
   formatEventType,
@@ -30,6 +35,7 @@ export default class RoomsReactionsSubscribe extends ChatBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...clientIdFlag,
     ...durationFlag,
   };

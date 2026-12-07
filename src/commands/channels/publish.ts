@@ -3,7 +3,11 @@ import type * as Ably from "@ably/pubsub-server";
 import chalk from "chalk";
 
 import { AblyBaseCommand } from "../../base-command.js";
-import { clientIdFlag, productApiFlags } from "../../flags.js";
+import {
+  clientIdFlag,
+  connectTimeoutFlag,
+  productApiFlags,
+} from "../../flags.js";
 import { errorMessage, extractErrorInfo } from "../../utils/errors.js";
 import { prepareMessageFromInput } from "../../utils/message.js";
 import { formatResource } from "../../utils/output.js";
@@ -38,6 +42,7 @@ export default class ChannelsPublish extends AblyBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...clientIdFlag,
     count: Flags.integer({
       char: "c",

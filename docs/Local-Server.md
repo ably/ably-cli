@@ -117,12 +117,12 @@ With `--json`, the same routing is carried under a `dataPlane` object (`endpoint
 An environment variable that redirects a command away from its profile shows up the same way, since the banner always names the effective target:
 
 ```
-$ export ABLY_ENDPOINT=other.example.com
+$ export ABLY_URL=http://other.example.com:9091
 $ ably channels publish my-channel "hello"
-Using: Account=dev • Endpoint=http://other.example.com:8081 • App=…
+Using: Account=dev • Endpoint=http://other.example.com:9091 • App=…
 ```
 
-Note that `ABLY_ENDPOINT` replaces only the host — the port and TLS setting still come from the profile, which is why the displayed URL is the combination that traffic will actually use. On control plane commands the equivalent override is `ABLY_CONTROL_HOST`.
+`ABLY_ENDPOINT` (or `--endpoint`) also redirects a command, but uses the SDK's default port with TLS rather than the profile's, so `ABLY_ENDPOINT=other.example.com` shows `Endpoint=https://other.example.com`. On control plane commands the equivalent override is `ABLY_CONTROL_HOST`.
 
 ---
 
@@ -176,14 +176,14 @@ ably channels publish my-channel "hello" --url http://localhost:8081
 For the data plane, the first source that supplies routing wins:
 
 ```
---url  >  ABLY_URL  >  ABLY_ENDPOINT  >  profile  >  SDK default
+--url  >  --endpoint  >  ABLY_URL  >  ABLY_ENDPOINT  >  profile  >  SDK default
 ```
 
 `--port`, `--tls-port` and `--tls` are applied on top of whichever source won, so they can override a single field — `--url http://localhost:8081 --port 1234` targets `localhost:1234`.
 
-`ABLY_ENDPOINT` predates the URL forms and sets the **host only**, keeping the port and TLS setting from the profile. Prefer `ABLY_URL` unless you specifically want that behaviour.
+`--endpoint` (alias `--host`) and `ABLY_ENDPOINT` set the SDK's endpoint (a routing policy ID such as `main`, `nonprod:<id>`, or a hostname) and use the SDK's default port with TLS, so they ignore a local profile's port and TLS setting. Use `--url` / `ABLY_URL` for a local server, since it needs all three.
 
-`--url`, `--port`, `--tls-port` and `--tls` are hidden from `--help` by default; set `ABLY_SHOW_DEV_FLAGS=true` to show them.
+`--url` and `--endpoint` appear in `--help`. `--port`, `--tls-port` and `--tls` are hidden by default; set `ABLY_SHOW_DEV_FLAGS=true` to show them.
 
 ---
 

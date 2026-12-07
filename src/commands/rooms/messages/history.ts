@@ -3,7 +3,11 @@ import { OrderBy } from "@ably/chat";
 import chalk from "chalk";
 
 import { ChatBaseCommand } from "../../../chat-base-command.js";
-import { productApiFlags, timeRangeFlags } from "../../../flags.js";
+import {
+  connectTimeoutFlag,
+  productApiFlags,
+  timeRangeFlags,
+} from "../../../flags.js";
 import {
   formatIndex,
   formatLabel,
@@ -48,6 +52,7 @@ export default class MessagesHistory extends ChatBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...timeRangeFlags,
     limit: Flags.integer({
       char: "l",

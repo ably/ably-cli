@@ -2,7 +2,11 @@ import { Args, Flags } from "@oclif/core";
 import chalk from "chalk";
 
 import { ChatBaseCommand } from "../../../../chat-base-command.js";
-import { clientIdFlag, productApiFlags } from "../../../../flags.js";
+import {
+  clientIdFlag,
+  connectTimeoutFlag,
+  productApiFlags,
+} from "../../../../flags.js";
 import { formatResource } from "../../../../utils/output.js";
 import { REACTION_TYPE_MAP } from "../../../../utils/chat-constants.js";
 
@@ -34,6 +38,7 @@ export default class MessagesReactionsRemove extends ChatBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...clientIdFlag,
     type: Flags.string({
       description: "The type of reaction (unique, distinct, or multiple)",

@@ -10,6 +10,7 @@ import chalk from "chalk";
 import { ChatBaseCommand } from "../../../../chat-base-command.js";
 import {
   clientIdFlag,
+  connectTimeoutFlag,
   durationFlag,
   productApiFlags,
 } from "../../../../flags.js";
@@ -40,6 +41,7 @@ export default class MessagesReactionsSubscribe extends ChatBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...clientIdFlag,
     raw: Flags.boolean({
       description:

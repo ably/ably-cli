@@ -4,6 +4,7 @@ import chalk from "chalk";
 import { AblyBaseCommand } from "../../../base-command.js";
 import {
   clientIdFlag,
+  connectTimeoutFlag,
   durationFlag,
   productApiFlags,
   rewindFlag,
@@ -27,6 +28,7 @@ export default class LogsPushSubscribe extends AblyBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...clientIdFlag,
     ...durationFlag,
     ...rewindFlag,

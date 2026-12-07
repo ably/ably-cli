@@ -118,6 +118,7 @@ Choose the right combination — never add flags a command doesn't need:
 // Product API command
 static override flags = {
   ...productApiFlags,          // Always for product API commands
+  ...connectTimeoutFlag,       // Only if it opens a realtime connection (realtime client, Chat, Spaces)
   ...clientIdFlag,             // See below for when to include this
   // command-specific flags here
 };

@@ -25,17 +25,34 @@ export const coreGlobalFlags = {
 };
 
 /**
- * Hidden flags for product API (Ably SDK) commands — url, port, tls, tls-port.
+ * Routing flags for product API (Ably SDK) commands: where data plane traffic
+ * goes. Both are visible, since pointing at a regional or fallback endpoint is
+ * a production need, not only a development one.
  *
- * `--url` sets host, port and TLS together, which is what pointing at a local
- * server needs. The individual flags below override single fields on top of it.
+ * `--endpoint` is passed to the SDK's `endpoint` option, so it takes whatever
+ * that does. `--url` sets host, port and TLS together, which is what pointing
+ * at a local server needs.
  */
-export const hiddenProductApiFlags = {
+export const productApiRoutingFlags = {
+  endpoint: Flags.string({
+    aliases: ["host"],
+    description:
+      'Ably endpoint for product API calls: a routing policy ID (e.g. "main"), "nonprod:<id>" for a non-production routing policy, or a hostname or IP address (e.g. "ap-southeast-2-a.fallback.main.cluster.ably.net"). A hostname disables fallback hosts. Uses the default port with TLS; use --url to set them too',
+    exclusive: ["url"],
+  }),
   url: Flags.string({
     description:
-      "Route product API calls to this URL, e.g. http://localhost:8081",
-    hidden: process.env.ABLY_SHOW_DEV_FLAGS !== "true",
+      'URL for product API calls, setting host, port and TLS together (e.g. "http://localhost:8081" or "https://ap-southeast-2-a.fallback.main.cluster.ably.net"). The scheme defaults to http for loopback hosts and https otherwise. Must not include a path',
+    exclusive: ["endpoint"],
   }),
+};
+
+/**
+ * Hidden flags for product API (Ably SDK) commands — port, tls, tls-port.
+ * These override single fields on top of `--url` / `--endpoint`, and are only
+ * useful against a development server.
+ */
+export const hiddenProductApiFlags = {
   port: Flags.integer({
     description: "Override the port for product API calls",
     hidden: process.env.ABLY_SHOW_DEV_FLAGS !== "true",
@@ -128,13 +145,14 @@ export const localServerFlags = {
 };
 
 /**
- * endpoint flag for login / accounts switch commands only.
+ * endpoint flag for login / accounts switch commands only: stores the endpoint
+ * in account config, unlike the per-command `--endpoint` in
+ * `productApiRoutingFlags`.
  */
 export const endpointFlag = {
   endpoint: Flags.string({
     description:
-      "Set a custom endpoint for all product API calls, stored in account config",
-    hidden: process.env.ABLY_SHOW_DEV_FLAGS !== "true",
+      'Ably endpoint to store in account config and use for all product API calls: a routing policy ID (e.g. "main"), "nonprod:<id>" for a non-production routing policy, or a hostname or IP address',
   }),
 };
 
@@ -167,6 +185,20 @@ export const durationFlag = {
 };
 
 /**
+ * Connect timeout flag for commands that open a realtime connection. Unset by
+ * default: the CLI then waits for as long as the SDK keeps retrying, and
+ * leaves it to the user to cancel.
+ */
+export const connectTimeoutFlag = {
+  "connect-timeout": Flags.integer({
+    description:
+      "Give up connecting to Ably after N seconds. By default the CLI waits for as long as the SDK keeps retrying",
+    env: "ABLY_CONNECT_TIMEOUT",
+    min: 1,
+  }),
+};
+
+/**
  * Force flag for commands that require confirmation.
  */
 export const forceFlag = {
@@ -188,11 +220,12 @@ export const rewindFlag = {
 };
 
 /**
- * Composite: core + hidden product API flags.
+ * Composite: core + routing + hidden product API flags.
  * Use for product API commands (channels, connections, logs, bench, etc.)
  */
 export const productApiFlags = {
   ...coreGlobalFlags,
+  ...productApiRoutingFlags,
   ...hiddenProductApiFlags,
 };
 

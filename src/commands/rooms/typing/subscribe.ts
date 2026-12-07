@@ -3,7 +3,12 @@ import { Args } from "@oclif/core";
 import chalk from "chalk";
 
 import { ChatBaseCommand } from "../../../chat-base-command.js";
-import { clientIdFlag, durationFlag, productApiFlags } from "../../../flags.js";
+import {
+  clientIdFlag,
+  connectTimeoutFlag,
+  durationFlag,
+  productApiFlags,
+} from "../../../flags.js";
 import { formatResource } from "../../../utils/output.js";
 import { escapeIdentifier } from "../../../utils/terminal-safe.js";
 
@@ -27,6 +32,7 @@ export default class TypingSubscribe extends ChatBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...clientIdFlag,
     ...durationFlag,
   };

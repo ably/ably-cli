@@ -30,7 +30,11 @@ import {
   parseServerUrl,
   type ServerUrl,
 } from "./utils/server-url.js";
-import { errorMessage, getFriendlyAblyErrorHint } from "./utils/errors.js";
+import {
+  errorMessage,
+  errorWithReason,
+  getFriendlyAblyErrorHint,
+} from "./utils/errors.js";
 import { clientIdFlag, coreGlobalFlags } from "./flags.js";
 import { InteractiveHelper } from "./services/interactive-helper.js";
 import { promptForConfirmation } from "./utils/prompt-confirmation.js";
@@ -38,6 +42,7 @@ import { BaseFlags, CommandConfig } from "./types/cli.js";
 import {
   JsonRecordType,
   buildJsonRecord,
+  formatConnectionRetryWarning,
   formatListening,
   formatProgress,
   formatResource,
@@ -545,67 +550,8 @@ export abstract class AblyBaseCommand extends InteractiveBaseCommand {
         return client;
       }
 
-      // Wait for the connection to be established or fail
-      return await new Promise((resolve, reject) => {
-        // Add timeout for connection attempt (especially important for E2E tests with fake credentials)
-        const connectionTimeout = setTimeout(() => {
-          client.connection.off(); // Remove event listeners
-          reject(
-            Object.assign(new Error("Connection timeout after 3 seconds"), {
-              code: 80003,
-            }),
-          );
-        }, 3000); // 3 second timeout
-
-        client.connection.once("connected", () => {
-          clearTimeout(connectionTimeout);
-          // Use logCliEvent for connection success if verbose
-          this.logCliEvent(
-            flags,
-            "realtimeClient",
-            "connection",
-            "Successfully connected to Ably Realtime.",
-          );
-          resolve(client);
-        });
-
-        client.connection.once("failed", (stateChange) => {
-          clearTimeout(connectionTimeout);
-          // Handle authentication errors specifically
-          if (stateChange.reason && stateChange.reason.code === 40_100) {
-            // Unauthorized
-            if (clientOptions.key) {
-              // Check the original options object
-              void this.handleInvalidKey(flags);
-              reject(
-                Object.assign(
-                  new Error(
-                    "Invalid API key. Ensure you have a valid key configured.",
-                  ),
-                  {
-                    code: stateChange.reason.code,
-                    statusCode: stateChange.reason.statusCode,
-                  },
-                ),
-              );
-            } else {
-              reject(
-                Object.assign(
-                  new Error(
-                    "Invalid token. Please provide a valid Ably Token or JWT.",
-                  ),
-                  {
-                    code: stateChange.reason.code,
-                    statusCode: stateChange.reason.statusCode,
-                  },
-                ),
-              );
-            }
-          } else {
-            const reason = stateChange.reason;
-            reject(reason || new Error("Connection failed"));
-          }
-        });
+      return await this.waitForRealtimeConnection(client, flags, {
+        clientOptions,
       });
     } catch (error: unknown) {
       // Handle any synchronous errors when creating the client
@@ -621,6 +567,133 @@ export abstract class AblyBaseCommand extends InteractiveBaseCommand {
       // Re-throw the error
       throw error;
     }
+  }
+
+  /**
+   * Wait for a realtime client to connect, leaving the timing to the SDK.
+   *
+   * Only "failed" (or "closed") ends the wait. In "disconnected" and
+   * "suspended" the SDK is still trying: immediately on a fallback host after
+   * a server error, with a new token after a token error, or after its retry
+   * delay. Those states are reported as warnings, and it's up to the user to
+   * keep waiting, cancel, or set `--connect-timeout` to give up after N
+   * seconds. That timeout is the one CLI timer, and only runs when asked for:
+   * no SDK option limits the total time spent retrying.
+   *
+   * Pass `clientOptions` to get friendlier messages for invalid credentials,
+   * and `subject` to name the connection in warnings.
+   */
+  protected waitForRealtimeConnection(
+    client: Ably.PubSubRealtimeClient,
+    flags: BaseFlags,
+    options: { clientOptions?: Ably.ClientOptions; subject?: string } = {},
+  ): Promise<Ably.PubSubRealtimeClient> {
+    if (client.connection.state === "connected") {
+      return Promise.resolve(client);
+    }
+
+    const connectTimeout = flags["connect-timeout"];
+
+    return new Promise((resolve, reject) => {
+      let lastReason: Ably.ErrorInfo | undefined;
+      let timer: NodeJS.Timeout | undefined;
+
+      const settle = () => {
+        client.connection.off(onStateChange);
+        if (timer) clearTimeout(timer);
+      };
+
+      const onStateChange = (stateChange: Ably.ConnectionStateChange) => {
+        switch (stateChange.current) {
+          case "connected": {
+            settle();
+            this.logCliEvent(
+              flags,
+              "realtimeClient",
+              "connection",
+              "Successfully connected to Ably Realtime.",
+            );
+            resolve(client);
+            break;
+          }
+
+          case "failed": {
+            settle();
+            reject(
+              this.connectionFailureError(
+                stateChange,
+                options.clientOptions,
+                flags,
+              ),
+            );
+            break;
+          }
+
+          // Terminal too: the SDK won't reconnect a closed client.
+          case "closed": {
+            settle();
+            reject(stateChange.reason || new Error("Connection closed"));
+            break;
+          }
+
+          case "disconnected":
+          case "suspended": {
+            lastReason = stateChange.reason ?? lastReason;
+            this.logWarning(
+              formatConnectionRetryWarning(stateChange, {
+                subject: options.subject,
+                connectTimeout,
+              }),
+              flags,
+            );
+            break;
+          }
+        }
+      };
+
+      if (connectTimeout) {
+        timer = setTimeout(() => {
+          settle();
+          client.close();
+          const reason = lastReason ? `: ${lastReason.message}` : "";
+          reject(
+            errorWithReason(
+              `Timed out after ${connectTimeout}s connecting to Ably${reason}`,
+              lastReason,
+            ),
+          );
+        }, connectTimeout * 1000);
+      }
+
+      client.connection.on(onStateChange);
+    });
+  }
+
+  /**
+   * Turn a "failed" connection state change into the error the command
+   * reports, with friendlier messages for invalid credentials.
+   */
+  private connectionFailureError(
+    stateChange: Ably.ConnectionStateChange,
+    clientOptions: Ably.ClientOptions | undefined,
+    flags: BaseFlags,
+  ): Error {
+    const reason = stateChange.reason;
+    if (!clientOptions || reason?.code !== 40_100) {
+      return reason || new Error("Connection failed");
+    }
+
+    if (clientOptions.key) {
+      void this.handleInvalidKey(flags);
+    }
+
+    const message = clientOptions.key
+      ? "Invalid API key. Ensure you have a valid key configured."
+      : "Invalid token. Please provide a valid Ably Token or JWT.";
+    return Object.assign(new Error(message), {
+      code: reason.code,
+      statusCode: reason.statusCode,
+    });
   }
 
   /**
@@ -820,12 +893,14 @@ export abstract class AblyBaseCommand extends InteractiveBaseCommand {
 
   /**
    * Resolve host, port and TLS for the data plane from the first source that
-   * supplies them: `--url`, `ABLY_URL`, `ABLY_ENDPOINT`, then the account
-   * profile. The individual `--port`/`--tls-port`/`--tls` flags are applied by
-   * the caller on top, so they can override a single field.
+   * supplies them: `--url`, `--endpoint`, `ABLY_URL`, `ABLY_ENDPOINT`, then the
+   * account profile. Flags beat environment variables. The individual
+   * `--port`/`--tls-port`/`--tls` flags are applied by the caller on top, so
+   * they can override a single field.
    *
-   * `ABLY_ENDPOINT` names a host only and predates the URL forms, so it keeps
-   * the profile's port and TLS rather than resetting them.
+   * `--endpoint` and `ABLY_ENDPOINT` name a different server, so they start
+   * from the SDK's default port and TLS rather than inheriting a profile's
+   * (e.g. a local profile's `localhost:8081` without TLS).
    */
   private resolveDataPlaneRouting(
     flags: BaseFlags,
@@ -834,21 +909,19 @@ export abstract class AblyBaseCommand extends InteractiveBaseCommand {
       return this.routingFromUrl(flags.url, "--url", flags);
     }
 
+    if (flags.endpoint) {
+      return { endpoint: flags.endpoint };
+    }
+
     if (process.env.ABLY_URL) {
       return this.routingFromUrl(process.env.ABLY_URL, "ABLY_URL", flags);
     }
 
-    const profile = this.configManager.getDataPlane();
-
     if (process.env.ABLY_ENDPOINT) {
-      return {
-        endpoint: process.env.ABLY_ENDPOINT,
-        port: profile?.port,
-        tls: profile?.tls,
-      };
+      return { endpoint: process.env.ABLY_ENDPOINT };
     }
 
-    return profile;
+    return this.configManager.getDataPlane();
   }
 
   /** Parse a routing URL, failing the command with the source named. */
@@ -1256,10 +1329,12 @@ export abstract class AblyBaseCommand extends InteractiveBaseCommand {
       }
     }
 
-    // Data plane routing: --url → ABLY_URL → ABLY_ENDPOINT → account config,
-    // with the individual --port/--tls-port/--tls flags overriding single
-    // fields on top. The URL forms set host, port and TLS together, which is
-    // what a local server needs; ABLY_ENDPOINT is host-only and predates them.
+    // Data plane routing: --url → --endpoint → ABLY_URL → ABLY_ENDPOINT →
+    // account config, with the individual --port/--tls-port/--tls flags
+    // overriding single fields on top. The URL forms set host, port and TLS
+    // together, which is what a local server needs; --endpoint and
+    // ABLY_ENDPOINT set only the SDK's endpoint, leaving port and TLS at the
+    // SDK defaults.
     const dataPlane = this.resolveDataPlaneRouting(flags);
 
     if (dataPlane?.endpoint) {

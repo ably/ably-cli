@@ -16,6 +16,11 @@ import {
 import { InteractiveHelper } from "../../../src/services/interactive-helper.js";
 import { BaseFlags } from "../../../src/types/cli.js";
 import { Command, Config } from "@oclif/core";
+import type * as Ably from "@ably/pubsub-server";
+import {
+  getMockAblyRealtime,
+  resetMockAblyRealtime,
+} from "../../helpers/mock-ably-realtime.js";
 
 // Create a testable implementation of the abstract AblyBaseCommand
 class TestCommand extends AblyBaseCommand {
@@ -84,6 +89,27 @@ class TestCommand extends AblyBaseCommand {
 
   public testGetClientOptions(flags: BaseFlags): Record<string, unknown> {
     return this.getClientOptions(flags);
+  }
+
+  public testWaitForRealtimeConnection(
+    client: Ably.PubSubRealtimeClient,
+    options: {
+      clientOptions?: Ably.ClientOptions;
+      connectTimeout?: number;
+    } = {},
+  ): Promise<Ably.PubSubRealtimeClient> {
+    return this.waitForRealtimeConnection(
+      client,
+      { "connect-timeout": options.connectTimeout },
+      { clientOptions: options.clientOptions },
+    );
+  }
+
+  // Capture warnings rather than writing them to stderr
+  public warnings: string[] = [];
+
+  protected override logWarning(message: string): void {
+    this.warnings.push(message);
   }
 
   async run(): Promise<void> {
@@ -742,6 +768,186 @@ describe("AblyBaseCommand", function () {
     });
   });
 
+  describe("waitForRealtimeConnection", function () {
+    let mock: ReturnType<typeof getMockAblyRealtime>;
+    let client: Ably.PubSubRealtimeClient;
+
+    // Move the mock connection to a state, notifying listeners once (the
+    // mock's own state setter also emits a "stateChange" event, which a
+    // catch-all listener would see as a second change).
+    const emitState = (current: string, reason?: unknown) => {
+      mock.connection.errorReason = reason ?? null;
+      mock.connection._emit({
+        current,
+        previous: "connecting",
+        reason,
+      } as unknown as Parameters<typeof mock.connection._emit>[0]);
+    };
+
+    beforeEach(function () {
+      resetMockAblyRealtime();
+      mock = getMockAblyRealtime();
+      mock.connection._setState("connecting");
+      client = mock as unknown as Ably.PubSubRealtimeClient;
+    });
+
+    it("resolves at once for a connected client", async function () {
+      mock.connection._setState("connected");
+
+      await expect(command.testWaitForRealtimeConnection(client)).resolves.toBe(
+        client,
+      );
+    });
+
+    it("keeps waiting through the SDK's immediate retry after a server error", async function () {
+      const wait = command.testWaitForRealtimeConnection(client);
+
+      emitState("disconnected", {
+        message: "Service unavailable",
+        code: 50_003,
+        statusCode: 503,
+      });
+      emitState("connecting");
+      emitState("connected");
+
+      await expect(wait).resolves.toBe(client);
+      expect(mock.close).not.toHaveBeenCalled();
+      expect(command.warnings).toEqual([
+        "Connection disconnected: Service unavailable. Retrying; press Ctrl+C to cancel, or use --connect-timeout to limit the wait.",
+      ]);
+    });
+
+    it("warns on each disconnected or suspended state without giving up", async function () {
+      const wait = command.testWaitForRealtimeConnection(client);
+      let settled = false;
+      void wait.then(() => (settled = true));
+
+      emitState("disconnected", { message: "Unable to connect" });
+      emitState("connecting");
+      emitState("disconnected", { message: "Unable to connect" });
+      emitState("suspended");
+      await Promise.resolve();
+
+      expect(settled).toBe(false);
+      expect(command.warnings).toEqual([
+        "Connection disconnected: Unable to connect. Retrying; press Ctrl+C to cancel, or use --connect-timeout to limit the wait.",
+        "Connection disconnected: Unable to connect. Retrying; press Ctrl+C to cancel, or use --connect-timeout to limit the wait.",
+        "Connection suspended. Retrying; press Ctrl+C to cancel, or use --connect-timeout to limit the wait.",
+      ]);
+
+      emitState("connected");
+      await expect(wait).resolves.toBe(client);
+    });
+
+    it("escapes control characters in the server's reason", async function () {
+      const wait = command.testWaitForRealtimeConnection(client);
+
+      emitState("disconnected", { message: "bad\u001B[2Jreason" });
+      emitState("connected");
+      await wait;
+
+      expect(command.warnings[0]).not.toContain("\u001B");
+    });
+
+    it("rejects with the SDK's reason when the connection fails", async function () {
+      const wait = command.testWaitForRealtimeConnection(client);
+      const reason = Object.assign(new Error("Account disabled"), {
+        code: 40_300,
+        statusCode: 403,
+      });
+
+      emitState("failed", reason);
+
+      await expect(wait).rejects.toBe(reason);
+    });
+
+    it("rejects with an invalid key message for a key auth failure", async function () {
+      const wait = command.testWaitForRealtimeConnection(client, {
+        clientOptions: { key: "app.key:secret" },
+      });
+
+      emitState(
+        "failed",
+        Object.assign(new Error("Unauthorized"), {
+          code: 40_100,
+          statusCode: 401,
+        }),
+      );
+
+      await expect(wait).rejects.toThrow(/Invalid API key/);
+    });
+
+    it("rejects when the connection is closed", async function () {
+      const wait = command.testWaitForRealtimeConnection(client);
+
+      emitState("closed");
+
+      await expect(wait).rejects.toThrow("Connection closed");
+    });
+
+    describe("with --connect-timeout", function () {
+      beforeEach(function () {
+        vi.useFakeTimers();
+      });
+
+      afterEach(function () {
+        vi.useRealTimers();
+      });
+
+      it("gives up after the timeout with the SDK's last reason", async function () {
+        const wait = command.testWaitForRealtimeConnection(client, {
+          connectTimeout: 30,
+        });
+        const failure = wait.catch((error: unknown) => error);
+
+        emitState("disconnected", {
+          message: "Unable to connect (and no more fallback hosts to try)",
+          code: 80_003,
+          statusCode: 404,
+        });
+        emitState("connecting");
+        await vi.advanceTimersByTimeAsync(30_000);
+
+        expect(await failure).toMatchObject({
+          message:
+            "Timed out after 30s connecting to Ably: Unable to connect (and no more fallback hosts to try)",
+          code: 80_003,
+          statusCode: 404,
+        });
+        expect(mock.close).toHaveBeenCalled();
+        expect(command.warnings).toEqual([
+          "Connection disconnected: Unable to connect (and no more fallback hosts to try). Retrying until the 30s connect timeout.",
+        ]);
+      });
+
+      it("gives up after the timeout when the SDK gave no reason yet", async function () {
+        const wait = command.testWaitForRealtimeConnection(client, {
+          connectTimeout: 5,
+        });
+        const failure = wait.catch((error: unknown) => error);
+
+        await vi.advanceTimersByTimeAsync(5000);
+
+        expect(await failure).toBeInstanceOf(Error);
+        expect(((await failure) as Error).message).toBe(
+          "Timed out after 5s connecting to Ably",
+        );
+      });
+
+      it("doesn't time out once connected", async function () {
+        const wait = command.testWaitForRealtimeConnection(client, {
+          connectTimeout: 5,
+        });
+
+        emitState("connected");
+        await vi.advanceTimersByTimeAsync(10_000);
+
+        await expect(wait).resolves.toBe(client);
+        expect(mock.close).not.toHaveBeenCalled();
+      });
+    });
+  });
+
   describe("local server data plane resolution", function () {
     beforeEach(function () {
       delete process.env.ABLY_ENDPOINT;
@@ -812,7 +1018,7 @@ describe("AblyBaseCommand", function () {
       expect(clientOptions.tlsPort).toBe(8443);
     });
 
-    it("lets ABLY_ENDPOINT override the stored endpoint but keep the stored port", function () {
+    it("uses the SDK default port and TLS for ABLY_ENDPOINT, not the stored ones", function () {
       process.env.ABLY_ENDPOINT = "other.example.com";
       configManagerStub.getDataPlane.mockReturnValue({
         endpoint: "localhost",
@@ -823,7 +1029,9 @@ describe("AblyBaseCommand", function () {
       const clientOptions = command.testGetClientOptions({});
 
       expect(clientOptions.endpoint).toBe("other.example.com");
-      expect(clientOptions.port).toBe(8081);
+      expect(clientOptions.port).toBeUndefined();
+      expect(clientOptions.tlsPort).toBeUndefined();
+      expect(clientOptions.tls).toBeUndefined();
 
       delete process.env.ABLY_ENDPOINT;
     });
@@ -884,6 +1092,68 @@ describe("AblyBaseCommand", function () {
       expect(clientOptions.port).toBe(7071);
 
       delete process.env.ABLY_URL;
+    });
+
+    it("uses the SDK default port and TLS for --endpoint, not the stored ones", function () {
+      configManagerStub.getDataPlane.mockReturnValue({
+        endpoint: "localhost",
+        port: 8081,
+        tls: false,
+      });
+
+      const clientOptions = command.testGetClientOptions({
+        endpoint: "other.example.com",
+      });
+
+      expect(clientOptions.endpoint).toBe("other.example.com");
+      expect(clientOptions.port).toBeUndefined();
+      expect(clientOptions.tlsPort).toBeUndefined();
+      expect(clientOptions.tls).toBeUndefined();
+    });
+
+    it("lets explicit --port and --tls flags apply on top of --endpoint", function () {
+      configManagerStub.getDataPlane.mockReturnValue();
+
+      const clientOptions = command.testGetClientOptions({
+        endpoint: "localhost",
+        port: 9999,
+        tls: "false",
+      });
+
+      expect(clientOptions.endpoint).toBe("localhost");
+      expect(clientOptions.port).toBe(9999);
+      expect(clientOptions.tls).toBe(false);
+    });
+
+    it("lets --endpoint win over ABLY_URL and ABLY_ENDPOINT", function () {
+      process.env.ABLY_URL = "http://localhost:9091";
+      process.env.ABLY_ENDPOINT = "ignored.example.com";
+      configManagerStub.getDataPlane.mockReturnValue();
+
+      const clientOptions = command.testGetClientOptions({
+        endpoint: "ap-southeast-2-a.fallback.main.cluster.ably.net",
+      });
+
+      expect(clientOptions.endpoint).toBe(
+        "ap-southeast-2-a.fallback.main.cluster.ably.net",
+      );
+      expect(clientOptions.port).toBeUndefined();
+      expect(clientOptions.tls).toBeUndefined();
+
+      delete process.env.ABLY_URL;
+      delete process.env.ABLY_ENDPOINT;
+    });
+
+    it("lets --url win over --endpoint", function () {
+      configManagerStub.getDataPlane.mockReturnValue();
+
+      const clientOptions = command.testGetClientOptions({
+        endpoint: "ignored.example.com",
+        url: "http://localhost:7071",
+      });
+
+      expect(clientOptions.endpoint).toBe("localhost");
+      expect(clientOptions.port).toBe(7071);
     });
 
     it("lets an explicit --port override a --url port", function () {

@@ -289,6 +289,30 @@ const ABLY_CLI_DEFAULT_DURATION = new EnvVarEntry(
   [],
 );
 
+const ABLY_CONNECT_TIMEOUT = new EnvVarEntry(
+  "ABLY_CONNECT_TIMEOUT",
+  "Behavioral Control",
+  "Give up connecting after N seconds",
+  "Whole number of seconds, 1 or more",
+  "None (wait while the SDK retries)",
+  "`--connect-timeout` flag > **`ABLY_CONNECT_TIMEOUT`** > wait while the SDK retries",
+  ["subscribe", "enter", "set", "acquire", "connections test"],
+  "Limit how long commands that open a realtime connection spend connecting to Ably.",
+  new Example([`ABLY_CONNECT_TIMEOUT=30 ably channels subscribe my-channel`]),
+  [
+    new DetailSection("Behaviour", [
+      {
+        kind: "paragraph",
+        text: "Without it, a command keeps waiting while the SDK retries, warning on each disconnect, until the connection fails for good or you press Ctrl+C. With it, the command gives up after N seconds and reports the last reason the SDK gave for not connecting.",
+      },
+      {
+        kind: "note",
+        text: "Covers only connecting. Once connected, `--duration` controls how long a command keeps running.",
+      },
+    ]),
+  ],
+);
+
 const ABLY_CLI_NON_INTERACTIVE = new EnvVarEntry(
   "ABLY_CLI_NON_INTERACTIVE",
   "Behavioral Control",
@@ -320,9 +344,9 @@ const ABLY_ENDPOINT = new EnvVarEntry(
   "ABLY_ENDPOINT",
   "Host Override",
   "Override Realtime/REST API endpoint",
-  "Hostname or URL (passed as-is, no normalization)",
+  "Routing policy ID (e.g. `main`), `nonprod:<id>`, or a hostname or IP address (passed to the SDK's `endpoint` option as-is)",
   "SDK default",
-  "`--url` > **`ABLY_URL`** > **`ABLY_ENDPOINT`** > account config endpoint > SDK default",
+  "`--url` > `--endpoint` > `ABLY_URL` > **`ABLY_ENDPOINT`** > account config endpoint > SDK default",
   ["channels", "rooms", "spaces", "connections", "bench", "logs"],
   "Override the Ably Realtime/REST API endpoint for all data plane commands.",
   new Example([
@@ -330,10 +354,10 @@ const ABLY_ENDPOINT = new EnvVarEntry(
     `ably channels publish my-channel "Hello"`,
   ]),
   [
-    new DetailSection("Host only", [
+    new DetailSection("Endpoint only", [
       {
         kind: "paragraph",
-        text: "Sets the **host only**, keeping the port and TLS setting from the current profile.",
+        text: "Sets the **endpoint only**, with the SDK default port and TLS. A profile's port and TLS setting are not used, so a local profile's `localhost:8081` without TLS doesn't carry over to another server. The `--endpoint` flag (alias `--host`) does the same for a single command.",
       },
       {
         kind: "important",
@@ -349,7 +373,7 @@ const ABLY_URL = new EnvVarEntry(
   "Route Realtime/REST API calls to a URL",
   "Full URL, e.g. `http://localhost:8081` (scheme optional for loopback hosts)",
   "SDK default",
-  "`--url` > **`ABLY_URL`** > `ABLY_ENDPOINT` > account config endpoint > SDK default",
+  "`--url` > `--endpoint` > **`ABLY_URL`** > `ABLY_ENDPOINT` > account config endpoint > SDK default",
   ["channels", "rooms", "spaces", "connections", "bench", "logs"],
   "Point all data plane commands at a specific server, typically one running locally.",
   new Example([
@@ -571,6 +595,7 @@ export const ENV_VARS_DATA: EnvVarsData = new EnvVarsData(
     ABLY_CLI_CONFIG_DIR,
     ABLY_HISTORY_FILE,
     ABLY_CLI_DEFAULT_DURATION,
+    ABLY_CONNECT_TIMEOUT,
     ABLY_CLI_NON_INTERACTIVE,
   ],
   {

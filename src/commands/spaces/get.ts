@@ -1,7 +1,7 @@
 import { Args } from "@oclif/core";
 
 import { CommandError } from "../../errors/command-error.js";
-import { productApiFlags } from "../../flags.js";
+import { connectTimeoutFlag, productApiFlags } from "../../flags.js";
 import { SpacesBaseCommand } from "../../spaces-base-command.js";
 import {
   formatClientId,
@@ -65,6 +65,7 @@ export default class SpacesGet extends SpacesBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
   };
 
   async run(): Promise<void> {

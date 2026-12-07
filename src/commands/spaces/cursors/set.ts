@@ -1,7 +1,12 @@
 import type { CursorData, CursorPosition } from "@ably/spaces";
 import { Args, Flags } from "@oclif/core";
 import { errorMessage } from "../../../utils/errors.js";
-import { productApiFlags, clientIdFlag, durationFlag } from "../../../flags.js";
+import {
+  clientIdFlag,
+  connectTimeoutFlag,
+  durationFlag,
+  productApiFlags,
+} from "../../../flags.js";
 import { SpacesBaseCommand } from "../../../spaces-base-command.js";
 import { formatResource, formatLabel } from "../../../utils/output.js";
 
@@ -29,6 +34,7 @@ export default class SpacesCursorsSet extends SpacesBaseCommand {
 
   static override flags = {
     ...productApiFlags,
+    ...connectTimeoutFlag,
     ...clientIdFlag,
     data: Flags.string({
       description: "The cursor data to set (as JSON string)",
