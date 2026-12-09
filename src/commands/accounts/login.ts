@@ -149,14 +149,14 @@ export default class AccountsLogin extends ControlBaseCommand {
 
     try {
       // Fetch account information
-      const controlApi = new ControlApi({
+      const directoryApi = new ControlApi({
         accessToken,
         controlHost: flags["control-host"],
       });
 
       const [{ account: meAccount, user }, accounts] = await Promise.all([
-        controlApi.getMe(),
-        controlApi.getAccounts(),
+        directoryApi.getMe(),
+        directoryApi.getAccounts(),
       ]);
 
       let selectedAccountInfo: { id: string; name: string };
@@ -185,6 +185,14 @@ export default class AccountsLogin extends ControlBaseCommand {
           `\nUsing account ${formatResource(selectedAccountInfo.name)} (${selectedAccountInfo.id}).`,
         );
       }
+
+      // The token's default account (from /me) may differ from the one just
+      // selected, so app and key requests name the selected account.
+      const controlApi = new ControlApi({
+        accessToken,
+        accountId: selectedAccountInfo.id,
+        controlHost: flags["control-host"],
+      });
 
       // Resolve alias AFTER account selection so we can default to account name
       let { alias } = flags;

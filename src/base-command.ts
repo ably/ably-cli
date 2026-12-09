@@ -764,6 +764,11 @@ export abstract class AblyBaseCommand extends InteractiveBaseCommand {
               const account = this.configManager.getCurrentAccount();
               const controlApi = new ControlApi({
                 accessToken,
+                // A token from ABLY_ACCESS_TOKEN carries no stored account
+                // choice, so it acts on the token's default account.
+                accountId: process.env.ABLY_ACCESS_TOKEN
+                  ? undefined
+                  : account?.accountId,
                 controlHost:
                   flags["control-host"] ??
                   process.env.ABLY_CONTROL_HOST ??
@@ -1061,6 +1066,11 @@ export abstract class AblyBaseCommand extends InteractiveBaseCommand {
 
     const controlApi = new ControlApi({
       accessToken,
+      // A token from ABLY_ACCESS_TOKEN carries no stored account choice, so it
+      // acts on the token's default account.
+      accountId: process.env.ABLY_ACCESS_TOKEN
+        ? undefined
+        : this.configManager.getCurrentAccount()?.accountId,
       controlHost: flags["control-host"] || process.env.ABLY_CONTROL_HOST,
     });
 

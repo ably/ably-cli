@@ -167,10 +167,9 @@ describe("accounts:login command", () => {
       const mockAppName = "My Only App";
       mockOAuthDeviceFlow();
 
-      // Mock the /me endpoint twice - once for initial login, once for listApps
+      // Mock the /me endpoint
       nockControl()
         .get("/v1/me")
-        .twice()
         .reply(200, {
           account: { id: mockAccountId, name: "Test Account" },
           user: { email: "test@example.com" },
@@ -224,10 +223,9 @@ describe("accounts:login command", () => {
     it("should not include app info when multiple apps exist (no interactive selection in JSON mode)", async () => {
       mockOAuthDeviceFlow();
 
-      // Mock the /me endpoint twice - once for initial login, once for listApps
+      // Mock the /me endpoint
       nockControl()
         .get("/v1/me")
-        .twice()
         .reply(200, {
           account: { id: mockAccountId, name: "Test Account" },
           user: { email: "test@example.com" },
@@ -271,6 +269,62 @@ describe("accounts:login command", () => {
       expect(config.accounts["test-account"].accountId).toBe(mockAccountId);
       // Should NOT have currentAppId when multiple apps exist
       expect(config.accounts["test-account"].currentAppId).toBeUndefined();
+    });
+  });
+
+  describe("account selection", () => {
+    it("lists apps from the selected account, not the token's default account", async () => {
+      mockOAuthDeviceFlow();
+
+      const selectedAccountId = "selected-account-id";
+      const defaultAccountId = "default-account-id";
+
+      nockControl()
+        .get("/v1/me")
+        .reply(200, {
+          account: { id: defaultAccountId, name: "Default Account" },
+          user: { email: "test@example.com" },
+        });
+
+      // JSON mode auto-selects the first account in the list.
+      nockControl()
+        .get("/v1/me/accounts")
+        .reply(200, [
+          { id: selectedAccountId, name: "Selected Account" },
+          { id: defaultAccountId, name: "Default Account" },
+        ]);
+
+      const selectedApps = nockControl()
+        .get(`/v1/accounts/${selectedAccountId}/apps`)
+        .reply(200, [
+          {
+            id: "selected-app",
+            name: "Selected App",
+            accountId: selectedAccountId,
+          },
+        ]);
+      const defaultApps = nockControl()
+        .get(`/v1/accounts/${defaultAccountId}/apps`)
+        .reply(200, [
+          {
+            id: "default-app",
+            name: "Default App",
+            accountId: defaultAccountId,
+          },
+        ]);
+      nockControl().get("/v1/apps/selected-app/keys").reply(200, []);
+
+      const { stdout } = await runCommand(
+        ["accounts:login", "--json"],
+        import.meta.url,
+      );
+
+      const result = parseNdjsonLines(stdout).find((r) => r.type === "result")!;
+      const account = result.account as Record<string, unknown>;
+      expect(account).toHaveProperty("id", selectedAccountId);
+      expect(account.app).toMatchObject({ id: "selected-app" });
+      expect(selectedApps.isDone()).toBe(true);
+      expect(defaultApps.isDone()).toBe(false);
     });
   });
 

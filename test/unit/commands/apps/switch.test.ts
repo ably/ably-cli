@@ -167,7 +167,9 @@ describe("apps:switch command", () => {
     });
 
     it("should handle 401 authentication error", async () => {
-      nockControl().get("/v1/me").reply(401, { error: "Unauthorized" });
+      nockControl()
+        .get(`/v1/accounts/${mockAccountId}/apps`)
+        .reply(401, { error: "Unauthorized" });
 
       const { error } = await runCommand(
         ["apps:switch", mockAppId],
@@ -179,7 +181,9 @@ describe("apps:switch command", () => {
     });
 
     it("should handle network errors", async () => {
-      nockControl().get("/v1/me").replyWithError("Network error");
+      nockControl()
+        .get(`/v1/accounts/${mockAccountId}/apps`)
+        .replyWithError("Network error");
 
       const { error } = await runCommand(
         ["apps:switch", mockAppId],

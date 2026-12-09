@@ -313,6 +313,49 @@ describe("ControlApi", function () {
     });
   });
 
+  describe("with a selected accountId", function () {
+    const selectedAccountId = "selected-account-id";
+    let scopedApi: ControlApi;
+
+    beforeEach(function () {
+      scopedApi = new ControlApi({
+        accessToken,
+        accountId: selectedAccountId,
+        controlHost,
+        logErrors: false,
+      });
+    });
+
+    it("should list apps for the selected account without calling /me", async function () {
+      const scope = nock(`https://${controlHost}`)
+        .get(`/v1/accounts/${selectedAccountId}/apps`)
+        .reply(200, [{ id: "app1", name: "App 1" }]);
+
+      const apps = await scopedApi.listApps();
+
+      expect(apps).toEqual([{ id: "app1", name: "App 1" }]);
+      expect(scope.isDone()).toBe(true);
+    });
+
+    it("should create apps in the selected account", async function () {
+      nock(`https://${controlHost}`)
+        .post(`/v1/accounts/${selectedAccountId}/apps`)
+        .reply(201, { id: "new-app", name: "New App" });
+
+      const app = await scopedApi.createApp({ name: "New App" });
+
+      expect(app).toEqual({ id: "new-app", name: "New App" });
+    });
+
+    it("should fetch stats for the selected account", async function () {
+      nock(`https://${controlHost}`)
+        .get(`/v1/accounts/${selectedAccountId}/stats`)
+        .reply(200, []);
+
+      await expect(scopedApi.getAccountStats()).resolves.toEqual([]);
+    });
+  });
+
   describe("API key operations", function () {
     it("should list API keys for an app", async function () {
       const appId = "test-app-id";
