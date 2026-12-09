@@ -6,6 +6,11 @@ import type { TokenRefreshMiddleware } from "./token-refresh-middleware.js";
 
 export interface ControlApiOptions {
   accessToken: string;
+  // The account that account-scoped requests (apps, account stats) act on.
+  // A token can reach several accounts, and /me reports only the token's
+  // default one, so the account chosen at login has to be passed in.
+  // Without it, the account from /me is used.
+  accountId?: string;
   controlHost?: string;
   // Full base URL for a locally-run control plane, e.g.
   // "http://localhost:8082". Takes precedence over controlHost, which is only
@@ -254,6 +259,7 @@ function normalizeControlBaseUrl(raw: string): string {
 
 export class ControlApi {
   private accessToken: string;
+  private accountId?: string;
   private controlHost: string;
   private controlUrl?: string;
   private logErrors: boolean;
@@ -261,6 +267,7 @@ export class ControlApi {
 
   constructor(options: ControlApiOptions) {
     this.accessToken = options.accessToken;
+    this.accountId = options.accountId || undefined;
     this.controlHost = options.controlHost || "control.ably.net";
     this.controlUrl =
       options.controlUrl === undefined
@@ -277,6 +284,17 @@ export class ControlApi {
     } else {
       this.logErrors = options.logErrors;
     }
+  }
+
+  /**
+   * The account that account-scoped requests act on: the one given at
+   * construction, otherwise the token's default account from /me.
+   */
+  private async resolveAccountId(): Promise<string> {
+    if (this.accountId) return this.accountId;
+
+    const meResponse = await this.getMe();
+    return meResponse.account.id;
   }
 
   /**
@@ -314,9 +332,7 @@ export class ControlApi {
 
   // Create a new app
   async createApp(appData: { name: string; tlsOnly?: boolean }): Promise<App> {
-    // First get the account ID from /me endpoint
-    const meResponse = await this.getMe();
-    const accountId = meResponse.account.id;
+    const accountId = await this.resolveAccountId();
 
     // Use correct path with account ID prefix
     return this.request<App>(`/accounts/${accountId}/apps`, "POST", appData);
@@ -419,9 +435,7 @@ export class ControlApi {
       ? `?${queryParams.toString()}`
       : "";
 
-    // First get the account ID from /me endpoint
-    const meResponse = await this.getMe();
-    const accountId = meResponse.account.id;
+    const accountId = await this.resolveAccountId();
 
     // Account stats require the account ID in the path
     return this.request<AccountStats[]>(
@@ -528,9 +542,7 @@ export class ControlApi {
 
   // Get all apps
   async listApps(): Promise<App[]> {
-    // First get the account ID from /me endpoint
-    const meResponse = await this.getMe();
-    const accountId = meResponse.account.id;
+    const accountId = await this.resolveAccountId();
 
     // Use correct path with account ID prefix
     return this.request<App[]>(`/accounts/${accountId}/apps`);

@@ -192,10 +192,10 @@ describe("auth:keys:create command", () => {
 
     it("should use ABLY_ACCESS_TOKEN environment variable when provided", async () => {
       const appId = getMockConfigManager().getRegisteredAppId();
-      mockAppResolution(appId);
       const customToken = "custom_access_token";
 
       process.env.ABLY_ACCESS_TOKEN = customToken;
+      mockAppResolution(appId);
 
       // Mock the key creation endpoint with custom token
       nock(CONTROL_HOST, {

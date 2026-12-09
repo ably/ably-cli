@@ -415,11 +415,6 @@ describe("Auth Info Display", function () {
       configManagerStub.getAccessToken.mockReturnValue("review-access-token");
 
       const reviewScope = nock(`https://${customHost}`)
-        .get("/api/v1/me")
-        .reply(200, {
-          account: { id: accountId, name: "Review Account" },
-          user: { email: "review@example.com" },
-        })
         .get(`/api/v1/accounts/${accountId}/apps`)
         .reply(200, [{ id: appId, name: "Review App", accountId }]);
 

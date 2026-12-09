@@ -33,12 +33,15 @@ function storeLocalAccount(controlUrl?: string) {
 }
 
 describe("accounts:current command", () => {
-  const mockAccountId = "test-account-id";
-  const mockAccountName = "Test Account";
   const mockUserEmail = "test@example.com";
+  let mockAccountId: string;
+  let mockAccountName: string;
 
   beforeEach(() => {
     controlApiCleanup();
+    const account = getMockConfigManager().getCurrentAccount()!;
+    mockAccountId = account.accountId;
+    mockAccountName = account.accountName!;
   });
 
   afterEach(() => {

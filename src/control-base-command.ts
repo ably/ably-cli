@@ -102,6 +102,9 @@ export abstract class ControlBaseCommand extends AblyBaseCommand {
 
     return new ControlApi({
       accessToken,
+      // The account picked at login. A token from ABLY_ACCESS_TOKEN carries
+      // no stored choice, so it acts on the token's default account.
+      accountId: account?.accountId,
       controlHost,
       controlUrl,
       tokenRefreshMiddleware,
