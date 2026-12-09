@@ -39,7 +39,7 @@ export default class StatsAccountCommand extends StatsBaseCommand {
     controlApi: ControlApi,
   ): Promise<string> {
     if (!this.accountLabel) {
-      const { account } = await controlApi.getMe();
+      const { account } = await controlApi.getMeForSelectedAccount();
       this.accountLabel = `account ${formatResource(account.name)} (${account.id})`;
     }
 

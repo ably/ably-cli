@@ -310,7 +310,7 @@ export default class AccountsSwitch extends ControlBaseCommand {
     try {
       const controlApi = this.createControlApi(flags);
 
-      const { account, user } = await controlApi.getMe();
+      const { account, user } = await controlApi.getMeForSelectedAccount();
 
       if (this.shouldOutputJson(flags)) {
         this.logJsonResult(

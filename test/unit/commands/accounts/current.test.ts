@@ -96,6 +96,33 @@ describe("accounts:current command", () => {
     });
   });
 
+  describe("selected account", () => {
+    it("shows the account selected at login, not the token's default account", async () => {
+      nockControl()
+        .get("/v1/me")
+        .reply(200, {
+          account: { id: "default-account-id", name: "Default Account" },
+          user: { email: mockUserEmail },
+        })
+        .get("/v1/me/accounts")
+        .reply(200, [
+          { id: "default-account-id", name: "Default Account" },
+          { id: mockAccountId, name: mockAccountName },
+        ]);
+
+      const { stdout } = await runCommand(
+        ["accounts:current", "--json"],
+        import.meta.url,
+      );
+
+      const result = parseNdjsonLines(stdout).find((r) => r.type === "result")!;
+      const account = result.account as Record<string, unknown>;
+      expect(account).toHaveProperty("id", mockAccountId);
+      expect(account).toHaveProperty("name", mockAccountName);
+      expect(account.user).toEqual({ email: mockUserEmail });
+    });
+  });
+
   describe("fallback behavior", () => {
     it("should show cached info when API fails", async () => {
       nockControl().get("/v1/me").replyWithError("Network error");
