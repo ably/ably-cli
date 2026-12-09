@@ -520,9 +520,27 @@ export class ControlApi {
     }
   }
 
-  // Get user and account info
+  // Get user and account info. The account is the token's default account,
+  // which is not necessarily the one selected at login.
   async getMe(): Promise<MeResponse> {
     return this.request<MeResponse>("/me");
+  }
+
+  // Get user info and the account that account-scoped requests act on. Same
+  // as getMe unless an account other than the token's default was selected.
+  async getMeForSelectedAccount(): Promise<MeResponse> {
+    const me = await this.getMe();
+    if (!this.accountId || me.account.id === this.accountId) return me;
+
+    const accounts = await this.getAccounts();
+    const selected = accounts.find((a) => a.id === this.accountId);
+    if (!selected) {
+      throw new Error(
+        `Account ${this.accountId} is not accessible with the current access token.`,
+      );
+    }
+
+    return { account: selected, user: me.user };
   }
 
   async getNamespace(appId: string, namespaceId: string): Promise<Namespace> {

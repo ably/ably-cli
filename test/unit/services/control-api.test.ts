@@ -354,6 +354,54 @@ describe("ControlApi", function () {
 
       await expect(scopedApi.getAccountStats()).resolves.toEqual([]);
     });
+
+    it("should report the selected account when it is not the token's default", async function () {
+      nock(`https://${controlHost}`)
+        .get("/v1/me")
+        .reply(200, {
+          account: { id: "default-account-id", name: "Default Account" },
+          user: { email: "test@example.com" },
+        })
+        .get("/v1/me/accounts")
+        .reply(200, [
+          { id: "default-account-id", name: "Default Account" },
+          { id: selectedAccountId, name: "Selected Account" },
+        ]);
+
+      const me = await scopedApi.getMeForSelectedAccount();
+
+      expect(me).toEqual({
+        account: { id: selectedAccountId, name: "Selected Account" },
+        user: { email: "test@example.com" },
+      });
+    });
+
+    it("should skip /me/accounts when the selected account is the default", async function () {
+      const meResponse = {
+        account: { id: selectedAccountId, name: "Selected Account" },
+        user: { email: "test@example.com" },
+      };
+      nock(`https://${controlHost}`).get("/v1/me").reply(200, meResponse);
+
+      await expect(scopedApi.getMeForSelectedAccount()).resolves.toEqual(
+        meResponse,
+      );
+    });
+
+    it("should fail when the token cannot reach the selected account", async function () {
+      nock(`https://${controlHost}`)
+        .get("/v1/me")
+        .reply(200, {
+          account: { id: "default-account-id", name: "Default Account" },
+          user: { email: "test@example.com" },
+        })
+        .get("/v1/me/accounts")
+        .reply(200, [{ id: "default-account-id", name: "Default Account" }]);
+
+      await expect(scopedApi.getMeForSelectedAccount()).rejects.toThrow(
+        selectedAccountId,
+      );
+    });
   });
 
   describe("API key operations", function () {

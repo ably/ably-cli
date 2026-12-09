@@ -61,7 +61,7 @@ export default class AccountsCurrent extends ControlBaseCommand {
     try {
       const controlApi = this.createControlApi(flags);
 
-      const { account, user } = await controlApi.getMe();
+      const { account, user } = await controlApi.getMeForSelectedAccount();
 
       // Count number of apps configured for this account
       const appCount = currentAccount.apps
