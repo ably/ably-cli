@@ -1,21 +1,9 @@
 import { Args, Flags } from "@oclif/core";
 import { ControlBaseCommand } from "../../control-base-command.js";
+import type { RuleUpdateData } from "../../services/control-api.js";
 
 // Rule types whose target has a `url` field updatable via --target-url.
 const HTTP_TARGET_URL_RULE_TYPES = new Set(["http", "http/before-publish"]);
-
-// Interface for rule update data structure (most fields optional)
-interface PartialRuleData {
-  chatRoomFilter?: string;
-  requestMode?: string;
-  ruleType?: string; // Usually shouldn't be updated, but kept for structure
-  source?: {
-    channelFilter?: string;
-    type?: string; // Usually shouldn't be updated
-  };
-  status?: "disabled" | "enabled";
-  target?: Record<string, unknown>; // Target is highly variable
-}
 
 export default class IntegrationsUpdateCommand extends ControlBaseCommand {
   static args = {
@@ -82,8 +70,8 @@ export default class IntegrationsUpdateCommand extends ControlBaseCommand {
       // Get current rule to preserve existing fields
       const existingRule = await controlApi.getRule(appId, args.integrationId);
 
-      // Prepare update data - explicitly typed
-      const updatePayload: Partial<PartialRuleData> = {
+      const updatePayload: RuleUpdateData = {
+        ruleType: existingRule.ruleType,
         ...(flags.status && {
           status: flags.status === "enabled" ? "enabled" : "disabled",
         }),

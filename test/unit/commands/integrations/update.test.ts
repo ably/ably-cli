@@ -378,6 +378,65 @@ describe("integrations:update command", () => {
         "batch",
       );
     });
+
+    // The Control API chooses the PATCH schema by ruleType and rejects a
+    // body without it, so each update must send the rule's current type.
+    it.each([
+      {
+        existing: {
+          ruleType: "http",
+          requestMode: "single",
+          source: { channelFilter: "chat:.*", type: "channel.message" },
+          target: { url: "https://example.com/webhook", format: "json" },
+        },
+        flags: ["--status", "disabled"],
+        expectedBody: { ruleType: "http", status: "disabled" },
+      },
+      {
+        existing: {
+          ruleType: "http/before-publish",
+          invocationMode: "BEFORE_PUBLISH",
+          chatRoomFilter: "room:.*",
+          source: { type: "chat.message" },
+          target: { url: "https://example.com/webhook" },
+        },
+        flags: ["--chat-room-filter", "rooms:.*"],
+        expectedBody: {
+          ruleType: "http/before-publish",
+          chatRoomFilter: "rooms:.*",
+        },
+      },
+    ])(
+      "should send the rule's current ruleType in the PATCH body ($existing.ruleType)",
+      async ({ existing, flags, expectedBody }) => {
+        const appId = getMockConfigManager().getCurrentAppId()!;
+        const mockIntegration = {
+          ...existing,
+          id: mockRuleId,
+          appId,
+          status: "enabled",
+          version: "1.0",
+          created: Date.now(),
+          modified: Date.now(),
+        };
+
+        nockControl()
+          .get(`/v1/apps/${appId}/rules/${mockRuleId}`)
+          .reply(200, mockIntegration);
+
+        const patch = nockControl()
+          .patch(`/v1/apps/${appId}/rules/${mockRuleId}`, expectedBody)
+          .reply(200, { ...mockIntegration, ...expectedBody });
+
+        const { error } = await runCommand(
+          ["integrations:update", mockRuleId, ...flags],
+          import.meta.url,
+        );
+
+        expect(error).toBeUndefined();
+        expect(patch.isDone()).toBe(true);
+      },
+    );
   });
 
   describe("error handling", () => {
