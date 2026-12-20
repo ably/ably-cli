@@ -9,37 +9,49 @@ type CreateFlags = Interfaces.InferredFlags<
   typeof IntegrationsCreateCommand.flags
 >;
 
+// Tisane names its severity levels; the Control API stores them as 0 to 3.
+const TISANE_THRESHOLD_LEVELS = new Map([
+  ["low", 0],
+  ["medium", 1],
+  ["high", 2],
+  ["extreme", 3],
+]);
+
 // Parses repeatable "key=value" threshold flags into a numeric map, e.g.
 // ["bullying=2", "hate=1"] -> { bullying: 2, hate: 1 }. Rejects entries
 // with a missing/blank/whitespace-only value or more than one "=" rather
 // than silently coercing them — Number() trims and parses "" and " " as 0.
+// When `levels` is given, a value may also be one of its names.
 function parseThresholds(
   entries: string[] | undefined,
   fail: FailFn,
+  levels?: Map<string, number>,
 ): Record<string, number> {
   const thresholds: Record<string, number> = {};
   for (const entry of entries ?? []) {
     const parts = entry.split("=");
     const [key, rawValue] = parts;
     const trimmedValue = rawValue?.trim();
-    if (
-      parts.length !== 2 ||
-      !key ||
-      !trimmedValue ||
-      Number.isNaN(Number(trimmedValue))
-    ) {
-      fail(`Invalid --threshold value "${entry}". Expected format: key=number`);
+    const value =
+      levels?.get(trimmedValue?.toLowerCase() ?? "") ?? Number(trimmedValue);
+    if (parts.length !== 2 || !key || !trimmedValue || Number.isNaN(value)) {
+      const expected = levels
+        ? `key=number or key=${[...levels.keys()].join("|")}`
+        : "key=number";
+      fail(
+        `Invalid --threshold value "${entry}". Expected format: ${expected}`,
+      );
     }
 
-    thresholds[key] = Number(trimmedValue);
+    thresholds[key] = value;
   }
 
   return thresholds;
 }
 
 // Shared base for the moderation-vendor target shapes (hive/text-model-only,
-// tisane/text-moderation, azure/text-moderation), which all require an API
-// key and numeric thresholds, plus their own vendor-specific fields on top.
+// azure/text-moderation), which both require an API key and numeric
+// thresholds, plus their own vendor-specific fields on top.
 function buildModerationTarget(
   flags: CreateFlags,
   fail: FailFn,
@@ -62,7 +74,7 @@ function joinRequiredFlags(names: string[]): string {
 }
 
 // Chat-sourced rule types use a structurally different schema from the
-// classic Reactor-style channel rules (http, amqp, kinesis, etc.):
+// classic Reactor-style channel rules (http, amqp):
 // invocationMode + beforePublishConfig instead of requestMode, and each has
 // its own vendor-specific target shape. This table is the single source of
 // truth for that shape — required target flags, the target payload builder,
@@ -135,15 +147,18 @@ const CHAT_RULE_TYPES: Record<string, ChatRuleTypeConfig> = {
     requiredTargetFlags: ["target-url"],
   },
   "tisane/text-moderation": {
-    buildTarget: (flags, fail) =>
-      buildModerationTarget(flags, fail, {
-        ...(flags["default-language"] && {
-          defaultLanguage: flags["default-language"],
-        }),
-        ...(flags["target-model-url"] && {
-          modelUrl: flags["target-model-url"],
-        }),
+    buildTarget: (flags, fail) => ({
+      apiKey: flags["target-api-key"],
+      defaultLanguage: flags["default-language"],
+      thresholds: parseThresholds(
+        flags.threshold,
+        fail,
+        TISANE_THRESHOLD_LEVELS,
+      ),
+      ...(flags["target-model-url"] && {
+        modelUrl: flags["target-model-url"],
       }),
+    }),
     invocationMode: "BEFORE_PUBLISH",
     requiredTargetFlags: ["target-api-key"],
   },
@@ -154,9 +169,9 @@ export default class IntegrationsCreateCommand extends ControlBaseCommand {
 
   static examples = [
     '$ ably integrations create --rule-type "http" --source-type "channel.message" --target-url "https://example.com/webhook"',
-    '$ ably integrations create --rule-type "amqp" --source-type "channel.message" --channel-filter "chat:.*"',
+    '$ ably integrations create --rule-type "amqp" --source-type "channel.message" --channel-filter "chat:.*" --target-queue-id "28GY6a:us-east-1-a:my-queue"',
     '$ ably integrations create --rule-type "http/before-publish" --source-type "chat.message" --chat-room-filter "room:.*" --target-url "https://example.com/webhook"',
-    '$ ably integrations create --rule-type "tisane/text-moderation" --source-type "chat.message" --target-api-key "key" --threshold "profanity=1" --threshold "allegation=1"',
+    '$ ably integrations create --rule-type "tisane/text-moderation" --source-type "chat.message" --target-api-key "key" --threshold "profanity=high" --threshold "allegation=1"',
     '$ ably integrations create --rule-type "http" --source-type "channel.message" --target-url "https://example.com/webhook" --json',
   ];
 
@@ -175,8 +190,9 @@ export default class IntegrationsCreateCommand extends ControlBaseCommand {
       required: false,
     }),
     "default-language": Flags.string({
+      default: "*",
       description:
-        "Default language for text moderation (tisane/text-moderation)",
+        "Default language for text moderation, * for automatic detection (tisane/text-moderation)",
       required: false,
     }),
     "failed-action": Flags.string({
@@ -202,18 +218,11 @@ export default class IntegrationsCreateCommand extends ControlBaseCommand {
       required: false,
     }),
     "rule-type": Flags.string({
-      description: "Type of integration (http, amqp, etc.)",
+      description:
+        "Type of integration. Create other types, such as aws/kinesis, kafka or pulsar, in the Ably dashboard or with the Control API",
       options: [
         "http",
         "amqp",
-        "kinesis",
-        "firehose",
-        "pulsar",
-        "kafka",
-        "azure",
-        "azure-functions",
-        "mqtt",
-        "cloudmqtt",
         "http/before-publish",
         "hive/text-model-only",
         "hive/dashboard",
@@ -230,7 +239,7 @@ export default class IntegrationsCreateCommand extends ControlBaseCommand {
         "channel.message",
         "channel.presence",
         "channel.lifecycle",
-        "presence.message",
+        "channel.occupancy",
         "chat.message",
       ],
       required: true,
@@ -269,6 +278,11 @@ export default class IntegrationsCreateCommand extends ControlBaseCommand {
         "Custom model URL for the target service (hive/text-model-only, tisane/text-moderation)",
       required: false,
     }),
+    "target-queue-id": Flags.string({
+      description:
+        "ID of the Ably queue to deliver to, as listed by ably queues list (amqp)",
+      required: false,
+    }),
     "target-region": Flags.string({
       description: "AWS region (aws/lambda/before-publish)",
       required: false,
@@ -289,7 +303,7 @@ export default class IntegrationsCreateCommand extends ControlBaseCommand {
     }),
     threshold: Flags.string({
       description:
-        "Moderation threshold as key=value, repeatable (e.g. --threshold profanity=1)",
+        "Moderation threshold as key=value, repeatable (e.g. --threshold profanity=1). tisane/text-moderation also takes low, medium, high or extreme",
       multiple: true,
       required: false,
     }),
@@ -382,27 +396,20 @@ export default class IntegrationsCreateCommand extends ControlBaseCommand {
           }
 
           case "amqp": {
-            // Simplified AMQP config for demo purposes
+            if (!flags["target-queue-id"]) {
+              fail("--target-queue-id is required for AMQP integrations");
+            }
+
             integrationData.target = {
               enveloped: true,
-              exchangeName: "ably",
               format: "json",
-              headers: {},
-              immediate: false,
-              mandatory: true,
-              persistent: true,
-              queueType: "classic",
-              routingKey: "events",
+              queueId: flags["target-queue-id"],
             };
             break;
           }
 
           default: {
-            this.logWarning(
-              `Using default target for ${ruleType}. In a real implementation, more target options would be required.`,
-              flags,
-            );
-            integrationData.target = { enveloped: true, format: "json" };
+            fail(`No target is defined for --rule-type ${ruleType}`);
           }
         }
       }

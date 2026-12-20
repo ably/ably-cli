@@ -108,10 +108,17 @@ describe("integrations:create command", () => {
       expect(stdout).toContain("BEFORE_PUBLISH");
     });
 
-    it("should create an AMQP integration successfully", async () => {
+    it("should create an AMQP integration that delivers to an Ably queue", async () => {
       const appId = getMockConfigManager().getCurrentAppId()!;
+      const queueId = `${appId}:us-east-1-a:my-queue`;
       nockControl()
-        .post(`/v1/apps/${appId}/rules`)
+        .post(`/v1/apps/${appId}/rules`, {
+          ruleType: "amqp",
+          requestMode: "single",
+          source: { channelFilter: "", type: "channel.message" },
+          status: "enabled",
+          target: { enveloped: true, format: "json", queueId },
+        })
         .reply(201, {
           id: mockRuleId,
           appId,
@@ -124,7 +131,7 @@ describe("integrations:create command", () => {
           target: {
             enveloped: true,
             format: "json",
-            exchangeName: "ably",
+            queueId,
           },
           status: "enabled",
         });
@@ -136,12 +143,61 @@ describe("integrations:create command", () => {
           "amqp",
           "--source-type",
           "channel.message",
+          "--target-queue-id",
+          queueId,
         ],
         import.meta.url,
       );
 
       expect(stderr).toContain("Integration rule created:");
       expect(stdout).toContain("amqp");
+    });
+
+    it("should require --target-queue-id for AMQP integrations", async () => {
+      const { error } = await runCommand(
+        [
+          "integrations:create",
+          "--rule-type",
+          "amqp",
+          "--source-type",
+          "channel.message",
+        ],
+        import.meta.url,
+      );
+
+      expect(error).toBeDefined();
+      expect(error?.message).toMatch(
+        /--target-queue-id is required for AMQP integrations/,
+      );
+    });
+
+    // The Control API knows none of these rule types, or needs target
+    // fields the CLI has no flags for, so the CLI no longer offers them.
+    it.each([
+      "kinesis",
+      "firehose",
+      "pulsar",
+      "kafka",
+      "azure",
+      "azure-functions",
+      "mqtt",
+      "cloudmqtt",
+    ])("should reject --rule-type %s", async (ruleType) => {
+      const { error } = await runCommand(
+        [
+          "integrations:create",
+          "--rule-type",
+          ruleType,
+          "--source-type",
+          "channel.message",
+        ],
+        import.meta.url,
+      );
+
+      expect(error).toBeDefined();
+      expect(error?.message).toContain(
+        `Expected --rule-type=${ruleType} to be one of`,
+      );
     });
 
     it("should create a disabled integration when status is disabled", async () => {
@@ -481,6 +537,64 @@ describe("integrations:create command", () => {
       const integration = result.integration as Record<string, unknown>;
       const source = integration.source as Record<string, unknown>;
       expect(source.type).toBe("channel.lifecycle");
+    });
+
+    it("should accept channel.occupancy source type", async () => {
+      const appId = getMockConfigManager().getCurrentAppId()!;
+      const scope = nockControl()
+        .post(
+          `/v1/apps/${appId}/rules`,
+          (body: Record<string, unknown>) =>
+            (body.source as Record<string, unknown>).type ===
+            "channel.occupancy",
+        )
+        .reply(201, {
+          id: mockRuleId,
+          appId,
+          ruleType: "http",
+          requestMode: "single",
+          source: { channelFilter: "", type: "channel.occupancy" },
+          target: { url: "https://example.com/webhook" },
+          status: "enabled",
+          created: 1640995200000,
+          modified: 1640995200000,
+        });
+
+      const { error } = await runCommand(
+        [
+          "integrations:create",
+          "--rule-type",
+          "http",
+          "--source-type",
+          "channel.occupancy",
+          "--target-url",
+          "https://example.com/webhook",
+        ],
+        import.meta.url,
+      );
+
+      expect(error).toBeUndefined();
+      expect(scope.isDone()).toBe(true);
+    });
+
+    it("should reject presence.message source type", async () => {
+      const { error } = await runCommand(
+        [
+          "integrations:create",
+          "--rule-type",
+          "http",
+          "--source-type",
+          "presence.message",
+          "--target-url",
+          "https://example.com/webhook",
+        ],
+        import.meta.url,
+      );
+
+      expect(error).toBeDefined();
+      expect(error?.message).toContain(
+        "Expected --source-type=presence.message to be one of",
+      );
     });
 
     it("should accept chat.message source type with a chat room filter", async () => {
@@ -937,6 +1051,136 @@ describe("integrations:create command", () => {
 
       const result = parseNdjsonLines(stdout).find((r) => r.type === "result")!;
       expect(result).toHaveProperty("success", true);
+    });
+
+    it("should send defaultLanguage * for tisane/text-moderation when --default-language is omitted", async () => {
+      const appId = getMockConfigManager().getCurrentAppId()!;
+      const scope = nockControl()
+        .post(
+          `/v1/apps/${appId}/rules`,
+          (body: Record<string, unknown>) =>
+            (body.target as Record<string, unknown>).defaultLanguage === "*",
+        )
+        .reply(201, {
+          id: mockRuleId,
+          appId,
+          ruleType: "tisane/text-moderation",
+          invocationMode: "BEFORE_PUBLISH",
+          source: { type: "chat.message" },
+          target: { apiKey: "tisane-key", defaultLanguage: "*" },
+          status: "enabled",
+          created: 1640995200000,
+          modified: 1640995200000,
+        });
+
+      const { error } = await runCommand(
+        [
+          "integrations:create",
+          "--rule-type",
+          "tisane/text-moderation",
+          "--source-type",
+          "chat.message",
+          "--target-api-key",
+          "tisane-key",
+        ],
+        import.meta.url,
+      );
+
+      expect(error).toBeUndefined();
+      expect(scope.isDone()).toBe(true);
+    });
+
+    it("should map Tisane level names in --threshold to their numbers", async () => {
+      const appId = getMockConfigManager().getCurrentAppId()!;
+      const scope = nockControl()
+        .post(
+          `/v1/apps/${appId}/rules`,
+          (body: Record<string, unknown>) =>
+            JSON.stringify(
+              (body.target as Record<string, unknown>).thresholds,
+            ) === JSON.stringify({ profanity: 2, allegation: 0, insult: 3 }),
+        )
+        .reply(201, {
+          id: mockRuleId,
+          appId,
+          ruleType: "tisane/text-moderation",
+          invocationMode: "BEFORE_PUBLISH",
+          source: { type: "chat.message" },
+          target: {
+            apiKey: "tisane-key",
+            defaultLanguage: "*",
+            thresholds: { profanity: 2, allegation: 0, insult: 3 },
+          },
+          status: "enabled",
+          created: 1640995200000,
+          modified: 1640995200000,
+        });
+
+      const { error } = await runCommand(
+        [
+          "integrations:create",
+          "--rule-type",
+          "tisane/text-moderation",
+          "--source-type",
+          "chat.message",
+          "--target-api-key",
+          "tisane-key",
+          "--threshold",
+          "profanity=high",
+          "--threshold",
+          "allegation=Low",
+          "--threshold",
+          "insult=3",
+        ],
+        import.meta.url,
+      );
+
+      expect(error).toBeUndefined();
+      expect(scope.isDone()).toBe(true);
+    });
+
+    it("should reject an unknown Tisane level name in --threshold", async () => {
+      const { error } = await runCommand(
+        [
+          "integrations:create",
+          "--rule-type",
+          "tisane/text-moderation",
+          "--source-type",
+          "chat.message",
+          "--target-api-key",
+          "tisane-key",
+          "--threshold",
+          "profanity=severe",
+        ],
+        import.meta.url,
+      );
+
+      expect(error).toBeDefined();
+      expect(error?.message).toContain(
+        'Invalid --threshold value "profanity=severe". Expected format: key=number or key=low|medium|high|extreme',
+      );
+    });
+
+    it("should not accept level names in --threshold for other moderation rule types", async () => {
+      const { error } = await runCommand(
+        [
+          "integrations:create",
+          "--rule-type",
+          "hive/text-model-only",
+          "--source-type",
+          "chat.message",
+          "--target-api-key",
+          "hive-key",
+          "--threshold",
+          "bullying=high",
+        ],
+        import.meta.url,
+      );
+
+      expect(error).toBeDefined();
+      expect(error?.message).toContain(
+        'Invalid --threshold value "bullying=high". Expected format: key=number',
+      );
     });
 
     it("should create an azure/text-moderation rule", async () => {
