@@ -70,12 +70,23 @@ export default class IntegrationsUpdateCommand extends ControlBaseCommand {
       // Get current rule to preserve existing fields
       const existingRule = await controlApi.getRule(appId, args.integrationId);
 
+      const requestMode = flags["request-mode"] ?? existingRule.requestMode;
       const updatePayload: RuleUpdateData = {
         ruleType: existingRule.ruleType,
+        // The Control API refuses a channel rule's source change without
+        // requestMode, and resets a chat rule's invocationMode and
+        // beforePublishConfig to defaults when a PATCH leaves them out, so
+        // the rule's current values travel with every update.
+        ...(requestMode && { requestMode }),
+        ...(existingRule.invocationMode && {
+          invocationMode: existingRule.invocationMode,
+        }),
+        ...(existingRule.beforePublishConfig && {
+          beforePublishConfig: existingRule.beforePublishConfig,
+        }),
         ...(flags.status && {
           status: flags.status === "enabled" ? "enabled" : "disabled",
         }),
-        ...(flags["request-mode"] && { requestMode: flags["request-mode"] }),
         ...(flags.source && {
           source: JSON.parse(flags.source) as Record<string, unknown>,
         }),

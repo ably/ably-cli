@@ -143,7 +143,9 @@ export interface RuleData {
 
 // Type for updating a rule, allowing partial source/target
 export interface RuleUpdateData {
+  beforePublishConfig?: BeforePublishConfig;
   chatRoomFilter?: string;
+  invocationMode?: string;
   requestMode?: string;
   // The Control API picks the PATCH schema by ruleType, so every update
   // must carry the rule's current type, even when it is not changing.

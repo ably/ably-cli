@@ -379,10 +379,18 @@ describe("integrations:update command", () => {
       );
     });
 
-    // The Control API chooses the PATCH schema by ruleType and rejects a
-    // body without it, so each update must send the rule's current type.
+    // The Control API chooses the PATCH schema by ruleType, refuses a channel
+    // rule's source change without requestMode, and resets a chat rule's
+    // invocationMode and beforePublishConfig when a PATCH omits them.
+    const beforePublishConfig = {
+      retryTimeout: 3000,
+      maxRetries: 3,
+      failedAction: "REJECT",
+      tooManyRequestsAction: "RETRY",
+    };
     it.each([
       {
+        name: "http --status",
         existing: {
           ruleType: "http",
           requestMode: "single",
@@ -390,12 +398,33 @@ describe("integrations:update command", () => {
           target: { url: "https://example.com/webhook", format: "json" },
         },
         flags: ["--status", "disabled"],
-        expectedBody: { ruleType: "http", status: "disabled" },
+        expectedBody: {
+          ruleType: "http",
+          requestMode: "single",
+          status: "disabled",
+        },
       },
       {
+        name: "http --channel-filter",
+        existing: {
+          ruleType: "http",
+          requestMode: "batch",
+          source: { channelFilter: "chat:.*", type: "channel.message" },
+          target: { url: "https://example.com/webhook", format: "json" },
+        },
+        flags: ["--channel-filter", "^orders"],
+        expectedBody: {
+          ruleType: "http",
+          requestMode: "batch",
+          source: { channelFilter: "^orders" },
+        },
+      },
+      {
+        name: "http/before-publish --chat-room-filter",
         existing: {
           ruleType: "http/before-publish",
           invocationMode: "BEFORE_PUBLISH",
+          beforePublishConfig,
           chatRoomFilter: "room:.*",
           source: { type: "chat.message" },
           target: { url: "https://example.com/webhook" },
@@ -403,11 +432,28 @@ describe("integrations:update command", () => {
         flags: ["--chat-room-filter", "rooms:.*"],
         expectedBody: {
           ruleType: "http/before-publish",
+          invocationMode: "BEFORE_PUBLISH",
+          beforePublishConfig,
           chatRoomFilter: "rooms:.*",
         },
       },
+      {
+        name: "hive/dashboard --status",
+        existing: {
+          ruleType: "hive/dashboard",
+          invocationMode: "AFTER_PUBLISH",
+          source: { type: "chat.message" },
+          target: { apiKey: "k" },
+        },
+        flags: ["--status", "disabled"],
+        expectedBody: {
+          ruleType: "hive/dashboard",
+          invocationMode: "AFTER_PUBLISH",
+          status: "disabled",
+        },
+      },
     ])(
-      "should send the rule's current ruleType in the PATCH body ($existing.ruleType)",
+      "should carry the rule's current type and modes in the PATCH body ($name)",
       async ({ existing, flags, expectedBody }) => {
         const appId = getMockConfigManager().getCurrentAppId()!;
         const mockIntegration = {
