@@ -126,6 +126,195 @@ describe.skipIf(SHOULD_SKIP_CONTROL_E2E)("Integrations E2E Tests", () => {
     },
   );
 
+  interface UpdateScenario {
+    createArgs: string[];
+    name: string;
+    // An update run before updateArgs, to put the rule in a given state.
+    prepareArgs?: string[];
+    ruleType: string;
+    updateArgs: string[];
+    verifyUpdated: (rule: Record<string, unknown>) => void;
+  }
+
+  // The Control API validates each PATCH against the schema for the rule's
+  // type, so update is exercised for a channel rule and a chat rule.
+  const UPDATE_SCENARIOS: UpdateScenario[] = [
+    {
+      createArgs: [
+        "--source-type",
+        "channel.message",
+        "--channel-filter",
+        "^e2e-before",
+        "--target-url",
+        "https://example.com/e2e-update-before",
+      ],
+      name: "http",
+      ruleType: "http",
+      updateArgs: [
+        "--status",
+        "disabled",
+        "--channel-filter",
+        "^e2e-after",
+        "--target-url",
+        "https://example.com/e2e-update-after",
+      ],
+      verifyUpdated: (rule) => {
+        expect(rule.status).toBe("disabled");
+        expect((rule.source as Record<string, unknown>).channelFilter).toBe(
+          "^e2e-after",
+        );
+        expect((rule.target as Record<string, unknown>).url).toBe(
+          "https://example.com/e2e-update-after",
+        );
+      },
+    },
+    {
+      createArgs: [
+        "--source-type",
+        "chat.message",
+        "--chat-room-filter",
+        "room:.*",
+        "--target-url",
+        "https://example.com/e2e-chat-update-before",
+      ],
+      name: "http/before-publish",
+      ruleType: "http/before-publish",
+      updateArgs: [
+        "--chat-room-filter",
+        "rooms:.*",
+        "--target-url",
+        "https://example.com/e2e-chat-update-after",
+      ],
+      verifyUpdated: (rule) => {
+        expect(rule.chatRoomFilter).toBe("rooms:.*");
+        expect((rule.target as Record<string, unknown>).url).toBe(
+          "https://example.com/e2e-chat-update-after",
+        );
+      },
+    },
+    {
+      // The Control API resets format to json when a PATCH leaves it out.
+      createArgs: [
+        "--source-type",
+        "channel.message",
+        "--target-url",
+        "https://example.com/e2e-update-msgpack",
+      ],
+      name: "http keeps msgpack",
+      prepareArgs: ["--target", '{"format":"msgpack"}'],
+      ruleType: "http",
+      updateArgs: ["--status", "disabled"],
+      verifyUpdated: (rule) => {
+        expect(rule.status).toBe("disabled");
+        expect((rule.target as Record<string, unknown>).format).toBe("msgpack");
+      },
+    },
+  ];
+
+  describe.each(UPDATE_SCENARIOS)("update: $name", (scenario) => {
+    it(
+      "should create, update, get, and delete the rule",
+      { timeout: 30000 },
+      async () => {
+        setupTestFailureHandler(
+          `should create, update, get, and delete a ${scenario.name} rule`,
+        );
+        const env = { ABLY_ACCESS_TOKEN: E2E_ACCESS_TOKEN || "" };
+
+        const createResult = await runCommand(
+          [
+            "integrations",
+            "create",
+            "--app",
+            testAppId,
+            "--rule-type",
+            scenario.ruleType,
+            ...scenario.createArgs,
+            "--json",
+          ],
+          { env },
+        );
+
+        expect(createResult.exitCode).toBe(0);
+
+        const createRecord = parseNdjsonLines(createResult.stdout).find(
+          (r) => r.type === "result",
+        );
+        const ruleId = (
+          createRecord?.integration as Record<string, unknown> | undefined
+        )?.id as string;
+        expect(ruleId).toBeTruthy();
+
+        const prepareResult = scenario.prepareArgs
+          ? await runCommand(
+              [
+                "integrations",
+                "update",
+                "--app",
+                testAppId,
+                ...scenario.prepareArgs,
+                "--",
+                ruleId,
+              ],
+              { env },
+            )
+          : { exitCode: 0 };
+        expect(prepareResult.exitCode).toBe(0);
+
+        // The "--" separator is required because rule IDs can start with
+        // "-", which oclif would otherwise misparse as an unknown flag.
+        const updateResult = await runCommand(
+          [
+            "integrations",
+            "update",
+            "--app",
+            testAppId,
+            ...scenario.updateArgs,
+            "--json",
+            "--",
+            ruleId,
+          ],
+          { env },
+        );
+
+        expect(updateResult.exitCode).toBe(0);
+
+        const updateRecord = parseNdjsonLines(updateResult.stdout).find(
+          (r) => r.type === "result",
+        );
+        expect(updateRecord).toBeDefined();
+        scenario.verifyUpdated(updateRecord!.rule as Record<string, unknown>);
+
+        const getResult = await runCommand(
+          ["integrations", "get", "--app", testAppId, "--json", "--", ruleId],
+          { env },
+        );
+
+        expect(getResult.exitCode).toBe(0);
+
+        const getRecord = parseNdjsonLines(getResult.stdout).find(
+          (r) => r.type === "result",
+        );
+        scenario.verifyUpdated(getRecord!.rule as Record<string, unknown>);
+
+        const deleteResult = await runCommand(
+          [
+            "integrations",
+            "delete",
+            "--app",
+            testAppId,
+            "--force",
+            "--",
+            ruleId,
+          ],
+          { env },
+        );
+
+        expect(deleteResult.exitCode).toBe(0);
+      },
+    );
+  });
+
   it(
     "should create, get, list, and delete a chat-room-sourced integration rule",
     { timeout: 30000 },
