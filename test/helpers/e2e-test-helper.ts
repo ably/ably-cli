@@ -53,6 +53,25 @@ export function obfuscateSensitiveData(commandString: string): string {
 }
 
 /**
+ * Masks API key secrets (appId.keyId:secret) and token flag values in
+ * failure output, which CI prints to public logs. Narrower than
+ * obfuscateSensitiveData so timestamps and URLs stay readable.
+ */
+export function redactKeySecrets(text: string): string {
+  let redacted = text.replaceAll(
+    /([a-zA-Z0-9\-_]+\.[a-zA-Z0-9\-_]+:)[^\s'"]+/g,
+    "$1[REDACTED]",
+  );
+  for (const flag of ["--token", "--api-key", "--access-token"]) {
+    redacted = redacted.replaceAll(
+      new RegExp(`(${flag}(?:=|[ ]+))([^\\s'"]+)`, "g"),
+      "$1[REDACTED]",
+    );
+  }
+  return redacted;
+}
+
+/**
  * Generate a unique channel name to avoid collisions in tests
  */
 export function getUniqueChannelName(prefix: string): string {
@@ -883,7 +902,9 @@ export async function displayTestFailureDebugOutput(
     if (testCommands.length > 0) {
       console.error(`\n--- COMMANDS EXECUTED (${testCommands.length}) ---`);
       testCommands.forEach((cmd, index) => {
-        console.error(`[${index + 1}] ${cmd.timestamp}: ${cmd.command}`);
+        console.error(
+          `[${index + 1}] ${cmd.timestamp}: ${redactKeySecrets(cmd.command)}`,
+        );
         if (cmd.outputPath) {
           console.error(`    Output file: ${cmd.outputPath}`);
         }
@@ -891,11 +912,11 @@ export async function displayTestFailureDebugOutput(
           console.error(`    Exit code: ${cmd.result.exitCode}`);
           if (cmd.result.stdout)
             console.error(
-              `    Stdout: ${cmd.result.stdout.slice(0, 200)}${cmd.result.stdout.length > 200 ? "..." : ""}`,
+              `    Stdout: ${redactKeySecrets(cmd.result.stdout.slice(0, 200))}${cmd.result.stdout.length > 200 ? "..." : ""}`,
             );
           if (cmd.result.stderr)
             console.error(
-              `    Stderr: ${cmd.result.stderr.slice(0, 200)}${cmd.result.stderr.length > 200 ? "..." : ""}`,
+              `    Stderr: ${redactKeySecrets(cmd.result.stderr.slice(0, 200))}${cmd.result.stderr.length > 200 ? "..." : ""}`,
             );
         }
       });
@@ -933,7 +954,7 @@ export async function displayTestFailureDebugOutput(
           const content = await readProcessOutput(filePath);
           if (content.trim()) {
             console.error("File contents:");
-            console.error(content);
+            console.error(redactKeySecrets(content));
           } else {
             console.error("FILE CONTENT IS EMPTY (after processing)");
           }
