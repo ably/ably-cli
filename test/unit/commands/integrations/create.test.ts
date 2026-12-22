@@ -171,6 +171,25 @@ describe("integrations:create command", () => {
       );
     });
 
+    it("should reject a --target-queue-id that isn't a full queue ID", async () => {
+      const { error } = await runCommand(
+        [
+          "integrations:create",
+          "--rule-type",
+          "amqp",
+          "--source-type",
+          "channel.message",
+          "--target-queue-id",
+          "my-queue",
+        ],
+        import.meta.url,
+      );
+
+      expect(error?.message).toMatch(
+        /--target-queue-id must be the queue's full ID \(appId:region:name\)/,
+      );
+    });
+
     // The Control API knows none of these rule types, or needs target
     // fields the CLI has no flags for, so the CLI no longer offers them.
     it.each([

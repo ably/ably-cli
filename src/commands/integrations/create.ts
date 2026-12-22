@@ -400,6 +400,13 @@ export default class IntegrationsCreateCommand extends ControlBaseCommand {
               fail("--target-queue-id is required for AMQP integrations");
             }
 
+            // The API splits the ID on its first two colons.
+            if (!/^[^:]+:[^:]+:.+$/.test(flags["target-queue-id"])) {
+              fail(
+                "--target-queue-id must be the queue's full ID (appId:region:name), as listed by ably queues list",
+              );
+            }
+
             integrationData.target = {
               enveloped: true,
               format: "json",
