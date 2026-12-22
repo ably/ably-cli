@@ -26,8 +26,6 @@ updates:
         update-types: [major]
       # Prod majors intentionally ungrouped — reviewed individually
     ignore:
-      - dependency-name: "zod"
-        update-types: ["version-update:semver-major"]
       - dependency-name: "inquirer"
         update-types: ["version-update:semver-major"]
       - dependency-name: "typescript"
