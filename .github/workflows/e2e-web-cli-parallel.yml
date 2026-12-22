@@ -84,6 +84,11 @@ jobs:
   auth-tests:
     needs: setup
     runs-on: ubuntu-latest
+    # Jobs using the real e2e keys share one Ably account and its Control API
+    # rate limit, so they queue across PRs instead of running together.
+    concurrency:
+      group: ably-e2e-account
+      queue: max
     timeout-minutes: 15
     env:
       NO_COLOR: 1
@@ -149,6 +154,11 @@ jobs:
   session-tests:
     needs: setup
     runs-on: ubuntu-latest
+    # Jobs using the real e2e keys share one Ably account and its Control API
+    # rate limit, so they queue across PRs instead of running together.
+    concurrency:
+      group: ably-e2e-account
+      queue: max
     timeout-minutes: 20
     env:
       NO_COLOR: 1
@@ -215,6 +225,11 @@ jobs:
   ui-tests:
     needs: setup
     runs-on: ubuntu-latest
+    # Jobs using the real e2e keys share one Ably account and its Control API
+    # rate limit, so they queue across PRs instead of running together.
+    concurrency:
+      group: ably-e2e-account
+      queue: max
     timeout-minutes: 15
     env:
       NO_COLOR: 1
@@ -281,6 +296,11 @@ jobs:
   rate-limit-test:
     needs: [auth-tests, session-tests, ui-tests]
     runs-on: ubuntu-latest
+    # Jobs using the real e2e keys share one Ably account and its Control API
+    # rate limit, so they queue across PRs instead of running together.
+    concurrency:
+      group: ably-e2e-account
+      queue: max
     timeout-minutes: 10
     env:
       NO_COLOR: 1

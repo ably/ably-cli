@@ -29,6 +29,11 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    # Jobs using the real e2e keys share one Ably account and its Control API
+    # rate limit, so they queue across PRs instead of running together.
+    concurrency:
+      group: ably-e2e-account
+      queue: max
     timeout-minutes: 30
     env:
       NO_COLOR: 1
