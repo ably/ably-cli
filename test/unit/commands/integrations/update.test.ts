@@ -19,6 +19,41 @@ describe("integrations:update command", () => {
   });
 
   describe("functionality", () => {
+    it("should send the existing rule's ruleType in the PATCH body", async () => {
+      const appId = getMockConfigManager().getCurrentAppId()!;
+      const mockIntegration = {
+        id: mockRuleId,
+        appId,
+        ruleType: "aws/sqs",
+        requestMode: "single",
+        source: { channelFilter: "", type: "channel.message" },
+        target: { region: "us-east-1", awsAccountId: "123456789012" },
+        status: "enabled",
+        version: "1.0",
+        created: Date.now(),
+        modified: Date.now(),
+      };
+
+      nockControl()
+        .get(`/v1/apps/${appId}/rules/${mockRuleId}`)
+        .reply(200, mockIntegration);
+
+      let patchBody: Record<string, unknown> | undefined;
+      nockControl()
+        .patch(`/v1/apps/${appId}/rules/${mockRuleId}`, (body) => {
+          patchBody = body as Record<string, unknown>;
+          return true;
+        })
+        .reply(200, { ...mockIntegration, status: "disabled" });
+
+      await runCommand(
+        ["integrations:update", mockRuleId, "--status", "disabled"],
+        import.meta.url,
+      );
+
+      expect(patchBody).toEqual({ ruleType: "aws/sqs", status: "disabled" });
+    });
+
     it("should update channel filter", async () => {
       const appId = getMockConfigManager().getCurrentAppId()!;
       const mockIntegration = {

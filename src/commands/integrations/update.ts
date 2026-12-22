@@ -84,6 +84,8 @@ export default class IntegrationsUpdateCommand extends ControlBaseCommand {
 
       // Prepare update data - explicitly typed
       const updatePayload: Partial<PartialRuleData> = {
+        // The Control API requires ruleType on every PATCH to pick the schema.
+        ruleType: existingRule.ruleType,
         ...(flags.status && {
           status: flags.status === "enabled" ? "enabled" : "disabled",
         }),
