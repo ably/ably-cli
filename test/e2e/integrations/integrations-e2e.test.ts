@@ -128,6 +128,9 @@ describe.skipIf(SHOULD_SKIP_CONTROL_E2E)("Integrations E2E Tests", () => {
 
   interface UpdateScenario {
     createArgs: string[];
+    name: string;
+    // An update run before updateArgs, to put the rule in a given state.
+    prepareArgs?: string[];
     ruleType: string;
     updateArgs: string[];
     verifyUpdated: (rule: Record<string, unknown>) => void;
@@ -145,6 +148,7 @@ describe.skipIf(SHOULD_SKIP_CONTROL_E2E)("Integrations E2E Tests", () => {
         "--target-url",
         "https://example.com/e2e-update-before",
       ],
+      name: "http",
       ruleType: "http",
       updateArgs: [
         "--status",
@@ -173,6 +177,7 @@ describe.skipIf(SHOULD_SKIP_CONTROL_E2E)("Integrations E2E Tests", () => {
         "--target-url",
         "https://example.com/e2e-chat-update-before",
       ],
+      name: "http/before-publish",
       ruleType: "http/before-publish",
       updateArgs: [
         "--chat-room-filter",
@@ -187,15 +192,32 @@ describe.skipIf(SHOULD_SKIP_CONTROL_E2E)("Integrations E2E Tests", () => {
         );
       },
     },
+    {
+      // The Control API resets format to json when a PATCH leaves it out.
+      createArgs: [
+        "--source-type",
+        "channel.message",
+        "--target-url",
+        "https://example.com/e2e-update-msgpack",
+      ],
+      name: "http keeps msgpack",
+      prepareArgs: ["--target", '{"format":"msgpack"}'],
+      ruleType: "http",
+      updateArgs: ["--status", "disabled"],
+      verifyUpdated: (rule) => {
+        expect(rule.status).toBe("disabled");
+        expect((rule.target as Record<string, unknown>).format).toBe("msgpack");
+      },
+    },
   ];
 
-  describe.each(UPDATE_SCENARIOS)("update: $ruleType", (scenario) => {
+  describe.each(UPDATE_SCENARIOS)("update: $name", (scenario) => {
     it(
-      `should create, update, get, and delete a ${scenario.ruleType} rule`,
+      "should create, update, get, and delete the rule",
       { timeout: 30000 },
       async () => {
         setupTestFailureHandler(
-          `should create, update, get, and delete a ${scenario.ruleType} rule`,
+          `should create, update, get, and delete a ${scenario.name} rule`,
         );
         const env = { ABLY_ACCESS_TOKEN: E2E_ACCESS_TOKEN || "" };
 
@@ -222,6 +244,22 @@ describe.skipIf(SHOULD_SKIP_CONTROL_E2E)("Integrations E2E Tests", () => {
           createRecord?.integration as Record<string, unknown> | undefined
         )?.id as string;
         expect(ruleId).toBeTruthy();
+
+        const prepareResult = scenario.prepareArgs
+          ? await runCommand(
+              [
+                "integrations",
+                "update",
+                "--app",
+                testAppId,
+                ...scenario.prepareArgs,
+                "--",
+                ruleId,
+              ],
+              { env },
+            )
+          : { exitCode: 0 };
+        expect(prepareResult.exitCode).toBe(0);
 
         // The "--" separator is required because rule IDs can start with
         // "-", which oclif would otherwise misparse as an unknown flag.

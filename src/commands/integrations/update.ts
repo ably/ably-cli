@@ -5,6 +5,30 @@ import type { RuleUpdateData } from "../../services/control-api.js";
 // Rule types whose target has a `url` field updatable via --target-url.
 const HTTP_TARGET_URL_RULE_TYPES = new Set(["http", "http/before-publish"]);
 
+// Rule types whose PATCH target accepts `format`. The Control API resets
+// `format` to json when a PATCH leaves it out, so these carry it every time.
+const FORMAT_RULE_TYPES = new Set([
+  "http",
+  "http/azure-function",
+  "http/google-cloud-function",
+  "aws/kinesis",
+  "aws/sqs",
+  "amqp",
+  "amqp/external",
+  "kafka",
+  "pulsar",
+]);
+
+// GET masks credentials as `***` for tokens that aren't an account admin or
+// owner. Writing a masked value back would replace the stored credential.
+const MASK = "***";
+
+function maskedKeys(target: Record<string, unknown>): string[] {
+  return Object.entries(target)
+    .filter(([, value]) => JSON.stringify(value).includes(MASK))
+    .map(([key]) => key);
+}
+
 export default class IntegrationsUpdateCommand extends ControlBaseCommand {
   static args = {
     integrationId: Args.string({
@@ -90,14 +114,41 @@ export default class IntegrationsUpdateCommand extends ControlBaseCommand {
         ...(flags.source && {
           source: JSON.parse(flags.source) as Record<string, unknown>,
         }),
-        ...(flags.target && {
-          target: {
-            // Properly type the existing target
-            ...(existingRule.target as Record<string, unknown>),
-            ...(JSON.parse(flags.target) as Record<string, unknown>),
-          },
-        }),
       };
+
+      const existingTarget = (existingRule.target ?? {}) as Record<
+        string,
+        unknown
+      >;
+
+      if (flags.target) {
+        const userTarget = JSON.parse(flags.target) as Record<string, unknown>;
+        // The API replaces the stored target with what's sent, so the
+        // current fields travel too, unless they came back masked.
+        const hidden = maskedKeys(existingTarget).filter(
+          (key) => !(key in userTarget),
+        );
+        if (hidden.length > 0) {
+          this.fail(
+            `This rule's ${hidden.join(", ")} ${hidden.length === 1 ? "is" : "are"} hidden from your access token, so --target can't keep ${hidden.length === 1 ? "it" : "them"}. Include ${hidden.length === 1 ? "it" : "them"} in --target, or use an account admin or owner's token.`,
+            flags,
+            "integrationUpdate",
+          );
+        }
+
+        updatePayload.target = { ...existingTarget, ...userTarget };
+      }
+
+      if (
+        FORMAT_RULE_TYPES.has(existingRule.ruleType) &&
+        existingTarget.format !== undefined &&
+        updatePayload.target?.format === undefined
+      ) {
+        updatePayload.target = {
+          ...updatePayload.target,
+          format: existingTarget.format,
+        };
+      }
 
       if (flags["channel-filter"]) {
         // Ensure source exists before assigning to channelFilter

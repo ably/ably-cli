@@ -402,6 +402,7 @@ describe("integrations:update command", () => {
           ruleType: "http",
           requestMode: "single",
           status: "disabled",
+          target: { format: "json" },
         },
       },
       {
@@ -417,6 +418,105 @@ describe("integrations:update command", () => {
           ruleType: "http",
           requestMode: "batch",
           source: { channelFilter: "^orders" },
+          target: { format: "json" },
+        },
+      },
+      {
+        name: "msgpack http --status keeps msgpack",
+        existing: {
+          ruleType: "http",
+          requestMode: "single",
+          source: { channelFilter: "", type: "channel.message" },
+          target: { url: "https://example.com/webhook", format: "msgpack" },
+        },
+        flags: ["--status", "disabled"],
+        expectedBody: {
+          ruleType: "http",
+          requestMode: "single",
+          status: "disabled",
+          target: { format: "msgpack" },
+        },
+      },
+      {
+        name: "aws/kinesis --status, a type create can't make",
+        existing: {
+          ruleType: "aws/kinesis",
+          requestMode: "batch",
+          source: { channelFilter: "", type: "channel.message" },
+          target: {
+            region: "us-east-1",
+            streamName: "s",
+            partitionKey: "k",
+            format: "msgpack",
+          },
+        },
+        flags: ["--status", "disabled"],
+        expectedBody: {
+          ruleType: "aws/kinesis",
+          requestMode: "batch",
+          status: "disabled",
+          target: { format: "msgpack" },
+        },
+      },
+      {
+        name: "http --target-url keeps format",
+        existing: {
+          ruleType: "http",
+          requestMode: "single",
+          source: { channelFilter: "", type: "channel.message" },
+          target: { url: "https://example.com/webhook", format: "msgpack" },
+        },
+        flags: ["--target-url", "https://example.com/new"],
+        expectedBody: {
+          ruleType: "http",
+          requestMode: "single",
+          target: { format: "msgpack", url: "https://example.com/new" },
+        },
+      },
+      {
+        name: "http --target merges over the current target",
+        existing: {
+          ruleType: "http",
+          requestMode: "single",
+          source: { channelFilter: "", type: "channel.message" },
+          target: {
+            url: "https://example.com/webhook",
+            format: "msgpack",
+            enveloped: true,
+          },
+        },
+        flags: ["--target", '{"enveloped":false}'],
+        expectedBody: {
+          ruleType: "http",
+          requestMode: "single",
+          target: {
+            url: "https://example.com/webhook",
+            format: "msgpack",
+            enveloped: false,
+          },
+        },
+      },
+      {
+        name: "http --target supplying the masked field",
+        existing: {
+          ruleType: "http",
+          requestMode: "single",
+          source: { channelFilter: "", type: "channel.message" },
+          target: {
+            url: "https://example.com/webhook",
+            format: "json",
+            signingKeyId: "***",
+          },
+        },
+        flags: ["--target", '{"signingKeyId":"abc.def"}'],
+        expectedBody: {
+          ruleType: "http",
+          requestMode: "single",
+          target: {
+            url: "https://example.com/webhook",
+            format: "json",
+            signingKeyId: "abc.def",
+          },
         },
       },
       {
@@ -483,6 +583,37 @@ describe("integrations:update command", () => {
         expect(patch.isDone()).toBe(true);
       },
     );
+
+    it("should refuse --target when the current target has masked credentials", async () => {
+      const appId = getMockConfigManager().getCurrentAppId()!;
+      nockControl()
+        .get(`/v1/apps/${appId}/rules/${mockRuleId}`)
+        .reply(200, {
+          id: mockRuleId,
+          appId,
+          ruleType: "http",
+          requestMode: "single",
+          source: { channelFilter: "", type: "channel.message" },
+          target: {
+            url: "https://example.com/webhook?token=***",
+            format: "json",
+            signingKeyId: "***",
+          },
+          status: "enabled",
+          version: "1.0",
+          created: Date.now(),
+          modified: Date.now(),
+        });
+
+      const { error } = await runCommand(
+        ["integrations:update", mockRuleId, "--target", '{"enveloped":false}'],
+        import.meta.url,
+      );
+
+      expect(error?.message).toMatch(
+        /url, signingKeyId are hidden from your access token/,
+      );
+    });
   });
 
   describe("error handling", () => {
