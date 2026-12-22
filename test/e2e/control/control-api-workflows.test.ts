@@ -308,22 +308,25 @@ describe("Control API E2E Workflow Tests", () => {
       expect(result).toHaveProperty("success", true);
 
       const key = result.key as Record<string, unknown>;
+      // Register for cleanup before asserting, so a failed assertion
+      // doesn't leave the key live.
+      if (key.id) {
+        createdResources.keys.push(key.id as string);
+      }
+
       expect(key).toHaveProperty("name", keyName);
       expect(key).toHaveProperty("key");
 
-      // Ably expands ["*"] server-side into the full op list.
+      // Ably expands ["*"] server-side into its fine-grained operations,
+      // e.g. message-subscribe and presence-subscribe, not a bare subscribe.
       const capability =
         typeof key.capability === "string"
           ? (JSON.parse(key.capability) as Record<string, string[]>)
           : (key.capability as Record<string, string[]>);
       expect(Object.keys(capability)).toEqual(["[*]*"]);
       expect(capability["[*]*"]).toEqual(
-        expect.arrayContaining(["publish", "subscribe"]),
+        expect.arrayContaining(["publish", "message-subscribe"]),
       );
-
-      if (key.id) {
-        createdResources.keys.push(key.id as string);
-      }
     });
 
     it("should create an API key with channels-only wildcard capability", async () => {
@@ -358,22 +361,25 @@ describe("Control API E2E Workflow Tests", () => {
       expect(result).toHaveProperty("success", true);
 
       const key = result.key as Record<string, unknown>;
+      // Register for cleanup before asserting, so a failed assertion
+      // doesn't leave the key live.
+      if (key.id) {
+        createdResources.keys.push(key.id as string);
+      }
+
       expect(key).toHaveProperty("name", keyName);
       expect(key).toHaveProperty("key");
 
-      // Ably expands ["*"] server-side into the full op list.
+      // Ably expands ["*"] server-side into its fine-grained operations,
+      // e.g. message-subscribe and presence-subscribe, not a bare subscribe.
       const capability =
         typeof key.capability === "string"
           ? (JSON.parse(key.capability) as Record<string, string[]>)
           : (key.capability as Record<string, string[]>);
       expect(Object.keys(capability)).toEqual(["*"]);
       expect(capability["*"]).toEqual(
-        expect.arrayContaining(["publish", "subscribe"]),
+        expect.arrayContaining(["publish", "message-subscribe"]),
       );
-
-      if (key.id) {
-        createdResources.keys.push(key.id as string);
-      }
     });
 
     it("should list API keys", async () => {
