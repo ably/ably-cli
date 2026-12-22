@@ -26,7 +26,14 @@ export async function createTestApp(
     { env: { ABLY_ACCESS_TOKEN: E2E_ACCESS_TOKEN || "" } },
   );
   if (createResult.exitCode !== 0) {
-    throw new Error(`Failed to create test app: ${createResult.stderr}`);
+    // With --json the CLI writes its error record to stdout, not stderr.
+    const errorRecord = parseNdjsonLines(createResult.stdout).find(
+      (r) => r.type === "error",
+    );
+    const reason = errorRecord
+      ? JSON.stringify(errorRecord.error)
+      : createResult.stderr;
+    throw new Error(`Failed to create test app: ${reason}`);
   }
   const result = parseNdjsonLines(createResult.stdout).find(
     (r) => r.type === "result",
