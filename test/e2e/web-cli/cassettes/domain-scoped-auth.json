@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "tests": {
+    "Domain-Scoped Authentication E2E Tests > should clear only current domain credentials when clearing": [],
+    "Domain-Scoped Authentication E2E Tests > should not share credentials between different domains": [
+      {
+        "at": 515,
+        "connection": 0,
+        "type": "open",
+        "url": "/"
+      },
+      {
+        "at": 550,
+        "connection": 0,
+        "type": "client",
+        "kind": "auth",
+        "data": "{\"environmentVariables\":{\"ABLY_WEB_CLI_MODE\":\"true\",\"PS1\":\"ably> \"},\"config\":\"REDACTED\",\"signature\":\"REDACTED\",\"apiKey\":\"REDACTED\",\"ciAuthToken\":\"REDACTED\"}"
+      },
+      {
+        "at": 1338,
+        "connection": 0,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"status\",\"payload\":\"connecting\"}",
+        "binary": true
+      },
+      {
+        "at": 2214,
+        "connection": 0,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"status\",\"payload\":\"connected\"}",
+        "binary": true
+      },
+      {
+        "at": 2214,
+        "connection": 0,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"hello\",\"sessionId\":\"5b1a8ddf-2f6a-44b9-b27e-de209e7f7344\"}",
+        "binary": true
+      },
+      {
+        "at": 2675,
+        "connection": 0,
+        "type": "close",
+        "by": "client",
+        "code": 1001,
+        "reason": ""
+      }
+    ],
+    "Domain-Scoped Authentication E2E Tests > should store credentials scoped to WebSocket domain": [
+      {
+        "at": 184,
+        "connection": 0,
+        "type": "open",
+        "url": "/"
+      },
+      {
+        "at": 197,
+        "connection": 0,
+        "type": "client",
+        "kind": "auth",
+        "data": "{\"environmentVariables\":{\"ABLY_WEB_CLI_MODE\":\"true\",\"PS1\":\"ably> \"},\"config\":\"REDACTED\",\"signature\":\"REDACTED\",\"apiKey\":\"REDACTED\",\"ciAuthToken\":\"REDACTED\"}"
+      },
+      {
+        "at": 1544,
+        "connection": 0,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"status\",\"payload\":\"connecting\"}",
+        "binary": true
+      },
+      {
+        "at": 2088,
+        "connection": 0,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"status\",\"payload\":\"connected\"}",
+        "binary": true
+      },
+      {
+        "at": 2088,
+        "connection": 0,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"hello\",\"sessionId\":\"e648ace6-edb1-4c4e-9051-56eff42fe76f\"}",
+        "binary": true
+      },
+      {
+        "at": 2442,
+        "connection": 0,
+        "type": "close",
+        "by": "client",
+        "code": 1001,
+        "reason": ""
+      }
+    ]
+  }
+}
