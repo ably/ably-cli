@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Auth Capability Scoping E2E Tests > should allow publish on a channel matching the key's resource scope"
+    },
+    {
+      "type": "request",
+      "id": 0,
+      "method": "POST",
+      "path": "/channels/allowed-scope-test/messages",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "data": "hello-scoped",
+          "id": "asNOLJ/Fczcb:0",
+          "action": 0,
+          "size": 12
+        }
+      ],
+      "test": "Auth Capability Scoping E2E Tests > should allow publish on a channel matching the key's resource scope"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 401,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "x-ably-errorcode": "40160",
+        "x-ably-errormessage": "Unauthorized to publish to channel"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "error": {
+          "message": "Unauthorized to publish to channel",
+          "href": "https://help.ably.io/error/40160",
+          "code": 40160,
+          "statusCode": 401
+        }
+      },
+      "test": "Auth Capability Scoping E2E Tests > should allow publish on a channel matching the key's resource scope"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Auth Capability Scoping E2E Tests > should reject publish on a channel outside the key's resource scope"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "method": "POST",
+      "path": "/channels/forbidden-channel/messages",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "data": "hello-scoped",
+          "id": "I1HImVUfUuUN:0",
+          "action": 0,
+          "size": 12
+        }
+      ],
+      "test": "Auth Capability Scoping E2E Tests > should reject publish on a channel outside the key's resource scope"
+    },
+    {
+      "type": "response",
+      "id": 1,
+      "status": 401,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "x-ably-errorcode": "40160",
+        "x-ably-errormessage": "Unauthorized to publish to channel"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "error": {
+          "message": "Unauthorized to publish to channel",
+          "href": "https://help.ably.io/error/40160",
+          "code": 40160,
+          "statusCode": 401
+        }
+      },
+      "test": "Auth Capability Scoping E2E Tests > should reject publish on a channel outside the key's resource scope"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Auth Capability Scoping E2E Tests > should reject history on a channel when the key lacks the history op"
+    },
+    {
+      "type": "request",
+      "id": 2,
+      "method": "GET",
+      "path": "/channels/allowed-scope-test/messages?direction=backwards&limit=50",
+      "encoding": "text",
+      "body": null,
+      "test": "Auth Capability Scoping E2E Tests > should reject history on a channel when the key lacks the history op"
+    },
+    {
+      "type": "response",
+      "id": 2,
+      "status": 401,
+      "headers": {
+        "content-type": "application/json",
+        "x-ably-errorcode": "40160",
+        "x-ably-errormessage": "action not permitted, app = 4igf0w"
+      },
+      "encoding": "json",
+      "body": {
+        "error": {
+          "message": "action not permitted, app = 4igf0w",
+          "code": 40160,
+          "statusCode": 401,
+          "nonfatal": false,
+          "href": "https://help.ably.io/error/40160",
+          "serverId": "frontend.460a.1.eu-west-1-A.i-05e78c950e10c34ac.108fzSZFwCAQvd"
+        }
+      },
+      "test": "Auth Capability Scoping E2E Tests > should reject history on a channel when the key lacks the history op"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

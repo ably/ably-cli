@@ -1,0 +1,538 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Rooms Presence E2E Tests > rooms presence enter > should enter presence in a room and hold"
+    },
+    {
+      "type": "open",
+      "conn": 0,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "pres-client-0",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence enter > should enter presence in a room and hold"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "aL4UuBKYem",
+        "connectionDetails": {
+          "clientId": "pres-client-0",
+          "connectionKey": "108uOaNQwVplsj!aL4UuBKYemAQNOWIgYTcim-15a2e7",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.f64f.eu-west-1-A.i-0c75cfcf077bda465.108uOaNQwVplsj",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence enter > should enter presence in a room and hold"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "room-pres-test-341823c7-839a-4bd8-afb9-cf93c80d2424::$chat",
+        "params": {
+          "agent": "chat-js/2.0.0"
+        },
+        "flags": 3080192
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence enter > should enter presence in a room and hold"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "room-pres-test-341823c7-839a-4bd8-afb9-cf93c80d2424::$chat",
+        "channelSerial": "01798047025997-000@108AXm9aQCAQXK49048887",
+        "flags": 3080257
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence enter > should enter presence in a room and hold"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "room-pres-test-341823c7-839a-4bd8-afb9-cf93c80d2424::$chat",
+        "presence": [
+          {
+            "action": 2
+          }
+        ],
+        "msgSerial": 0
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence enter > should enter presence in a room and hold"
+    },
+    {
+      "type": "close",
+      "conn": 0,
+      "by": "client",
+      "code": 1006,
+      "test": "Rooms Presence E2E Tests > rooms presence enter > should enter presence in a room and hold"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "aL4UuBKYem:0",
+        "channel": "room-pres-test-341823c7-839a-4bd8-afb9-cf93c80d2424::$chat",
+        "channelSerial": "01798047026036-000@108AXm9aQCAQXK49048887",
+        "connectionId": "aL4UuBKYem",
+        "presence": [
+          {
+            "id": "aL4UuBKYem:0:0",
+            "timestamp": 1798047026036,
+            "clientId": "pres-client-0",
+            "connectionId": "aL4UuBKYem",
+            "action": 2
+          }
+        ],
+        "timestamp": 1798047026036
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence enter > should enter presence in a room and hold"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 0,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence enter > should enter presence in a room and hold"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Rooms Presence E2E Tests > rooms presence enter > should enter presence with JSON output"
+    },
+    {
+      "type": "open",
+      "conn": 1,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "pres-client-1",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence enter > should enter presence with JSON output"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "R3jrULxicz",
+        "connectionDetails": {
+          "clientId": "pres-client-1",
+          "connectionKey": "108oRXxCQJntNH!R3jrULxiczAUxBpbyzJyGz-1576ec",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.d2b4.eu-west-1-A.i-031d4b3f5cec5b757.108oRXxCQJntNH",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence enter > should enter presence with JSON output"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "room-pres-test-750640cb-157d-44b0-8e1c-fa8fbf68d4a0::$chat",
+        "params": {
+          "agent": "chat-js/2.0.0"
+        },
+        "flags": 3080192
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence enter > should enter presence with JSON output"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "room-pres-test-750640cb-157d-44b0-8e1c-fa8fbf68d4a0::$chat",
+        "channelSerial": "01798047026727-000@108-qhmvwCAQXk31596308",
+        "flags": 3080257
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence enter > should enter presence with JSON output"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "room-pres-test-750640cb-157d-44b0-8e1c-fa8fbf68d4a0::$chat",
+        "presence": [
+          {
+            "action": 2
+          }
+        ],
+        "msgSerial": 0
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence enter > should enter presence with JSON output"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "R3jrULxicz:0",
+        "channel": "room-pres-test-750640cb-157d-44b0-8e1c-fa8fbf68d4a0::$chat",
+        "channelSerial": "01798047026767-000@108-qhmvwCAQXk31596308",
+        "connectionId": "R3jrULxicz",
+        "presence": [
+          {
+            "id": "R3jrULxicz:0:0",
+            "timestamp": 1798047026767,
+            "clientId": "pres-client-1",
+            "connectionId": "R3jrULxicz",
+            "action": 2
+          }
+        ],
+        "timestamp": 1798047026767
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence enter > should enter presence with JSON output"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 0,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence enter > should enter presence with JSON output"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "room-pres-test-750640cb-157d-44b0-8e1c-fa8fbf68d4a0::$chat",
+        "channelSerial": "e5b70fd2:",
+        "presence": [
+          {
+            "id": "R3jrULxicz:0:0",
+            "timestamp": 1798047026767,
+            "clientId": "pres-client-1",
+            "connectionId": "R3jrULxicz",
+            "action": 1
+          }
+        ]
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence enter > should enter presence with JSON output"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 12,
+        "channel": "room-pres-test-750640cb-157d-44b0-8e1c-fa8fbf68d4a0::$chat"
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence enter > should enter presence with JSON output"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 13,
+        "channel": "room-pres-test-750640cb-157d-44b0-8e1c-fa8fbf68d4a0::$chat"
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence enter > should enter presence with JSON output"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence enter > should enter presence with JSON output"
+    },
+    {
+      "type": "close",
+      "conn": 1,
+      "by": "client",
+      "code": 1005,
+      "test": "Rooms Presence E2E Tests > rooms presence enter > should enter presence with JSON output"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 8
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence enter > should enter presence with JSON output"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Rooms Presence E2E Tests > rooms presence get > should get presence members for a room"
+    },
+    {
+      "type": "open",
+      "conn": 2,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "pres-client-2",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence get > should get presence members for a room"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "9-5rUHsLhp",
+        "connectionDetails": {
+          "clientId": "pres-client-2",
+          "connectionKey": "108X4qRLAKJ1E8!9-5rUHsLhpAYmjJYNkuNp0-38c71",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.acad.eu-west-1-A.i-09f1fdb52d3f509d7.108X4qRLAKJ1E8",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence get > should get presence members for a room"
+    },
+    {
+      "type": "client",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "room-pres-test-1dc0e056-0933-4143-b332-f47d8963f032::$chat",
+        "params": {
+          "agent": "chat-js/2.0.0"
+        },
+        "flags": 3080192
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence get > should get presence members for a room"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "room-pres-test-1dc0e056-0933-4143-b332-f47d8963f032::$chat",
+        "channelSerial": "01798047029534-000@108bZzAcQCAR7194292171",
+        "flags": 3080257
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence get > should get presence members for a room"
+    },
+    {
+      "type": "client",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "room-pres-test-1dc0e056-0933-4143-b332-f47d8963f032::$chat",
+        "presence": [
+          {
+            "action": 2
+          }
+        ],
+        "msgSerial": 0
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence get > should get presence members for a room"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "9-5rUHsLhp:0",
+        "channel": "room-pres-test-1dc0e056-0933-4143-b332-f47d8963f032::$chat",
+        "channelSerial": "01798047029574-000@108bZzAcQCAR7194292171",
+        "connectionId": "9-5rUHsLhp",
+        "presence": [
+          {
+            "id": "9-5rUHsLhp:0:0",
+            "timestamp": 1798047029574,
+            "clientId": "pres-client-2",
+            "connectionId": "9-5rUHsLhp",
+            "action": 2
+          }
+        ],
+        "timestamp": 1798047029574
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence get > should get presence members for a room"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 0,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence get > should get presence members for a room"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "room-pres-test-1dc0e056-0933-4143-b332-f47d8963f032::$chat",
+        "channelSerial": "3fd1df45:",
+        "presence": [
+          {
+            "id": "9-5rUHsLhp:0:0",
+            "timestamp": 1798047029574,
+            "clientId": "pres-client-2",
+            "connectionId": "9-5rUHsLhp",
+            "action": 1
+          }
+        ]
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence get > should get presence members for a room"
+    },
+    {
+      "type": "request",
+      "id": 0,
+      "method": "GET",
+      "path": "/channels/room-pres-test-1dc0e056-0933-4143-b332-f47d8963f032%3A%3A%24chat/presence?limit=100",
+      "encoding": "text",
+      "body": null,
+      "test": "Rooms Presence E2E Tests > rooms presence get > should get presence members for a room"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./presence?limit=100>; rel=\"first\", <./presence?limit=100>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "9-5rUHsLhp:0:0",
+          "timestamp": 1798047029574,
+          "clientId": "pres-client-2",
+          "connectionId": "9-5rUHsLhp",
+          "action": 1
+        }
+      ],
+      "test": "Rooms Presence E2E Tests > rooms presence get > should get presence members for a room"
+    },
+    {
+      "type": "client",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 12,
+        "channel": "room-pres-test-1dc0e056-0933-4143-b332-f47d8963f032::$chat"
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence get > should get presence members for a room"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 13,
+        "channel": "room-pres-test-1dc0e056-0933-4143-b332-f47d8963f032::$chat"
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence get > should get presence members for a room"
+    },
+    {
+      "type": "client",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Rooms Presence E2E Tests > rooms presence get > should get presence members for a room"
+    },
+    {
+      "type": "close",
+      "conn": 2,
+      "by": "client",
+      "code": 1005,
+      "test": "Rooms Presence E2E Tests > rooms presence get > should get presence members for a room"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

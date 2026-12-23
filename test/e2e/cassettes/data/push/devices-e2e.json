@@ -1,0 +1,1381 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Devices E2E Tests > push devices save > should register an Android device with FCM token"
+    },
+    {
+      "type": "request",
+      "id": 0,
+      "method": "PUT",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-android-save",
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-android-save",
+        "platform": "android",
+        "formFactor": "phone",
+        "clientId": "e2e-test-user",
+        "push": {
+          "recipient": {
+            "transportType": "fcm",
+            "registrationToken": "fake-fcm-token-1798046754944"
+          }
+        }
+      },
+      "test": "Push Devices E2E Tests > push devices save > should register an Android device with FCM token"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-android-save",
+        "appId": "LWFlqA",
+        "clientId": "e2e-test-user",
+        "platform": "android",
+        "formFactor": "phone",
+        "modified": 1798046756164,
+        "push": {
+          "state": "ACTIVE",
+          "recipient": {
+            "transportType": "fcm",
+            "registrationToken": "fake-fcm-token-1798046754944"
+          }
+        },
+        "deviceIdentityToken": {
+          "token": "REDACTED",
+          "keyName": "LWFlqA.4_SgcA",
+          "issued": 1798046756318,
+          "expires": 1829582756318,
+          "capability": "{}",
+          "clientId": "e2e-test-user"
+        }
+      },
+      "test": "Push Devices E2E Tests > push devices save > should register an Android device with FCM token"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "method": "GET",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-android-save",
+      "encoding": "text",
+      "body": null,
+      "test": "Push Devices E2E Tests > push devices save > should register an Android device with FCM token"
+    },
+    {
+      "type": "response",
+      "id": 1,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-android-save",
+        "appId": "LWFlqA",
+        "clientId": "e2e-test-user",
+        "platform": "android",
+        "formFactor": "phone",
+        "modified": 1798046756164,
+        "push": {
+          "state": "ACTIVE",
+          "recipient": {
+            "transportType": "fcm",
+            "registrationToken": "fake-fcm-token-1798046754944"
+          }
+        }
+      },
+      "test": "Push Devices E2E Tests > push devices save > should register an Android device with FCM token"
+    },
+    {
+      "type": "request",
+      "id": 2,
+      "method": "DELETE",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-android-save",
+      "encoding": "text",
+      "body": null,
+      "test": "Push Devices E2E Tests > push devices save > should register an Android device with FCM token"
+    },
+    {
+      "type": "response",
+      "id": 2,
+      "status": 204,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": null,
+      "test": "Push Devices E2E Tests > push devices save > should register an Android device with FCM token"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Devices E2E Tests > push devices save > should register an iOS device with APNs token"
+    },
+    {
+      "type": "request",
+      "id": 3,
+      "method": "PUT",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-ios-save",
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-ios-save",
+        "platform": "ios",
+        "formFactor": "tablet",
+        "push": {
+          "recipient": {
+            "transportType": "apns",
+            "deviceToken": "fake-apns-token-1798046757001"
+          }
+        }
+      },
+      "test": "Push Devices E2E Tests > push devices save > should register an iOS device with APNs token"
+    },
+    {
+      "type": "response",
+      "id": 3,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-ios-save",
+        "appId": "LWFlqA",
+        "platform": "ios",
+        "formFactor": "tablet",
+        "modified": 1798046758195,
+        "push": {
+          "state": "ACTIVE",
+          "recipient": {
+            "transportType": "apns",
+            "deviceToken": "fake-apns-token-1798046757001",
+            "apnsDeviceTokens": {
+              "default": "fake-apns-token-1798046757001"
+            }
+          }
+        },
+        "deviceIdentityToken": {
+          "token": "REDACTED",
+          "keyName": "LWFlqA.4_SgcA",
+          "issued": 1798046758337,
+          "expires": 1829582758337,
+          "capability": "{}"
+        }
+      },
+      "test": "Push Devices E2E Tests > push devices save > should register an iOS device with APNs token"
+    },
+    {
+      "type": "request",
+      "id": 4,
+      "method": "DELETE",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-ios-save",
+      "encoding": "text",
+      "body": null,
+      "test": "Push Devices E2E Tests > push devices save > should register an iOS device with APNs token"
+    },
+    {
+      "type": "response",
+      "id": 4,
+      "status": 204,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": null,
+      "test": "Push Devices E2E Tests > push devices save > should register an iOS device with APNs token"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Devices E2E Tests > push devices save > should output JSON when --json flag is used"
+    },
+    {
+      "type": "request",
+      "id": 5,
+      "method": "PUT",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-json-save",
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-json-save",
+        "platform": "android",
+        "formFactor": "phone",
+        "push": {
+          "recipient": {
+            "transportType": "fcm",
+            "registrationToken": "fake-fcm-token-json-1798046758796"
+          }
+        }
+      },
+      "test": "Push Devices E2E Tests > push devices save > should output JSON when --json flag is used"
+    },
+    {
+      "type": "response",
+      "id": 5,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-json-save",
+        "appId": "LWFlqA",
+        "platform": "android",
+        "formFactor": "phone",
+        "modified": 1798046760247,
+        "push": {
+          "state": "ACTIVE",
+          "recipient": {
+            "transportType": "fcm",
+            "registrationToken": "fake-fcm-token-json-1798046758796"
+          }
+        },
+        "deviceIdentityToken": {
+          "token": "REDACTED",
+          "keyName": "LWFlqA.4_SgcA",
+          "issued": 1798046760468,
+          "expires": 1829582760468,
+          "capability": "{}"
+        }
+      },
+      "test": "Push Devices E2E Tests > push devices save > should output JSON when --json flag is used"
+    },
+    {
+      "type": "request",
+      "id": 6,
+      "method": "DELETE",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-json-save",
+      "encoding": "text",
+      "body": null,
+      "test": "Push Devices E2E Tests > push devices save > should output JSON when --json flag is used"
+    },
+    {
+      "type": "response",
+      "id": 6,
+      "status": 204,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": null,
+      "test": "Push Devices E2E Tests > push devices save > should output JSON when --json flag is used"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "request",
+      "id": 7,
+      "method": "PUT",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-get-test",
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-get-test",
+        "platform": "android",
+        "formFactor": "phone",
+        "clientId": "e2e-get-test-user",
+        "push": {
+          "recipient": {
+            "transportType": "fcm",
+            "registrationToken": "fake-token-get-1798046761062"
+          }
+        }
+      },
+      "test": "(hooks)"
+    },
+    {
+      "type": "response",
+      "id": 7,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-get-test",
+        "appId": "LWFlqA",
+        "clientId": "e2e-get-test-user",
+        "platform": "android",
+        "formFactor": "phone",
+        "modified": 1798046761263,
+        "push": {
+          "state": "ACTIVE",
+          "recipient": {
+            "transportType": "fcm",
+            "registrationToken": "fake-token-get-1798046761062"
+          }
+        },
+        "deviceIdentityToken": {
+          "token": "REDACTED",
+          "keyName": "LWFlqA.4_SgcA",
+          "issued": 1798046761455,
+          "expires": 1829582761455,
+          "capability": "{}",
+          "clientId": "e2e-get-test-user"
+        }
+      },
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Devices E2E Tests > push devices get > should get device details by ID"
+    },
+    {
+      "type": "request",
+      "id": 8,
+      "method": "GET",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-get-test",
+      "encoding": "text",
+      "body": null,
+      "test": "Push Devices E2E Tests > push devices get > should get device details by ID"
+    },
+    {
+      "type": "response",
+      "id": 8,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-get-test",
+        "appId": "LWFlqA",
+        "clientId": "e2e-get-test-user",
+        "platform": "android",
+        "formFactor": "phone",
+        "modified": 1798046761263,
+        "push": {
+          "state": "ACTIVE",
+          "recipient": {
+            "transportType": "fcm",
+            "registrationToken": "fake-token-get-1798046761062"
+          }
+        }
+      },
+      "test": "Push Devices E2E Tests > push devices get > should get device details by ID"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Devices E2E Tests > push devices get > should output JSON when --json flag is used"
+    },
+    {
+      "type": "request",
+      "id": 9,
+      "method": "GET",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-get-test",
+      "encoding": "text",
+      "body": null,
+      "test": "Push Devices E2E Tests > push devices get > should output JSON when --json flag is used"
+    },
+    {
+      "type": "response",
+      "id": 9,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-get-test",
+        "appId": "LWFlqA",
+        "clientId": "e2e-get-test-user",
+        "platform": "android",
+        "formFactor": "phone",
+        "modified": 1798046761263,
+        "push": {
+          "state": "ACTIVE",
+          "recipient": {
+            "transportType": "fcm",
+            "registrationToken": "fake-token-get-1798046761062"
+          }
+        }
+      },
+      "test": "Push Devices E2E Tests > push devices get > should output JSON when --json flag is used"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Devices E2E Tests > push devices get > should handle non-existent device"
+    },
+    {
+      "type": "request",
+      "id": 10,
+      "method": "GET",
+      "path": "/push/deviceRegistrations/non-existent-device-12345",
+      "encoding": "text",
+      "body": null,
+      "test": "Push Devices E2E Tests > push devices get > should handle non-existent device"
+    },
+    {
+      "type": "response",
+      "id": 10,
+      "status": 404,
+      "headers": {
+        "content-type": "application/json",
+        "x-ably-errorcode": "40400",
+        "x-ably-errormessage": "device with ID non-existent-device-12345 not found"
+      },
+      "encoding": "json",
+      "body": {
+        "error": {
+          "message": "device with ID non-existent-device-12345 not found",
+          "code": 40400,
+          "statusCode": 404,
+          "nonfatal": false,
+          "href": "https://help.ably.io/error/40400",
+          "serverId": "frontend.b658.1.eu-west-1-A.i-06938108372ebf702.108enz9WACAQxk"
+        }
+      },
+      "test": "Push Devices E2E Tests > push devices get > should handle non-existent device"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "request",
+      "id": 11,
+      "method": "DELETE",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-get-test",
+      "encoding": "text",
+      "body": null,
+      "test": "(hooks)"
+    },
+    {
+      "type": "response",
+      "id": 11,
+      "status": 204,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": null,
+      "test": "(hooks)"
+    },
+    {
+      "type": "request",
+      "id": 12,
+      "method": "PUT",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-list-0",
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-list-0",
+        "platform": "android",
+        "formFactor": "phone",
+        "clientId": "e2e-list-test-user",
+        "push": {
+          "recipient": {
+            "transportType": "fcm",
+            "registrationToken": "fake-fcm-list-0-1798046766289"
+          }
+        }
+      },
+      "test": "(hooks)"
+    },
+    {
+      "type": "response",
+      "id": 12,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-list-0",
+        "appId": "LWFlqA",
+        "clientId": "e2e-list-test-user",
+        "platform": "android",
+        "formFactor": "phone",
+        "modified": 1798046766367,
+        "push": {
+          "state": "ACTIVE",
+          "recipient": {
+            "transportType": "fcm",
+            "registrationToken": "fake-fcm-list-0-1798046766289"
+          }
+        },
+        "deviceIdentityToken": {
+          "token": "REDACTED",
+          "keyName": "LWFlqA.4_SgcA",
+          "issued": 1798046766472,
+          "expires": 1829582766472,
+          "capability": "{}",
+          "clientId": "e2e-list-test-user"
+        }
+      },
+      "test": "(hooks)"
+    },
+    {
+      "type": "request",
+      "id": 13,
+      "method": "PUT",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-list-1",
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-list-1",
+        "platform": "ios",
+        "formFactor": "phone",
+        "clientId": "e2e-list-test-user",
+        "push": {
+          "recipient": {
+            "transportType": "apns",
+            "deviceToken": "fake-apns-list-1-1798046766455"
+          }
+        }
+      },
+      "test": "(hooks)"
+    },
+    {
+      "type": "response",
+      "id": 13,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-list-1",
+        "appId": "LWFlqA",
+        "clientId": "e2e-list-test-user",
+        "platform": "ios",
+        "formFactor": "phone",
+        "modified": 1798046766532,
+        "push": {
+          "state": "ACTIVE",
+          "recipient": {
+            "transportType": "apns",
+            "deviceToken": "fake-apns-list-1-1798046766455",
+            "apnsDeviceTokens": {
+              "default": "fake-apns-list-1-1798046766455"
+            }
+          }
+        },
+        "deviceIdentityToken": {
+          "token": "REDACTED",
+          "keyName": "LWFlqA.4_SgcA",
+          "issued": 1798046766669,
+          "expires": 1829582766669,
+          "capability": "{}",
+          "clientId": "e2e-list-test-user"
+        }
+      },
+      "test": "(hooks)"
+    },
+    {
+      "type": "request",
+      "id": 14,
+      "method": "PUT",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-list-2",
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-list-2",
+        "platform": "android",
+        "formFactor": "phone",
+        "clientId": "e2e-list-test-user",
+        "push": {
+          "recipient": {
+            "transportType": "fcm",
+            "registrationToken": "fake-fcm-list-2-1798046766652"
+          }
+        }
+      },
+      "test": "(hooks)"
+    },
+    {
+      "type": "response",
+      "id": 14,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-list-2",
+        "appId": "LWFlqA",
+        "clientId": "e2e-list-test-user",
+        "platform": "android",
+        "formFactor": "phone",
+        "modified": 1798046766730,
+        "push": {
+          "state": "ACTIVE",
+          "recipient": {
+            "transportType": "fcm",
+            "registrationToken": "fake-fcm-list-2-1798046766652"
+          }
+        },
+        "deviceIdentityToken": {
+          "token": "REDACTED",
+          "keyName": "LWFlqA.4_SgcA",
+          "issued": 1798046766846,
+          "expires": 1829582766846,
+          "capability": "{}",
+          "clientId": "e2e-list-test-user"
+        }
+      },
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Devices E2E Tests > push devices list > should list devices"
+    },
+    {
+      "type": "request",
+      "id": 15,
+      "method": "GET",
+      "path": "/push/deviceRegistrations?limit=100",
+      "encoding": "text",
+      "body": null,
+      "test": "Push Devices E2E Tests > push devices list > should list devices"
+    },
+    {
+      "type": "response",
+      "id": 15,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./push/deviceRegistrations?limit=100&format=msgpack>; rel=\"current\", <./push/deviceRegistrations?limit=100&format=msgpack>; rel=\"first\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "cli-e2e-test-1798046754942-list-2",
+          "clientId": "e2e-list-test-user",
+          "platform": "android",
+          "formFactor": "phone",
+          "modified": 1798046766730,
+          "push": {
+            "state": "ACTIVE",
+            "recipient": {
+              "transportType": "fcm",
+              "registrationToken": "fake-fcm-list-2-1798046766652"
+            }
+          }
+        },
+        {
+          "id": "cli-e2e-test-1798046754942-list-1",
+          "clientId": "e2e-list-test-user",
+          "platform": "ios",
+          "formFactor": "phone",
+          "modified": 1798046766532,
+          "push": {
+            "state": "ACTIVE",
+            "recipient": {
+              "transportType": "apns",
+              "deviceToken": "fake-apns-list-1-1798046766455",
+              "apnsDeviceTokens": {
+                "default": "fake-apns-list-1-1798046766455"
+              }
+            }
+          }
+        },
+        {
+          "id": "cli-e2e-test-1798046754942-list-0",
+          "clientId": "e2e-list-test-user",
+          "platform": "android",
+          "formFactor": "phone",
+          "modified": 1798046766367,
+          "push": {
+            "state": "ACTIVE",
+            "recipient": {
+              "transportType": "fcm",
+              "registrationToken": "fake-fcm-list-0-1798046766289"
+            }
+          }
+        }
+      ],
+      "test": "Push Devices E2E Tests > push devices list > should list devices"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Devices E2E Tests > push devices list > should filter by client ID"
+    },
+    {
+      "type": "request",
+      "id": 16,
+      "method": "GET",
+      "path": "/push/deviceRegistrations?limit=100&clientId=e2e-list-test-user",
+      "encoding": "text",
+      "body": null,
+      "test": "Push Devices E2E Tests > push devices list > should filter by client ID"
+    },
+    {
+      "type": "response",
+      "id": 16,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./push/deviceRegistrations?limit=100&clientId=e2e-list-test-user&format=msgpack>; rel=\"current\", <./push/deviceRegistrations?limit=100&clientId=e2e-list-test-user&format=msgpack>; rel=\"first\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "cli-e2e-test-1798046754942-list-2",
+          "clientId": "e2e-list-test-user",
+          "platform": "android",
+          "formFactor": "phone",
+          "modified": 1798046766730,
+          "push": {
+            "state": "ACTIVE",
+            "recipient": {
+              "transportType": "fcm",
+              "registrationToken": "fake-fcm-list-2-1798046766652"
+            }
+          }
+        },
+        {
+          "id": "cli-e2e-test-1798046754942-list-1",
+          "clientId": "e2e-list-test-user",
+          "platform": "ios",
+          "formFactor": "phone",
+          "modified": 1798046766532,
+          "push": {
+            "state": "ACTIVE",
+            "recipient": {
+              "transportType": "apns",
+              "deviceToken": "fake-apns-list-1-1798046766455",
+              "apnsDeviceTokens": {
+                "default": "fake-apns-list-1-1798046766455"
+              }
+            }
+          }
+        },
+        {
+          "id": "cli-e2e-test-1798046754942-list-0",
+          "clientId": "e2e-list-test-user",
+          "platform": "android",
+          "formFactor": "phone",
+          "modified": 1798046766367,
+          "push": {
+            "state": "ACTIVE",
+            "recipient": {
+              "transportType": "fcm",
+              "registrationToken": "fake-fcm-list-0-1798046766289"
+            }
+          }
+        }
+      ],
+      "test": "Push Devices E2E Tests > push devices list > should filter by client ID"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Devices E2E Tests > push devices list > should output JSON when --json flag is used"
+    },
+    {
+      "type": "request",
+      "id": 17,
+      "method": "GET",
+      "path": "/push/deviceRegistrations?limit=100&clientId=e2e-list-test-user",
+      "encoding": "text",
+      "body": null,
+      "test": "Push Devices E2E Tests > push devices list > should output JSON when --json flag is used"
+    },
+    {
+      "type": "response",
+      "id": 17,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./push/deviceRegistrations?limit=100&clientId=e2e-list-test-user&format=msgpack>; rel=\"current\", <./push/deviceRegistrations?limit=100&clientId=e2e-list-test-user&format=msgpack>; rel=\"first\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "cli-e2e-test-1798046754942-list-2",
+          "clientId": "e2e-list-test-user",
+          "platform": "android",
+          "formFactor": "phone",
+          "modified": 1798046766730,
+          "push": {
+            "state": "ACTIVE",
+            "recipient": {
+              "transportType": "fcm",
+              "registrationToken": "fake-fcm-list-2-1798046766652"
+            }
+          }
+        },
+        {
+          "id": "cli-e2e-test-1798046754942-list-1",
+          "clientId": "e2e-list-test-user",
+          "platform": "ios",
+          "formFactor": "phone",
+          "modified": 1798046766532,
+          "push": {
+            "state": "ACTIVE",
+            "recipient": {
+              "transportType": "apns",
+              "deviceToken": "fake-apns-list-1-1798046766455",
+              "apnsDeviceTokens": {
+                "default": "fake-apns-list-1-1798046766455"
+              }
+            }
+          }
+        },
+        {
+          "id": "cli-e2e-test-1798046754942-list-0",
+          "clientId": "e2e-list-test-user",
+          "platform": "android",
+          "formFactor": "phone",
+          "modified": 1798046766367,
+          "push": {
+            "state": "ACTIVE",
+            "recipient": {
+              "transportType": "fcm",
+              "registrationToken": "fake-fcm-list-0-1798046766289"
+            }
+          }
+        }
+      ],
+      "test": "Push Devices E2E Tests > push devices list > should output JSON when --json flag is used"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Devices E2E Tests > push devices list > should respect --limit flag"
+    },
+    {
+      "type": "request",
+      "id": 18,
+      "method": "GET",
+      "path": "/push/deviceRegistrations?limit=2&clientId=e2e-list-test-user",
+      "encoding": "text",
+      "body": null,
+      "test": "Push Devices E2E Tests > push devices list > should respect --limit flag"
+    },
+    {
+      "type": "response",
+      "id": 18,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./push/deviceRegistrations?limit=2&clientId=e2e-list-test-user&format=msgpack>; rel=\"current\", <./push/deviceRegistrations?limit=2&clientId=e2e-list-test-user&format=msgpack>; rel=\"first\", <./push/deviceRegistrations?limit=2&clientId=e2e-list-test-user&format=msgpack&offset=0%3A0%3AY2xpLWUyZS10ZXN0LTE3OTgwNDY3NTQ5NDItbGlzdC0x>; rel=\"next\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "cli-e2e-test-1798046754942-list-2",
+          "clientId": "e2e-list-test-user",
+          "platform": "android",
+          "formFactor": "phone",
+          "modified": 1798046766730,
+          "push": {
+            "state": "ACTIVE",
+            "recipient": {
+              "transportType": "fcm",
+              "registrationToken": "fake-fcm-list-2-1798046766652"
+            }
+          }
+        },
+        {
+          "id": "cli-e2e-test-1798046754942-list-1",
+          "clientId": "e2e-list-test-user",
+          "platform": "ios",
+          "formFactor": "phone",
+          "modified": 1798046766532,
+          "push": {
+            "state": "ACTIVE",
+            "recipient": {
+              "transportType": "apns",
+              "deviceToken": "fake-apns-list-1-1798046766455",
+              "apnsDeviceTokens": {
+                "default": "fake-apns-list-1-1798046766455"
+              }
+            }
+          }
+        }
+      ],
+      "test": "Push Devices E2E Tests > push devices list > should respect --limit flag"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "request",
+      "id": 19,
+      "method": "DELETE",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-list-0",
+      "encoding": "text",
+      "body": null,
+      "test": "(hooks)"
+    },
+    {
+      "type": "response",
+      "id": 19,
+      "status": 204,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": null,
+      "test": "(hooks)"
+    },
+    {
+      "type": "request",
+      "id": 20,
+      "method": "DELETE",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-list-1",
+      "encoding": "text",
+      "body": null,
+      "test": "(hooks)"
+    },
+    {
+      "type": "response",
+      "id": 20,
+      "status": 204,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": null,
+      "test": "(hooks)"
+    },
+    {
+      "type": "request",
+      "id": 21,
+      "method": "DELETE",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-list-2",
+      "encoding": "text",
+      "body": null,
+      "test": "(hooks)"
+    },
+    {
+      "type": "response",
+      "id": 21,
+      "status": 204,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": null,
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Devices E2E Tests > push devices remove > should remove a device by ID"
+    },
+    {
+      "type": "request",
+      "id": 22,
+      "method": "PUT",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-remove-test",
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-remove-test",
+        "platform": "android",
+        "formFactor": "phone",
+        "push": {
+          "recipient": {
+            "transportType": "fcm",
+            "registrationToken": "fake-remove-1798046773757"
+          }
+        }
+      },
+      "test": "Push Devices E2E Tests > push devices remove > should remove a device by ID"
+    },
+    {
+      "type": "response",
+      "id": 22,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-remove-test",
+        "appId": "LWFlqA",
+        "platform": "android",
+        "formFactor": "phone",
+        "modified": 1798046773833,
+        "push": {
+          "state": "ACTIVE",
+          "recipient": {
+            "transportType": "fcm",
+            "registrationToken": "fake-remove-1798046773757"
+          }
+        },
+        "deviceIdentityToken": {
+          "token": "REDACTED",
+          "keyName": "LWFlqA.4_SgcA",
+          "issued": 1798046773954,
+          "expires": 1829582773954,
+          "capability": "{}"
+        }
+      },
+      "test": "Push Devices E2E Tests > push devices remove > should remove a device by ID"
+    },
+    {
+      "type": "request",
+      "id": 23,
+      "method": "DELETE",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-remove-test",
+      "encoding": "text",
+      "body": null,
+      "test": "Push Devices E2E Tests > push devices remove > should remove a device by ID"
+    },
+    {
+      "type": "response",
+      "id": 23,
+      "status": 204,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": null,
+      "test": "Push Devices E2E Tests > push devices remove > should remove a device by ID"
+    },
+    {
+      "type": "request",
+      "id": 24,
+      "method": "GET",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-remove-test",
+      "encoding": "text",
+      "body": null,
+      "test": "Push Devices E2E Tests > push devices remove > should remove a device by ID"
+    },
+    {
+      "type": "response",
+      "id": 24,
+      "status": 404,
+      "headers": {
+        "content-type": "application/json",
+        "x-ably-errorcode": "40400",
+        "x-ably-errormessage": "device with ID cli-e2e-test-1798046754942-remove-test not found"
+      },
+      "encoding": "json",
+      "body": {
+        "error": {
+          "message": "device with ID cli-e2e-test-1798046754942-remove-test not found",
+          "code": 40400,
+          "statusCode": 404,
+          "nonfatal": false,
+          "href": "https://help.ably.io/error/40400",
+          "serverId": "frontend.316d.2.eu-west-1-A.i-045beb648a7bf0969.108MUgCrwCAQt7"
+        }
+      },
+      "test": "Push Devices E2E Tests > push devices remove > should remove a device by ID"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Devices E2E Tests > push devices remove > should output JSON when --json flag is used"
+    },
+    {
+      "type": "request",
+      "id": 25,
+      "method": "PUT",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-remove-json",
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-remove-json",
+        "platform": "ios",
+        "formFactor": "phone",
+        "push": {
+          "recipient": {
+            "transportType": "apns",
+            "deviceToken": "fake-remove-json-1798046775729"
+          }
+        }
+      },
+      "test": "Push Devices E2E Tests > push devices remove > should output JSON when --json flag is used"
+    },
+    {
+      "type": "response",
+      "id": 25,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-remove-json",
+        "appId": "LWFlqA",
+        "platform": "ios",
+        "formFactor": "phone",
+        "modified": 1798046775805,
+        "push": {
+          "state": "ACTIVE",
+          "recipient": {
+            "transportType": "apns",
+            "deviceToken": "fake-remove-json-1798046775729",
+            "apnsDeviceTokens": {
+              "default": "fake-remove-json-1798046775729"
+            }
+          }
+        },
+        "deviceIdentityToken": {
+          "token": "REDACTED",
+          "keyName": "LWFlqA.4_SgcA",
+          "issued": 1798046775897,
+          "expires": 1829582775897,
+          "capability": "{}"
+        }
+      },
+      "test": "Push Devices E2E Tests > push devices remove > should output JSON when --json flag is used"
+    },
+    {
+      "type": "request",
+      "id": 26,
+      "method": "DELETE",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-remove-json",
+      "encoding": "text",
+      "body": null,
+      "test": "Push Devices E2E Tests > push devices remove > should output JSON when --json flag is used"
+    },
+    {
+      "type": "response",
+      "id": 26,
+      "status": 204,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": null,
+      "test": "Push Devices E2E Tests > push devices remove > should output JSON when --json flag is used"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Devices E2E Tests > push devices remove-where > should remove devices by client ID"
+    },
+    {
+      "type": "request",
+      "id": 27,
+      "method": "PUT",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-remove-where-0",
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-remove-where-0",
+        "platform": "android",
+        "formFactor": "phone",
+        "clientId": "e2e-remove-where-1798046777476",
+        "push": {
+          "recipient": {
+            "transportType": "fcm",
+            "registrationToken": "fake-remove-where-0-1798046777476"
+          }
+        }
+      },
+      "test": "Push Devices E2E Tests > push devices remove-where > should remove devices by client ID"
+    },
+    {
+      "type": "response",
+      "id": 27,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-remove-where-0",
+        "appId": "LWFlqA",
+        "clientId": "e2e-remove-where-1798046777476",
+        "platform": "android",
+        "formFactor": "phone",
+        "modified": 1798046777582,
+        "push": {
+          "state": "ACTIVE",
+          "recipient": {
+            "transportType": "fcm",
+            "registrationToken": "fake-remove-where-0-1798046777476"
+          }
+        },
+        "deviceIdentityToken": {
+          "token": "REDACTED",
+          "keyName": "LWFlqA.4_SgcA",
+          "issued": 1798046777749,
+          "expires": 1829582777749,
+          "capability": "{}",
+          "clientId": "e2e-remove-where-1798046777476"
+        }
+      },
+      "test": "Push Devices E2E Tests > push devices remove-where > should remove devices by client ID"
+    },
+    {
+      "type": "request",
+      "id": 28,
+      "method": "PUT",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-remove-where-1",
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-remove-where-1",
+        "platform": "android",
+        "formFactor": "phone",
+        "clientId": "e2e-remove-where-1798046777476",
+        "push": {
+          "recipient": {
+            "transportType": "fcm",
+            "registrationToken": "fake-remove-where-1-1798046777730"
+          }
+        }
+      },
+      "test": "Push Devices E2E Tests > push devices remove-where > should remove devices by client ID"
+    },
+    {
+      "type": "response",
+      "id": 28,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-test-1798046754942-remove-where-1",
+        "appId": "LWFlqA",
+        "clientId": "e2e-remove-where-1798046777476",
+        "platform": "android",
+        "formFactor": "phone",
+        "modified": 1798046777798,
+        "push": {
+          "state": "ACTIVE",
+          "recipient": {
+            "transportType": "fcm",
+            "registrationToken": "fake-remove-where-1-1798046777730"
+          }
+        },
+        "deviceIdentityToken": {
+          "token": "REDACTED",
+          "keyName": "LWFlqA.4_SgcA",
+          "issued": 1798046777983,
+          "expires": 1829582777983,
+          "capability": "{}",
+          "clientId": "e2e-remove-where-1798046777476"
+        }
+      },
+      "test": "Push Devices E2E Tests > push devices remove-where > should remove devices by client ID"
+    },
+    {
+      "type": "request",
+      "id": 29,
+      "method": "DELETE",
+      "path": "/push/deviceRegistrations?clientId=e2e-remove-where-1798046777476",
+      "encoding": "text",
+      "body": null,
+      "test": "Push Devices E2E Tests > push devices remove-where > should remove devices by client ID"
+    },
+    {
+      "type": "response",
+      "id": 29,
+      "status": 204,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": null,
+      "test": "Push Devices E2E Tests > push devices remove-where > should remove devices by client ID"
+    },
+    {
+      "type": "request",
+      "id": 30,
+      "method": "GET",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-remove-where-0",
+      "encoding": "text",
+      "body": null,
+      "test": "Push Devices E2E Tests > push devices remove-where > should remove devices by client ID"
+    },
+    {
+      "type": "response",
+      "id": 30,
+      "status": 404,
+      "headers": {
+        "content-type": "application/json",
+        "x-ably-errorcode": "40400",
+        "x-ably-errormessage": "device with ID cli-e2e-test-1798046754942-remove-where-0 not found"
+      },
+      "encoding": "json",
+      "body": {
+        "error": {
+          "message": "device with ID cli-e2e-test-1798046754942-remove-where-0 not found",
+          "code": 40400,
+          "statusCode": 404,
+          "nonfatal": false,
+          "href": "https://help.ably.io/error/40400",
+          "serverId": "frontend.2216.2.eu-west-1-A.i-05e78c950e10c34ac.108sO3wnACAQvd"
+        }
+      },
+      "test": "Push Devices E2E Tests > push devices remove-where > should remove devices by client ID"
+    },
+    {
+      "type": "request",
+      "id": 31,
+      "method": "GET",
+      "path": "/push/deviceRegistrations/cli-e2e-test-1798046754942-remove-where-1",
+      "encoding": "text",
+      "body": null,
+      "test": "Push Devices E2E Tests > push devices remove-where > should remove devices by client ID"
+    },
+    {
+      "type": "response",
+      "id": 31,
+      "status": 404,
+      "headers": {
+        "content-type": "application/json",
+        "x-ably-errorcode": "40400",
+        "x-ably-errormessage": "device with ID cli-e2e-test-1798046754942-remove-where-1 not found"
+      },
+      "encoding": "json",
+      "body": {
+        "error": {
+          "message": "device with ID cli-e2e-test-1798046754942-remove-where-1 not found",
+          "code": 40400,
+          "statusCode": 404,
+          "nonfatal": false,
+          "href": "https://help.ably.io/error/40400",
+          "serverId": "frontend.6131.1.eu-west-1-A.i-0978539703341a14b.108JhJeIwCAQu6"
+        }
+      },
+      "test": "Push Devices E2E Tests > push devices remove-where > should remove devices by client ID"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Devices E2E Tests > push devices remove-where > should require at least one filter criterion"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

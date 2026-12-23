@@ -1,0 +1,303 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Rooms Presence Subscribe E2E Tests > should receive presence enter events when a member enters a room"
+    },
+    {
+      "type": "open",
+      "conn": 0,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "pres-sub-0",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Rooms Presence Subscribe E2E Tests > should receive presence enter events when a member enters a room"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "I9HJDo3MDW",
+        "connectionDetails": {
+          "clientId": "pres-sub-0",
+          "connectionKey": "1087S2VUgx0QIV!I9HJDo3MDWAfYc3eYXy6gO-1421a4",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.d409.eu-west-1-A.i-02a1f56764482e633.1087S2VUgx0QIV",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Rooms Presence Subscribe E2E Tests > should receive presence enter events when a member enters a room"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "room-pres-sub-test-f02adfbd-47e5-4834-a4df-3e774c003a8a::$chat",
+        "params": {
+          "agent": "chat-js/2.0.0"
+        },
+        "flags": 3080192
+      },
+      "test": "Rooms Presence Subscribe E2E Tests > should receive presence enter events when a member enters a room"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "room-pres-sub-test-f02adfbd-47e5-4834-a4df-3e774c003a8a::$chat",
+        "channelSerial": "01798047064313-000@108e5GYSwCAR7035876682",
+        "flags": 3080257
+      },
+      "test": "Rooms Presence Subscribe E2E Tests > should receive presence enter events when a member enters a room"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "room-pres-sub-test-f02adfbd-47e5-4834-a4df-3e774c003a8a::$chat",
+        "channelSerial": "35e8f8f5:",
+        "presence": []
+      },
+      "test": "Rooms Presence Subscribe E2E Tests > should receive presence enter events when a member enters a room"
+    },
+    {
+      "type": "open",
+      "conn": 1,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "pres-enter-0",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Rooms Presence Subscribe E2E Tests > should receive presence enter events when a member enters a room"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "PuZVR5alsI",
+        "connectionDetails": {
+          "clientId": "pres-enter-0",
+          "connectionKey": "108tvJFEQzoxrj!PuZVR5alsIAe_uO1wqfKJy-8e5e7",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.c384.eu-west-1-A.i-0c1d7b6600ed20e41.108tvJFEQzoxrj",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Rooms Presence Subscribe E2E Tests > should receive presence enter events when a member enters a room"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "room-pres-sub-test-f02adfbd-47e5-4834-a4df-3e774c003a8a::$chat",
+        "params": {
+          "agent": "chat-js/2.0.0"
+        },
+        "flags": 3080192
+      },
+      "test": "Rooms Presence Subscribe E2E Tests > should receive presence enter events when a member enters a room"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "room-pres-sub-test-f02adfbd-47e5-4834-a4df-3e774c003a8a::$chat",
+        "channelSerial": "01798047064313-000@108e5GYSwCAR7035876682",
+        "flags": 3080256
+      },
+      "test": "Rooms Presence Subscribe E2E Tests > should receive presence enter events when a member enters a room"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "room-pres-sub-test-f02adfbd-47e5-4834-a4df-3e774c003a8a::$chat",
+        "presence": [
+          {
+            "action": 2
+          }
+        ],
+        "msgSerial": 0
+      },
+      "test": "Rooms Presence Subscribe E2E Tests > should receive presence enter events when a member enters a room"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "PuZVR5alsI:0",
+        "channel": "room-pres-sub-test-f02adfbd-47e5-4834-a4df-3e774c003a8a::$chat",
+        "channelSerial": "01798047067075-000@108e5GYSwCAR7035876682",
+        "connectionId": "PuZVR5alsI",
+        "presence": [
+          {
+            "id": "PuZVR5alsI:0:0",
+            "timestamp": 1798047067075,
+            "clientId": "pres-enter-0",
+            "connectionId": "PuZVR5alsI",
+            "action": 2
+          }
+        ],
+        "timestamp": 1798047067075
+      },
+      "test": "Rooms Presence Subscribe E2E Tests > should receive presence enter events when a member enters a room"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "PuZVR5alsI:0",
+        "channel": "room-pres-sub-test-f02adfbd-47e5-4834-a4df-3e774c003a8a::$chat",
+        "channelSerial": "01798047067075-000@108e5GYSwCAR7035876682",
+        "connectionId": "PuZVR5alsI",
+        "presence": [
+          {
+            "id": "PuZVR5alsI:0:0",
+            "timestamp": 1798047067075,
+            "clientId": "pres-enter-0",
+            "connectionId": "PuZVR5alsI",
+            "action": 2
+          }
+        ],
+        "timestamp": 1798047067075
+      },
+      "test": "Rooms Presence Subscribe E2E Tests > should receive presence enter events when a member enters a room"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 0,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Rooms Presence Subscribe E2E Tests > should receive presence enter events when a member enters a room"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 12,
+        "channel": "room-pres-sub-test-f02adfbd-47e5-4834-a4df-3e774c003a8a::$chat"
+      },
+      "test": "Rooms Presence Subscribe E2E Tests > should receive presence enter events when a member enters a room"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 12,
+        "channel": "room-pres-sub-test-f02adfbd-47e5-4834-a4df-3e774c003a8a::$chat"
+      },
+      "test": "Rooms Presence Subscribe E2E Tests > should receive presence enter events when a member enters a room"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 13,
+        "channel": "room-pres-sub-test-f02adfbd-47e5-4834-a4df-3e774c003a8a::$chat"
+      },
+      "test": "Rooms Presence Subscribe E2E Tests > should receive presence enter events when a member enters a room"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 13,
+        "channel": "room-pres-sub-test-f02adfbd-47e5-4834-a4df-3e774c003a8a::$chat"
+      },
+      "test": "Rooms Presence Subscribe E2E Tests > should receive presence enter events when a member enters a room"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Rooms Presence Subscribe E2E Tests > should receive presence enter events when a member enters a room"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Rooms Presence Subscribe E2E Tests > should receive presence enter events when a member enters a room"
+    },
+    {
+      "type": "close",
+      "conn": 1,
+      "by": "client",
+      "code": 1005,
+      "test": "Rooms Presence Subscribe E2E Tests > should receive presence enter events when a member enters a room"
+    },
+    {
+      "type": "close",
+      "conn": 0,
+      "by": "client",
+      "code": 1005,
+      "test": "Rooms Presence Subscribe E2E Tests > should receive presence enter events when a member enters a room"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

@@ -1,0 +1,396 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel Occupancy E2E Tests > should get channel occupancy with REST API"
+    },
+    {
+      "type": "open",
+      "conn": 0,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "cli-e2e-default",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Channel Occupancy E2E Tests > should get channel occupancy with REST API"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "vRNGE83crj",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default",
+          "connectionKey": "108X4qRLAKJ1E8!vRNGE83crjATd-KpgI1t5l-38af2",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.acad.eu-west-1-A.i-09f1fdb52d3f509d7.108X4qRLAKJ1E8",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Channel Occupancy E2E Tests > should get channel occupancy with REST API"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "occupancy-test-c84e293c-d282-495c-b4b2-9d238027eeb2"
+      },
+      "test": "Channel Occupancy E2E Tests > should get channel occupancy with REST API"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "occupancy-test-c84e293c-d282-495c-b4b2-9d238027eeb2",
+        "channelSerial": "01798046997133-000@108jT-QBwCAOtq83732086",
+        "flags": 3080257
+      },
+      "test": "Channel Occupancy E2E Tests > should get channel occupancy with REST API"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "occupancy-test-c84e293c-d282-495c-b4b2-9d238027eeb2",
+        "channelSerial": "e5ce8cea:",
+        "presence": []
+      },
+      "test": "Channel Occupancy E2E Tests > should get channel occupancy with REST API"
+    },
+    {
+      "type": "request",
+      "id": 0,
+      "method": "GET",
+      "path": "/channels/occupancy-test-c84e293c-d282-495c-b4b2-9d238027eeb2?occupancy=metrics",
+      "encoding": "text",
+      "body": null,
+      "test": "Channel Occupancy E2E Tests > should get channel occupancy with REST API"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "name": "occupancy-test-c84e293c-d282-495c-b4b2-9d238027eeb2",
+        "channelId": "occupancy-test-c84e293c-d282-495c-b4b2-9d238027eeb2",
+        "status": {
+          "isActive": true,
+          "occupancy": {
+            "metrics": {
+              "connections": 1,
+              "publishers": 1,
+              "subscribers": 1,
+              "presenceConnections": 1,
+              "presenceMembers": 0,
+              "presenceSubscribers": 1,
+              "objectSubscribers": 0,
+              "objectPublishers": 0
+            }
+          }
+        }
+      },
+      "test": "Channel Occupancy E2E Tests > should get channel occupancy with REST API"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Channel Occupancy E2E Tests > should get channel occupancy with REST API"
+    },
+    {
+      "type": "close",
+      "conn": 0,
+      "by": "client",
+      "code": 1005,
+      "test": "Channel Occupancy E2E Tests > should get channel occupancy with REST API"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 8
+      },
+      "test": "Channel Occupancy E2E Tests > should get channel occupancy with REST API"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel Occupancy E2E Tests > should subscribe to channel occupancy updates"
+    },
+    {
+      "type": "open",
+      "conn": 1,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "cli-e2e-default",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Channel Occupancy E2E Tests > should subscribe to channel occupancy updates"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "DGWDa14r4d",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default",
+          "connectionKey": "108O1x0IwO2tuY!DGWDa14r4dAc_hs1I9-Qf8-78081",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.b5f5.eu-west-1-A.i-0d09a56c8466eda25.108O1x0IwO2tuY",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Channel Occupancy E2E Tests > should subscribe to channel occupancy updates"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "occupancy-test-5d559148-80cd-4cfc-9d52-e1f66a216e35",
+        "params": {
+          "occupancy": "metrics"
+        }
+      },
+      "test": "Channel Occupancy E2E Tests > should subscribe to channel occupancy updates"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "occupancy-test-5d559148-80cd-4cfc-9d52-e1f66a216e35",
+        "channelSerial": "01798047002123-000@108oflNcwCAOkg73848034",
+        "flags": 3080257,
+        "params": {
+          "occupancy": "metrics"
+        }
+      },
+      "test": "Channel Occupancy E2E Tests > should subscribe to channel occupancy updates"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "4aAcRTr4XQ:0",
+        "channel": "occupancy-test-5d559148-80cd-4cfc-9d52-e1f66a216e35",
+        "messages": [
+          {
+            "name": "[meta]occupancy",
+            "encoding": "json",
+            "action": 3,
+            "data": "{\"metrics\":{\"connections\":1,\"publishers\":1,\"subscribers\":1,\"presenceConnections\":1,\"presenceMembers\":0,\"presenceSubscribers\":1,\"objectSubscribers\":0,\"objectPublishers\":0}}"
+          }
+        ],
+        "timestamp": 1798047002126
+      },
+      "test": "Channel Occupancy E2E Tests > should subscribe to channel occupancy updates"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "PobXyB5W-A:0",
+        "channel": "occupancy-test-5d559148-80cd-4cfc-9d52-e1f66a216e35",
+        "messages": [
+          {
+            "name": "[meta]occupancy",
+            "encoding": "json",
+            "action": 3,
+            "data": "{\"metrics\":{\"connections\":1,\"publishers\":1,\"subscribers\":1,\"presenceConnections\":1,\"presenceMembers\":0,\"presenceSubscribers\":1,\"objectSubscribers\":0,\"objectPublishers\":0}}"
+          }
+        ],
+        "timestamp": 1798047002384
+      },
+      "test": "Channel Occupancy E2E Tests > should subscribe to channel occupancy updates"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "occupancy-test-5d559148-80cd-4cfc-9d52-e1f66a216e35",
+        "channelSerial": "f6c05b75:",
+        "presence": []
+      },
+      "test": "Channel Occupancy E2E Tests > should subscribe to channel occupancy updates"
+    },
+    {
+      "type": "open",
+      "conn": 2,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "cli-e2e-default",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Channel Occupancy E2E Tests > should subscribe to channel occupancy updates"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "CEmJev9bsP",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default",
+          "connectionKey": "108DRGh2wwx4Qa!CEmJev9bsPAWFk6dKXIhCF-850a4",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.cffb.eu-west-1-A.i-018a6435ca8ff5dcb.108DRGh2wwx4Qa",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Channel Occupancy E2E Tests > should subscribe to channel occupancy updates"
+    },
+    {
+      "type": "client",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "occupancy-test-5d559148-80cd-4cfc-9d52-e1f66a216e35"
+      },
+      "test": "Channel Occupancy E2E Tests > should subscribe to channel occupancy updates"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "occupancy-test-5d559148-80cd-4cfc-9d52-e1f66a216e35",
+        "channelSerial": "01798047002123-000@108oflNcwCAOkg73848034",
+        "flags": 3080256
+      },
+      "test": "Channel Occupancy E2E Tests > should subscribe to channel occupancy updates"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XQKHxmiIJQ:0",
+        "channel": "occupancy-test-5d559148-80cd-4cfc-9d52-e1f66a216e35",
+        "messages": [
+          {
+            "name": "[meta]occupancy",
+            "encoding": "json",
+            "action": 3,
+            "data": "{\"metrics\":{\"connections\":2,\"publishers\":2,\"subscribers\":2,\"presenceConnections\":2,\"presenceMembers\":0,\"presenceSubscribers\":2,\"objectSubscribers\":0,\"objectPublishers\":0}}"
+          }
+        ],
+        "timestamp": 1798047007125
+      },
+      "test": "Channel Occupancy E2E Tests > should subscribe to channel occupancy updates"
+    },
+    {
+      "type": "client",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Channel Occupancy E2E Tests > should subscribe to channel occupancy updates"
+    },
+    {
+      "type": "close",
+      "conn": 2,
+      "by": "client",
+      "code": 1005,
+      "test": "Channel Occupancy E2E Tests > should subscribe to channel occupancy updates"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Channel Occupancy E2E Tests > should subscribe to channel occupancy updates"
+    },
+    {
+      "type": "close",
+      "conn": 1,
+      "by": "client",
+      "code": 1005,
+      "test": "Channel Occupancy E2E Tests > should subscribe to channel occupancy updates"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 8
+      },
+      "test": "Channel Occupancy E2E Tests > should subscribe to channel occupancy updates"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

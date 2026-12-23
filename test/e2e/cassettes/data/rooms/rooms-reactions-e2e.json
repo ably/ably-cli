@@ -1,0 +1,327 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Rooms Reactions E2E Tests > rooms reactions send and subscribe > should send a room reaction and receive it via subscribe"
+    },
+    {
+      "type": "open",
+      "conn": 0,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "react-sub-0",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Rooms Reactions E2E Tests > rooms reactions send and subscribe > should send a room reaction and receive it via subscribe"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "yTNi1pt_oN",
+        "connectionDetails": {
+          "clientId": "react-sub-0",
+          "connectionKey": "108D3TXhw-0dSB!yTNi1pt_oNAUy85-NWtOE8-98334",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.5525.eu-west-1-A.i-07f7faacbf0b0d6cb.108D3TXhw-0dSB",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Rooms Reactions E2E Tests > rooms reactions send and subscribe > should send a room reaction and receive it via subscribe"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "room-react-test-b55080bb-f1a8-4826-b281-75ba439274e1::$chat",
+        "params": {
+          "agent": "chat-js/2.0.0"
+        },
+        "flags": 3080192
+      },
+      "test": "Rooms Reactions E2E Tests > rooms reactions send and subscribe > should send a room reaction and receive it via subscribe"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "room-react-test-b55080bb-f1a8-4826-b281-75ba439274e1::$chat",
+        "channelSerial": "01798047062550-000@10866qEMgCAOkl61332359",
+        "flags": 3080257
+      },
+      "test": "Rooms Reactions E2E Tests > rooms reactions send and subscribe > should send a room reaction and receive it via subscribe"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "room-react-test-b55080bb-f1a8-4826-b281-75ba439274e1::$chat",
+        "channelSerial": "a6eb1c5c:",
+        "presence": []
+      },
+      "test": "Rooms Reactions E2E Tests > rooms reactions send and subscribe > should send a room reaction and receive it via subscribe"
+    },
+    {
+      "type": "open",
+      "conn": 1,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "react-send-0",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Rooms Reactions E2E Tests > rooms reactions send and subscribe > should send a room reaction and receive it via subscribe"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "tAhzN21l-a",
+        "connectionDetails": {
+          "clientId": "react-send-0",
+          "connectionKey": "108uOaNQwVplsj!tAhzN21l-aAbIjltnAWkQv-15a4b5",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.f64f.eu-west-1-A.i-0c75cfcf077bda465.108uOaNQwVplsj",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Rooms Reactions E2E Tests > rooms reactions send and subscribe > should send a room reaction and receive it via subscribe"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "room-react-test-b55080bb-f1a8-4826-b281-75ba439274e1::$chat",
+        "params": {
+          "agent": "chat-js/2.0.0"
+        },
+        "flags": 3080192
+      },
+      "test": "Rooms Reactions E2E Tests > rooms reactions send and subscribe > should send a room reaction and receive it via subscribe"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "room-react-test-b55080bb-f1a8-4826-b281-75ba439274e1::$chat",
+        "channelSerial": "01798047062550-000@10866qEMgCAOkl61332359",
+        "flags": 3080256
+      },
+      "test": "Rooms Reactions E2E Tests > rooms reactions send and subscribe > should send a room reaction and receive it via subscribe"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "room-react-test-b55080bb-f1a8-4826-b281-75ba439274e1::$chat",
+        "messages": [
+          {
+            "name": "roomReaction",
+            "data": "{\"name\":\"thumbsup\",\"metadata\":{}}",
+            "extras": {
+              "headers": {},
+              "ephemeral": true
+            },
+            "action": 0,
+            "encoding": "json",
+            "size": 76
+          }
+        ],
+        "msgSerial": 0
+      },
+      "test": "Rooms Reactions E2E Tests > rooms reactions send and subscribe > should send a room reaction and receive it via subscribe"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "tAhzN21l-a:0",
+        "channel": "room-react-test-b55080bb-f1a8-4826-b281-75ba439274e1::$chat",
+        "channelSerial": "01798047063327-000@10866qEMgCAOkl61332359",
+        "connectionId": "tAhzN21l-a",
+        "flags": 1,
+        "messages": [
+          {
+            "name": "roomReaction",
+            "clientId": "react-send-0",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798047063327-000@10866qEMgCAOkl61332359:000",
+            "data": "{\"name\":\"thumbsup\",\"metadata\":{}}",
+            "extras": {
+              "headers": {},
+              "ephemeral": true
+            }
+          }
+        ],
+        "timestamp": 1798047063327
+      },
+      "test": "Rooms Reactions E2E Tests > rooms reactions send and subscribe > should send a room reaction and receive it via subscribe"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "tAhzN21l-a:0",
+        "channel": "room-react-test-b55080bb-f1a8-4826-b281-75ba439274e1::$chat",
+        "channelSerial": "01798047063327-000@10866qEMgCAOkl61332359",
+        "connectionId": "tAhzN21l-a",
+        "flags": 1,
+        "messages": [
+          {
+            "name": "roomReaction",
+            "clientId": "react-send-0",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798047063327-000@10866qEMgCAOkl61332359:000",
+            "data": "{\"name\":\"thumbsup\",\"metadata\":{}}",
+            "extras": {
+              "headers": {},
+              "ephemeral": true
+            }
+          }
+        ],
+        "timestamp": 1798047063327
+      },
+      "test": "Rooms Reactions E2E Tests > rooms reactions send and subscribe > should send a room reaction and receive it via subscribe"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 0,
+        "res": [
+          {
+            "serials": [
+              "01798047063327-000@10866qEMgCAOkl61332359:000"
+            ]
+          }
+        ]
+      },
+      "test": "Rooms Reactions E2E Tests > rooms reactions send and subscribe > should send a room reaction and receive it via subscribe"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 12,
+        "channel": "room-react-test-b55080bb-f1a8-4826-b281-75ba439274e1::$chat"
+      },
+      "test": "Rooms Reactions E2E Tests > rooms reactions send and subscribe > should send a room reaction and receive it via subscribe"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 13,
+        "channel": "room-react-test-b55080bb-f1a8-4826-b281-75ba439274e1::$chat"
+      },
+      "test": "Rooms Reactions E2E Tests > rooms reactions send and subscribe > should send a room reaction and receive it via subscribe"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Rooms Reactions E2E Tests > rooms reactions send and subscribe > should send a room reaction and receive it via subscribe"
+    },
+    {
+      "type": "close",
+      "conn": 1,
+      "by": "client",
+      "code": 1005,
+      "test": "Rooms Reactions E2E Tests > rooms reactions send and subscribe > should send a room reaction and receive it via subscribe"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 12,
+        "channel": "room-react-test-b55080bb-f1a8-4826-b281-75ba439274e1::$chat"
+      },
+      "test": "Rooms Reactions E2E Tests > rooms reactions send and subscribe > should send a room reaction and receive it via subscribe"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 13,
+        "channel": "room-react-test-b55080bb-f1a8-4826-b281-75ba439274e1::$chat"
+      },
+      "test": "Rooms Reactions E2E Tests > rooms reactions send and subscribe > should send a room reaction and receive it via subscribe"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Rooms Reactions E2E Tests > rooms reactions send and subscribe > should send a room reaction and receive it via subscribe"
+    },
+    {
+      "type": "close",
+      "conn": 0,
+      "by": "client",
+      "code": 1005,
+      "test": "Rooms Reactions E2E Tests > rooms reactions send and subscribe > should send a room reaction and receive it via subscribe"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

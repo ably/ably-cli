@@ -1,0 +1,411 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should send a message reaction"
+    },
+    {
+      "type": "request",
+      "id": 0,
+      "method": "POST",
+      "path": "/chat/v4/rooms/room-msgreact-test-012c128d-66bc-4ed7-bf55-979cd8c2e25d/messages",
+      "encoding": "msgpack",
+      "body": {
+        "text": "reaction-target"
+      },
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should send a message reaction"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "serial": "01798046986631-000@108AAMt_ACAOtj69202197:000",
+        "text": "reaction-target",
+        "clientId": "msgreact-sub-0",
+        "action": "message.create",
+        "metadata": {},
+        "headers": {},
+        "version": {
+          "serial": "01798046986631-000@108AAMt_ACAOtj69202197:000",
+          "timestamp": 1798046986631
+        },
+        "timestamp": 1798046986631,
+        "reactions": {}
+      },
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should send a message reaction"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "method": "POST",
+      "path": "/chat/v4/rooms/room-msgreact-test-012c128d-66bc-4ed7-bf55-979cd8c2e25d/messages/01798046986631-000%40108AAMt_ACAOtj69202197%3A000/reactions",
+      "encoding": "msgpack",
+      "body": {
+        "type": "distinct",
+        "name": "like"
+      },
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should send a message reaction"
+    },
+    {
+      "type": "response",
+      "id": 1,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "serial": "01798046987168-000@108AAMt_ACAOtj69202197:000"
+      },
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should send a message reaction"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should subscribe to message reactions and receive events"
+    },
+    {
+      "type": "open",
+      "conn": 0,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "msgreact-sub-1",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should subscribe to message reactions and receive events"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "F5TyQSOPEY",
+        "connectionDetails": {
+          "clientId": "msgreact-sub-1",
+          "connectionKey": "108RXPpQQwGa06!F5TyQSOPEYAV9y9HyZFZzA-68421",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.258b.eu-west-1-A.i-08525787b798146cc.108RXPpQQwGa06",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should subscribe to message reactions and receive events"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "room-msgreact-test-40495048-1a52-4aec-935e-f5b58c4c2610::$chat",
+        "params": {
+          "agent": "chat-js/2.0.0"
+        },
+        "flags": 3080192
+      },
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should subscribe to message reactions and receive events"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "room-msgreact-test-40495048-1a52-4aec-935e-f5b58c4c2610::$chat",
+        "channelSerial": "01798046987824-000@1087jSUGwCAOpB78611244",
+        "flags": 3080257
+      },
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should subscribe to message reactions and receive events"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "room-msgreact-test-40495048-1a52-4aec-935e-f5b58c4c2610::$chat",
+        "channelSerial": "498986d0:",
+        "presence": []
+      },
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should subscribe to message reactions and receive events"
+    },
+    {
+      "type": "request",
+      "id": 2,
+      "method": "POST",
+      "path": "/chat/v4/rooms/room-msgreact-test-40495048-1a52-4aec-935e-f5b58c4c2610/messages",
+      "encoding": "msgpack",
+      "body": {
+        "text": "react-subscribe-target"
+      },
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should subscribe to message reactions and receive events"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "53cC9zuQTT:0",
+        "channel": "room-msgreact-test-40495048-1a52-4aec-935e-f5b58c4c2610::$chat",
+        "channelSerial": "01798046988415-000@1087jSUGwCAOpB78611244",
+        "messages": [
+          {
+            "name": "chat.message",
+            "clientId": "msgreact-sub-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046988415-000@1087jSUGwCAOpB78611244:000",
+            "data": "{\"text\":\"react-subscribe-target\",\"metadata\":{}}",
+            "extras": {
+              "headers": {}
+            }
+          }
+        ],
+        "timestamp": 1798046988415
+      },
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should subscribe to message reactions and receive events"
+    },
+    {
+      "type": "response",
+      "id": 2,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "serial": "01798046988415-000@1087jSUGwCAOpB78611244:000",
+        "text": "react-subscribe-target",
+        "clientId": "msgreact-sub-1",
+        "action": "message.create",
+        "metadata": {},
+        "headers": {},
+        "version": {
+          "serial": "01798046988415-000@1087jSUGwCAOpB78611244:000",
+          "timestamp": 1798046988415
+        },
+        "timestamp": 1798046988415,
+        "reactions": {}
+      },
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should subscribe to message reactions and receive events"
+    },
+    {
+      "type": "request",
+      "id": 3,
+      "method": "POST",
+      "path": "/chat/v4/rooms/room-msgreact-test-40495048-1a52-4aec-935e-f5b58c4c2610/messages/01798046988415-000%401087jSUGwCAOpB78611244%3A000/reactions",
+      "encoding": "msgpack",
+      "body": {
+        "type": "distinct",
+        "name": "heart"
+      },
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should subscribe to message reactions and receive events"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "W6U7PGfbk4o:0",
+        "channel": "room-msgreact-test-40495048-1a52-4aec-935e-f5b58c4c2610::$chat",
+        "channelSerial": "01798046988925-000@1087jSUGwCAOpB78611244",
+        "messages": [
+          {
+            "timestamp": 1798046988415,
+            "name": "chat.message",
+            "clientId": "msgreact-sub-1",
+            "encoding": "json",
+            "action": 4,
+            "serial": "01798046988415-000@1087jSUGwCAOpB78611244:000",
+            "annotations": {
+              "summary": {
+                "reaction:distinct.v1": {
+                  "heart": {
+                    "total": 1,
+                    "clientIds": [
+                      "msgreact-send-1"
+                    ]
+                  }
+                }
+              }
+            },
+            "data": "{\"text\":\"react-subscribe-target\",\"metadata\":{}}",
+            "extras": {
+              "headers": {}
+            }
+          }
+        ],
+        "timestamp": 1798046988925
+      },
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should subscribe to message reactions and receive events"
+    },
+    {
+      "type": "response",
+      "id": 3,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "serial": "01798046988923-000@1087jSUGwCAOpB78611244:000"
+      },
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should subscribe to message reactions and receive events"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 12,
+        "channel": "room-msgreact-test-40495048-1a52-4aec-935e-f5b58c4c2610::$chat"
+      },
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should subscribe to message reactions and receive events"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 13,
+        "channel": "room-msgreact-test-40495048-1a52-4aec-935e-f5b58c4c2610::$chat"
+      },
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should subscribe to message reactions and receive events"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should subscribe to message reactions and receive events"
+    },
+    {
+      "type": "close",
+      "conn": 0,
+      "by": "client",
+      "code": 1005,
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should subscribe to message reactions and receive events"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should remove a message reaction"
+    },
+    {
+      "type": "request",
+      "id": 4,
+      "method": "POST",
+      "path": "/chat/v4/rooms/room-msgreact-test-60468394-9df7-447b-b486-26d078989ca0/messages",
+      "encoding": "msgpack",
+      "body": {
+        "text": "remove-react-target"
+      },
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should remove a message reaction"
+    },
+    {
+      "type": "response",
+      "id": 4,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "serial": "01798046989779-000@1087JRxyACAQLu17246268:000",
+        "text": "remove-react-target",
+        "clientId": "msgreact-sub-2",
+        "action": "message.create",
+        "metadata": {},
+        "headers": {},
+        "version": {
+          "serial": "01798046989779-000@1087JRxyACAQLu17246268:000",
+          "timestamp": 1798046989779
+        },
+        "timestamp": 1798046989779,
+        "reactions": {}
+      },
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should remove a message reaction"
+    },
+    {
+      "type": "request",
+      "id": 5,
+      "method": "POST",
+      "path": "/chat/v4/rooms/room-msgreact-test-60468394-9df7-447b-b486-26d078989ca0/messages/01798046989779-000%401087JRxyACAQLu17246268%3A000/reactions",
+      "encoding": "msgpack",
+      "body": {
+        "type": "distinct",
+        "name": "thumbsup"
+      },
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should remove a message reaction"
+    },
+    {
+      "type": "response",
+      "id": 5,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "serial": "01798046990317-000@1087JRxyACAQLu17246268:000"
+      },
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should remove a message reaction"
+    },
+    {
+      "type": "request",
+      "id": 6,
+      "method": "DELETE",
+      "path": "/chat/v4/rooms/room-msgreact-test-60468394-9df7-447b-b486-26d078989ca0/messages/01798046989779-000%401087JRxyACAQLu17246268%3A000/reactions?type=distinct&name=thumbsup",
+      "encoding": "msgpack",
+      "body": null,
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should remove a message reaction"
+    },
+    {
+      "type": "response",
+      "id": 6,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "serial": "01798046990848-000@1087JRxyACAQLu17246268:000"
+      },
+      "test": "Rooms Message Reactions E2E Tests > rooms messages reactions > should remove a message reaction"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

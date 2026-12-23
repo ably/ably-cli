@@ -1,0 +1,331 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel Subscribe E2E Tests > should subscribe to a channel and receive messages"
+    },
+    {
+      "type": "open",
+      "conn": 0,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "cli-e2e-default",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Channel Subscribe E2E Tests > should subscribe to a channel and receive messages"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "7vr5lTBDGh",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default",
+          "connectionKey": "108A0BJjAhlmSr!7vr5lTBDGhAVPpWHk9httf-74503",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.98b6.eu-west-1-A.i-0d21f7b6d47e9e73e.108A0BJjAhlmSr",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Channel Subscribe E2E Tests > should subscribe to a channel and receive messages"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "subscribe-test-b1bea3cb-4344-4243-b3f9-ec4714453d05"
+      },
+      "test": "Channel Subscribe E2E Tests > should subscribe to a channel and receive messages"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "subscribe-test-b1bea3cb-4344-4243-b3f9-ec4714453d05",
+        "channelSerial": "01798047046056-000@108ugBrSwCAOqp69106466",
+        "flags": 3080257
+      },
+      "test": "Channel Subscribe E2E Tests > should subscribe to a channel and receive messages"
+    },
+    {
+      "type": "request",
+      "id": 0,
+      "method": "POST",
+      "path": "/channels/subscribe-test-b1bea3cb-4344-4243-b3f9-ec4714453d05/messages",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "name": "test-event",
+          "data": "{\"text\":\"Subscribe E2E Test\"}",
+          "id": "jqGShTPQ4sXc:0",
+          "action": 0,
+          "encoding": "json",
+          "size": 39
+        }
+      ],
+      "test": "Channel Subscribe E2E Tests > should subscribe to a channel and receive messages"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "jqGShTPQ4sXc",
+        "channel": "subscribe-test-b1bea3cb-4344-4243-b3f9-ec4714453d05",
+        "channelSerial": "01798047046236-000@108ugBrSwCAOqp69106466",
+        "messages": [
+          {
+            "id": "jqGShTPQ4sXc:0",
+            "name": "test-event",
+            "clientId": "cli-e2e-test-0",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798047046236-000@108ugBrSwCAOqp69106466:000",
+            "data": "{\"text\":\"Subscribe E2E Test\"}"
+          }
+        ],
+        "timestamp": 1798047046236
+      },
+      "test": "Channel Subscribe E2E Tests > should subscribe to a channel and receive messages"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "channel": "subscribe-test-b1bea3cb-4344-4243-b3f9-ec4714453d05",
+        "messageId": "jqGShTPQ4sXc",
+        "serials": [
+          "01798047046236-000@108ugBrSwCAOqp69106466:000"
+        ]
+      },
+      "test": "Channel Subscribe E2E Tests > should subscribe to a channel and receive messages"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "subscribe-test-b1bea3cb-4344-4243-b3f9-ec4714453d05",
+        "channelSerial": "ab70ca91:",
+        "presence": []
+      },
+      "test": "Channel Subscribe E2E Tests > should subscribe to a channel and receive messages"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Channel Subscribe E2E Tests > should subscribe to a channel and receive messages"
+    },
+    {
+      "type": "close",
+      "conn": 0,
+      "by": "client",
+      "code": 1005,
+      "test": "Channel Subscribe E2E Tests > should subscribe to a channel and receive messages"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 8
+      },
+      "test": "Channel Subscribe E2E Tests > should subscribe to a channel and receive messages"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel Subscribe E2E Tests > should deliver a CLI-published message to a CLI subscriber"
+    },
+    {
+      "type": "open",
+      "conn": 1,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "cli-e2e-default",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Channel Subscribe E2E Tests > should deliver a CLI-published message to a CLI subscriber"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "w3G92YfBuI",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default",
+          "connectionKey": "108DRGh2wwx4Qa!w3G92YfBuIAVhllHRbGnGU-852bf",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.cffb.eu-west-1-A.i-018a6435ca8ff5dcb.108DRGh2wwx4Qa",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Channel Subscribe E2E Tests > should deliver a CLI-published message to a CLI subscriber"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "subscribe-test-148be293-ecef-4853-8503-a881c4a0b6af"
+      },
+      "test": "Channel Subscribe E2E Tests > should deliver a CLI-published message to a CLI subscriber"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "subscribe-test-148be293-ecef-4853-8503-a881c4a0b6af",
+        "channelSerial": "01798047047370-000@1086iROCQCAQWw70821460",
+        "flags": 3080257
+      },
+      "test": "Channel Subscribe E2E Tests > should deliver a CLI-published message to a CLI subscriber"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "subscribe-test-148be293-ecef-4853-8503-a881c4a0b6af",
+        "channelSerial": "cbac60f7:",
+        "presence": []
+      },
+      "test": "Channel Subscribe E2E Tests > should deliver a CLI-published message to a CLI subscriber"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "method": "POST",
+      "path": "/channels/subscribe-test-148be293-ecef-4853-8503-a881c4a0b6af/messages",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "data": "cli-to-cli-1798047047362",
+          "id": "wHaAiaw9kjp0:0",
+          "action": 0,
+          "size": 24
+        }
+      ],
+      "test": "Channel Subscribe E2E Tests > should deliver a CLI-published message to a CLI subscriber"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "wHaAiaw9kjp0",
+        "channel": "subscribe-test-148be293-ecef-4853-8503-a881c4a0b6af",
+        "channelSerial": "01798047047921-000@1086iROCQCAQWw70821460",
+        "messages": [
+          {
+            "id": "wHaAiaw9kjp0:0",
+            "clientId": "cli-e2e-default",
+            "action": 0,
+            "serial": "01798047047921-000@1086iROCQCAQWw70821460:000",
+            "data": "cli-to-cli-1798047047362"
+          }
+        ],
+        "timestamp": 1798047047921
+      },
+      "test": "Channel Subscribe E2E Tests > should deliver a CLI-published message to a CLI subscriber"
+    },
+    {
+      "type": "response",
+      "id": 1,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "channel": "subscribe-test-148be293-ecef-4853-8503-a881c4a0b6af",
+        "messageId": "wHaAiaw9kjp0",
+        "serials": [
+          "01798047047921-000@1086iROCQCAQWw70821460:000"
+        ]
+      },
+      "test": "Channel Subscribe E2E Tests > should deliver a CLI-published message to a CLI subscriber"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Channel Subscribe E2E Tests > should deliver a CLI-published message to a CLI subscriber"
+    },
+    {
+      "type": "close",
+      "conn": 1,
+      "by": "client",
+      "code": 1005,
+      "test": "Channel Subscribe E2E Tests > should deliver a CLI-published message to a CLI subscriber"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 8
+      },
+      "test": "Channel Subscribe E2E Tests > should deliver a CLI-published message to a CLI subscriber"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

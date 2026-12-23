@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel Batch Publish E2E Tests > should batch publish a message to multiple channels and verify via SDK history"
+    },
+    {
+      "type": "request",
+      "id": 0,
+      "method": "POST",
+      "path": "/messages",
+      "encoding": "msgpack",
+      "body": {
+        "channels": [
+          "batch1-test-ae4b34a6-9de1-42a6-899c-3c3d6150a498",
+          "batch2-test-a9db6845-c882-4afe-96f0-fe762a6ba564"
+        ],
+        "messages": {
+          "data": "hello"
+        }
+      },
+      "test": "Channel Batch Publish E2E Tests > should batch publish a message to multiple channels and verify via SDK history"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "channel": "batch1-test-ae4b34a6-9de1-42a6-899c-3c3d6150a498",
+          "messageId": "vKDdYkxGPR:0"
+        },
+        {
+          "channel": "batch2-test-a9db6845-c882-4afe-96f0-fe762a6ba564",
+          "messageId": "vKDdYkxGPR:0"
+        }
+      ],
+      "test": "Channel Batch Publish E2E Tests > should batch publish a message to multiple channels and verify via SDK history"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "method": "GET",
+      "path": "/channels/batch1-test-ae4b34a6-9de1-42a6-899c-3c3d6150a498/messages",
+      "encoding": "text",
+      "body": null,
+      "test": "Channel Batch Publish E2E Tests > should batch publish a message to multiple channels and verify via SDK history"
+    },
+    {
+      "type": "response",
+      "id": 1,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?start=1797960686&end=1798047086541&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798047086541&fromDate=1798047086541&mode=all>; rel=\"first\", <./messages?start=1797960686&end=1798047086541&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798047086541&fromDate=1798047086541&mode=all>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "vKDdYkxGPR:0:0",
+          "clientId": "cli-e2e-default",
+          "timestamp": 1798047086488,
+          "data": "hello",
+          "action": 0,
+          "serial": "01798047086488-000@1089RPuXwCAR6x53317695:000"
+        }
+      ],
+      "test": "Channel Batch Publish E2E Tests > should batch publish a message to multiple channels and verify via SDK history"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

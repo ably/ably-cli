@@ -1,0 +1,441 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "request",
+      "id": 0,
+      "method": "PUT",
+      "path": "/push/deviceRegistrations/cli-e2e-publish-test-1798046965965",
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-publish-test-1798046965965",
+        "platform": "android",
+        "formFactor": "phone",
+        "clientId": "e2e-publish-test-user",
+        "push": {
+          "recipient": {
+            "transportType": "fcm",
+            "registrationToken": "fake-fcm-publish-test-1798046965966"
+          }
+        }
+      },
+      "test": "(hooks)"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-publish-test-1798046965965",
+        "appId": "LWFlqA",
+        "clientId": "e2e-publish-test-user",
+        "platform": "android",
+        "formFactor": "phone",
+        "modified": 1798046966192,
+        "push": {
+          "state": "ACTIVE",
+          "recipient": {
+            "transportType": "fcm",
+            "registrationToken": "fake-fcm-publish-test-1798046965966"
+          }
+        },
+        "deviceIdentityToken": {
+          "token": "REDACTED",
+          "keyName": "LWFlqA.4_SgcA",
+          "issued": 1798046966330,
+          "expires": 1829582966330,
+          "capability": "{}",
+          "clientId": "e2e-publish-test-user"
+        }
+      },
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Publish E2E Tests > push publish > should publish a simple notification to a device"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "method": "POST",
+      "path": "/push/publish",
+      "encoding": "msgpack",
+      "body": {
+        "recipient": {
+          "deviceId": "cli-e2e-publish-test-1798046965965"
+        },
+        "notification": {
+          "title": "Test Title",
+          "body": "Test Body"
+        }
+      },
+      "test": "Push Publish E2E Tests > push publish > should publish a simple notification to a device"
+    },
+    {
+      "type": "response",
+      "id": 1,
+      "status": 204,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": null,
+      "test": "Push Publish E2E Tests > push publish > should publish a simple notification to a device"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Publish E2E Tests > push publish > should publish with JSON output"
+    },
+    {
+      "type": "request",
+      "id": 2,
+      "method": "POST",
+      "path": "/push/publish",
+      "encoding": "msgpack",
+      "body": {
+        "recipient": {
+          "deviceId": "cli-e2e-publish-test-1798046965965"
+        },
+        "notification": {
+          "title": "JSON Test",
+          "body": "Testing JSON output"
+        }
+      },
+      "test": "Push Publish E2E Tests > push publish > should publish with JSON output"
+    },
+    {
+      "type": "response",
+      "id": 2,
+      "status": 204,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": null,
+      "test": "Push Publish E2E Tests > push publish > should publish with JSON output"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Publish E2E Tests > push publish > should publish with custom data payload"
+    },
+    {
+      "type": "request",
+      "id": 3,
+      "method": "POST",
+      "path": "/push/publish",
+      "encoding": "msgpack",
+      "body": {
+        "recipient": {
+          "deviceId": "cli-e2e-publish-test-1798046965965"
+        },
+        "notification": {
+          "title": "Data Test",
+          "body": "With custom data"
+        },
+        "data": {
+          "orderId": "12345",
+          "action": "view"
+        }
+      },
+      "test": "Push Publish E2E Tests > push publish > should publish with custom data payload"
+    },
+    {
+      "type": "response",
+      "id": 3,
+      "status": 204,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": null,
+      "test": "Push Publish E2E Tests > push publish > should publish with custom data payload"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Publish E2E Tests > push publish > should publish with full payload"
+    },
+    {
+      "type": "request",
+      "id": 4,
+      "method": "POST",
+      "path": "/push/publish",
+      "encoding": "msgpack",
+      "body": {
+        "recipient": {
+          "deviceId": "cli-e2e-publish-test-1798046965965"
+        },
+        "notification": {
+          "title": "Full Payload Test",
+          "body": "Testing full payload"
+        },
+        "data": {
+          "key": "value"
+        }
+      },
+      "test": "Push Publish E2E Tests > push publish > should publish with full payload"
+    },
+    {
+      "type": "response",
+      "id": 4,
+      "status": 204,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": null,
+      "test": "Push Publish E2E Tests > push publish > should publish with full payload"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Publish E2E Tests > push publish > should publish to a client ID"
+    },
+    {
+      "type": "request",
+      "id": 5,
+      "method": "POST",
+      "path": "/push/publish",
+      "encoding": "msgpack",
+      "body": {
+        "recipient": {
+          "clientId": "e2e-publish-test-user"
+        },
+        "notification": {
+          "title": "Client Test",
+          "body": "To client"
+        }
+      },
+      "test": "Push Publish E2E Tests > push publish > should publish to a client ID"
+    },
+    {
+      "type": "response",
+      "id": 5,
+      "status": 204,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": null,
+      "test": "Push Publish E2E Tests > push publish > should publish to a client ID"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Publish E2E Tests > push publish > should error when neither device-id nor client-id provided"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Publish E2E Tests > push publish > should error when both device-id and client-id provided"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Publish E2E Tests > push publish > should error when no payload or title/body provided"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Publish E2E Tests > push batch-publish > should batch publish notifications"
+    },
+    {
+      "type": "request",
+      "id": 6,
+      "method": "POST",
+      "path": "/push/batch/publish",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "recipient": {
+            "deviceId": "cli-e2e-publish-test-1798046965965"
+          },
+          "payload": {
+            "notification": {
+              "title": "Batch 1",
+              "body": "First"
+            }
+          }
+        },
+        {
+          "recipient": {
+            "deviceId": "cli-e2e-publish-test-1798046965965"
+          },
+          "payload": {
+            "notification": {
+              "title": "Batch 2",
+              "body": "Second"
+            }
+          }
+        }
+      ],
+      "test": "Push Publish E2E Tests > push batch-publish > should batch publish notifications"
+    },
+    {
+      "type": "response",
+      "id": 6,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "payload": {
+            "notification": {
+              "title": "Batch 1",
+              "body": "First"
+            }
+          },
+          "recipients": [
+            {
+              "deviceId": "cli-e2e-publish-test-1798046965965"
+            }
+          ]
+        },
+        {
+          "payload": {
+            "notification": {
+              "title": "Batch 2",
+              "body": "Second"
+            }
+          },
+          "recipients": [
+            {
+              "deviceId": "cli-e2e-publish-test-1798046965965"
+            }
+          ]
+        }
+      ],
+      "test": "Push Publish E2E Tests > push batch-publish > should batch publish notifications"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Publish E2E Tests > push batch-publish > should batch publish with JSON output"
+    },
+    {
+      "type": "request",
+      "id": 7,
+      "method": "POST",
+      "path": "/push/batch/publish",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "recipient": {
+            "deviceId": "cli-e2e-publish-test-1798046965965"
+          },
+          "payload": {
+            "notification": {
+              "title": "JSON Batch",
+              "body": "Test"
+            }
+          }
+        }
+      ],
+      "test": "Push Publish E2E Tests > push batch-publish > should batch publish with JSON output"
+    },
+    {
+      "type": "response",
+      "id": 7,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "payload": {
+            "notification": {
+              "title": "JSON Batch",
+              "body": "Test"
+            }
+          },
+          "recipients": [
+            {
+              "deviceId": "cli-e2e-publish-test-1798046965965"
+            }
+          ]
+        }
+      ],
+      "test": "Push Publish E2E Tests > push batch-publish > should batch publish with JSON output"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Publish E2E Tests > push batch-publish > should error with invalid batch payload format"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Publish E2E Tests > push batch-publish > should error with missing recipient in batch item"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "request",
+      "id": 8,
+      "method": "DELETE",
+      "path": "/push/deviceRegistrations/cli-e2e-publish-test-1798046965965",
+      "encoding": "text",
+      "body": null,
+      "test": "(hooks)"
+    },
+    {
+      "type": "response",
+      "id": 8,
+      "status": 204,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": null,
+      "test": "(hooks)"
+    }
+  ]
+}

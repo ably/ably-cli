@@ -1,0 +1,791 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Rooms E2E Tests > Room occupancy functionality > should show occupancy metrics for active room"
+    },
+    {
+      "type": "open",
+      "conn": 0,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "client1-0",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Rooms E2E Tests > Room occupancy functionality > should show occupancy metrics for active room"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "GdRHb9O2or",
+        "connectionDetails": {
+          "clientId": "client1-0",
+          "connectionKey": "108tCCL4AL6t1I!GdRHb9O2orAQMZA2WDCyaj-1448f8",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.d570.eu-west-1-A.i-04fbd6ad98e034ecb.108tCCL4AL6t1I",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Rooms E2E Tests > Room occupancy functionality > should show occupancy metrics for active room"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "room-test-38cd3c1f-b827-431f-aa9d-bafa5676f161::$chat",
+        "params": {
+          "agent": "chat-js/2.0.0"
+        },
+        "flags": 3080192
+      },
+      "test": "Rooms E2E Tests > Room occupancy functionality > should show occupancy metrics for active room"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "room-test-38cd3c1f-b827-431f-aa9d-bafa5676f161::$chat",
+        "channelSerial": "01798046866292-000@108vPDiAgCAOto29592808",
+        "flags": 3080257
+      },
+      "test": "Rooms E2E Tests > Room occupancy functionality > should show occupancy metrics for active room"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "room-test-38cd3c1f-b827-431f-aa9d-bafa5676f161::$chat",
+        "presence": [
+          {
+            "data": "{\"name\":\"TestUser1\"}",
+            "action": 2,
+            "encoding": "json"
+          }
+        ],
+        "msgSerial": 0
+      },
+      "test": "Rooms E2E Tests > Room occupancy functionality > should show occupancy metrics for active room"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "GdRHb9O2or:0",
+        "channel": "room-test-38cd3c1f-b827-431f-aa9d-bafa5676f161::$chat",
+        "channelSerial": "01798046866341-000@108vPDiAgCAOto29592808",
+        "connectionId": "GdRHb9O2or",
+        "presence": [
+          {
+            "id": "GdRHb9O2or:0:0",
+            "timestamp": 1798046866341,
+            "clientId": "client1-0",
+            "encoding": "json",
+            "connectionId": "GdRHb9O2or",
+            "action": 2,
+            "data": "{\"name\":\"TestUser1\"}"
+          }
+        ],
+        "timestamp": 1798046866341
+      },
+      "test": "Rooms E2E Tests > Room occupancy functionality > should show occupancy metrics for active room"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 0,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Rooms E2E Tests > Room occupancy functionality > should show occupancy metrics for active room"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "room-test-38cd3c1f-b827-431f-aa9d-bafa5676f161::$chat",
+        "channelSerial": "b702127f:",
+        "presence": [
+          {
+            "id": "GdRHb9O2or:0:0",
+            "timestamp": 1798046866341,
+            "clientId": "client1-0",
+            "encoding": "json",
+            "connectionId": "GdRHb9O2or",
+            "action": 1,
+            "data": "{\"name\":\"TestUser1\"}"
+          }
+        ]
+      },
+      "test": "Rooms E2E Tests > Room occupancy functionality > should show occupancy metrics for active room"
+    },
+    {
+      "type": "request",
+      "id": 0,
+      "method": "GET",
+      "path": "/chat/v4/rooms/room-test-38cd3c1f-b827-431f-aa9d-bafa5676f161/occupancy",
+      "encoding": "text",
+      "body": null,
+      "test": "Rooms E2E Tests > Room occupancy functionality > should show occupancy metrics for active room"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "connections": 1,
+        "presenceMembers": 1
+      },
+      "test": "Rooms E2E Tests > Room occupancy functionality > should show occupancy metrics for active room"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 12,
+        "channel": "room-test-38cd3c1f-b827-431f-aa9d-bafa5676f161::$chat"
+      },
+      "test": "Rooms E2E Tests > Room occupancy functionality > should show occupancy metrics for active room"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 13,
+        "channel": "room-test-38cd3c1f-b827-431f-aa9d-bafa5676f161::$chat"
+      },
+      "test": "Rooms E2E Tests > Room occupancy functionality > should show occupancy metrics for active room"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Rooms E2E Tests > Room occupancy functionality > should show occupancy metrics for active room"
+    },
+    {
+      "type": "close",
+      "conn": 0,
+      "by": "client",
+      "code": 1005,
+      "test": "Rooms E2E Tests > Room occupancy functionality > should show occupancy metrics for active room"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Rooms E2E Tests > Presence functionality > should allow two connections where one person entering is visible to the other"
+    },
+    {
+      "type": "open",
+      "conn": 1,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "client1-1",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Rooms E2E Tests > Presence functionality > should allow two connections where one person entering is visible to the other"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "FB3Dnw275J",
+        "connectionDetails": {
+          "clientId": "client1-1",
+          "connectionKey": "108mqQwiw_rWb2!FB3Dnw275JAVcIiAn3H0ch-38615",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.ca93.eu-west-1-A.i-0133a0bba497e09c1.108mqQwiw_rWb2",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Rooms E2E Tests > Presence functionality > should allow two connections where one person entering is visible to the other"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "room-test-b50536ec-61e9-4699-89c3-626db9cf6104::$chat",
+        "params": {
+          "agent": "chat-js/2.0.0"
+        },
+        "flags": 3080192
+      },
+      "test": "Rooms E2E Tests > Presence functionality > should allow two connections where one person entering is visible to the other"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "room-test-b50536ec-61e9-4699-89c3-626db9cf6104::$chat",
+        "channelSerial": "01798046870650-000@108x-7VwgCAQdt34343656",
+        "flags": 3080257
+      },
+      "test": "Rooms E2E Tests > Presence functionality > should allow two connections where one person entering is visible to the other"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "room-test-b50536ec-61e9-4699-89c3-626db9cf6104::$chat",
+        "channelSerial": "e189dd69:",
+        "presence": []
+      },
+      "test": "Rooms E2E Tests > Presence functionality > should allow two connections where one person entering is visible to the other"
+    },
+    {
+      "type": "open",
+      "conn": 2,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "client2-1",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Rooms E2E Tests > Presence functionality > should allow two connections where one person entering is visible to the other"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "RNAQrN84BH",
+        "connectionDetails": {
+          "clientId": "client2-1",
+          "connectionKey": "108mqQwiw_rWb2!RNAQrN84BHAarqiQRFkbJF-3863e",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.ca93.eu-west-1-A.i-0133a0bba497e09c1.108mqQwiw_rWb2",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Rooms E2E Tests > Presence functionality > should allow two connections where one person entering is visible to the other"
+    },
+    {
+      "type": "client",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "room-test-b50536ec-61e9-4699-89c3-626db9cf6104::$chat",
+        "params": {
+          "agent": "chat-js/2.0.0"
+        },
+        "flags": 3080192
+      },
+      "test": "Rooms E2E Tests > Presence functionality > should allow two connections where one person entering is visible to the other"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "room-test-b50536ec-61e9-4699-89c3-626db9cf6104::$chat",
+        "channelSerial": "01798046870650-000@108x-7VwgCAQdt34343656",
+        "flags": 3080256
+      },
+      "test": "Rooms E2E Tests > Presence functionality > should allow two connections where one person entering is visible to the other"
+    },
+    {
+      "type": "client",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "room-test-b50536ec-61e9-4699-89c3-626db9cf6104::$chat",
+        "presence": [
+          {
+            "data": "{\"name\":\"TestUser2\",\"status\":\"active\"}",
+            "action": 2,
+            "encoding": "json"
+          }
+        ],
+        "msgSerial": 0
+      },
+      "test": "Rooms E2E Tests > Presence functionality > should allow two connections where one person entering is visible to the other"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "RNAQrN84BH:0",
+        "channel": "room-test-b50536ec-61e9-4699-89c3-626db9cf6104::$chat",
+        "channelSerial": "01798046873426-000@108x-7VwgCAQdt34343656",
+        "connectionId": "RNAQrN84BH",
+        "presence": [
+          {
+            "id": "RNAQrN84BH:0:0",
+            "timestamp": 1798046873426,
+            "clientId": "client2-1",
+            "encoding": "json",
+            "connectionId": "RNAQrN84BH",
+            "action": 2,
+            "data": "{\"name\":\"TestUser2\",\"status\":\"active\"}"
+          }
+        ],
+        "timestamp": 1798046873426
+      },
+      "test": "Rooms E2E Tests > Presence functionality > should allow two connections where one person entering is visible to the other"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "RNAQrN84BH:0",
+        "channel": "room-test-b50536ec-61e9-4699-89c3-626db9cf6104::$chat",
+        "channelSerial": "01798046873426-000@108x-7VwgCAQdt34343656",
+        "connectionId": "RNAQrN84BH",
+        "presence": [
+          {
+            "id": "RNAQrN84BH:0:0",
+            "timestamp": 1798046873426,
+            "clientId": "client2-1",
+            "encoding": "json",
+            "connectionId": "RNAQrN84BH",
+            "action": 2,
+            "data": "{\"name\":\"TestUser2\",\"status\":\"active\"}"
+          }
+        ],
+        "timestamp": 1798046873426
+      },
+      "test": "Rooms E2E Tests > Presence functionality > should allow two connections where one person entering is visible to the other"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 0,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Rooms E2E Tests > Presence functionality > should allow two connections where one person entering is visible to the other"
+    },
+    {
+      "type": "client",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 12,
+        "channel": "room-test-b50536ec-61e9-4699-89c3-626db9cf6104::$chat"
+      },
+      "test": "Rooms E2E Tests > Presence functionality > should allow two connections where one person entering is visible to the other"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 12,
+        "channel": "room-test-b50536ec-61e9-4699-89c3-626db9cf6104::$chat"
+      },
+      "test": "Rooms E2E Tests > Presence functionality > should allow two connections where one person entering is visible to the other"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 13,
+        "channel": "room-test-b50536ec-61e9-4699-89c3-626db9cf6104::$chat"
+      },
+      "test": "Rooms E2E Tests > Presence functionality > should allow two connections where one person entering is visible to the other"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Rooms E2E Tests > Presence functionality > should allow two connections where one person entering is visible to the other"
+    },
+    {
+      "type": "close",
+      "conn": 1,
+      "by": "client",
+      "code": 1005,
+      "test": "Rooms E2E Tests > Presence functionality > should allow two connections where one person entering is visible to the other"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 13,
+        "channel": "room-test-b50536ec-61e9-4699-89c3-626db9cf6104::$chat"
+      },
+      "test": "Rooms E2E Tests > Presence functionality > should allow two connections where one person entering is visible to the other"
+    },
+    {
+      "type": "client",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Rooms E2E Tests > Presence functionality > should allow two connections where one person entering is visible to the other"
+    },
+    {
+      "type": "close",
+      "conn": 2,
+      "by": "client",
+      "code": 1005,
+      "test": "Rooms E2E Tests > Presence functionality > should allow two connections where one person entering is visible to the other"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 8
+      },
+      "test": "Rooms E2E Tests > Presence functionality > should allow two connections where one person entering is visible to the other"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Rooms E2E Tests > Message publish and subscribe functionality > should allow publishing and subscribing to messages"
+    },
+    {
+      "type": "open",
+      "conn": 3,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "client1-2",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Rooms E2E Tests > Message publish and subscribe functionality > should allow publishing and subscribing to messages"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "rh84l2pebd",
+        "connectionDetails": {
+          "clientId": "client1-2",
+          "connectionKey": "108oRXxCQJntNH!rh84l2pebdAfUSHabbEmjd-15704e",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.d2b4.eu-west-1-A.i-031d4b3f5cec5b757.108oRXxCQJntNH",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Rooms E2E Tests > Message publish and subscribe functionality > should allow publishing and subscribing to messages"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "room-test-46eed8b4-cd07-4028-95c5-eb977ac794f1::$chat",
+        "params": {
+          "agent": "chat-js/2.0.0"
+        },
+        "flags": 3080192
+      },
+      "test": "Rooms E2E Tests > Message publish and subscribe functionality > should allow publishing and subscribing to messages"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "room-test-46eed8b4-cd07-4028-95c5-eb977ac794f1::$chat",
+        "channelSerial": "01798046882216-000@108uQSFTgCAR6a79152879",
+        "flags": 3080257
+      },
+      "test": "Rooms E2E Tests > Message publish and subscribe functionality > should allow publishing and subscribing to messages"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "room-test-46eed8b4-cd07-4028-95c5-eb977ac794f1::$chat",
+        "channelSerial": "8629d411:",
+        "presence": []
+      },
+      "test": "Rooms E2E Tests > Message publish and subscribe functionality > should allow publishing and subscribing to messages"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "method": "POST",
+      "path": "/chat/v4/rooms/room-test-46eed8b4-cd07-4028-95c5-eb977ac794f1/messages",
+      "encoding": "msgpack",
+      "body": {
+        "text": "Hello from E2E test!"
+      },
+      "test": "Rooms E2E Tests > Message publish and subscribe functionality > should allow publishing and subscribing to messages"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "A3LopmahhD:0",
+        "channel": "room-test-46eed8b4-cd07-4028-95c5-eb977ac794f1::$chat",
+        "channelSerial": "01798046884312-000@108uQSFTgCAR6a79152879",
+        "messages": [
+          {
+            "name": "chat.message",
+            "clientId": "client2-2",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046884312-000@108uQSFTgCAR6a79152879:000",
+            "data": "{\"text\":\"Hello from E2E test!\",\"metadata\":{}}",
+            "extras": {
+              "headers": {}
+            }
+          }
+        ],
+        "timestamp": 1798046884312
+      },
+      "test": "Rooms E2E Tests > Message publish and subscribe functionality > should allow publishing and subscribing to messages"
+    },
+    {
+      "type": "response",
+      "id": 1,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "serial": "01798046884312-000@108uQSFTgCAR6a79152879:000",
+        "text": "Hello from E2E test!",
+        "clientId": "client2-2",
+        "action": "message.create",
+        "metadata": {},
+        "headers": {},
+        "version": {
+          "serial": "01798046884312-000@108uQSFTgCAR6a79152879:000",
+          "timestamp": 1798046884312
+        },
+        "timestamp": 1798046884312,
+        "reactions": {}
+      },
+      "test": "Rooms E2E Tests > Message publish and subscribe functionality > should allow publishing and subscribing to messages"
+    },
+    {
+      "type": "request",
+      "id": 2,
+      "method": "POST",
+      "path": "/chat/v4/rooms/room-test-46eed8b4-cd07-4028-95c5-eb977ac794f1/messages",
+      "encoding": "msgpack",
+      "body": {
+        "text": "Second test message with metadata",
+        "metadata": {
+          "timestamp": 1798046884295,
+          "type": "test"
+        }
+      },
+      "test": "Rooms E2E Tests > Message publish and subscribe functionality > should allow publishing and subscribing to messages"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "tVMhivfBqV:0",
+        "channel": "room-test-46eed8b4-cd07-4028-95c5-eb977ac794f1::$chat",
+        "channelSerial": "01798046885045-000@108uQSFTgCAR6a79152879",
+        "messages": [
+          {
+            "name": "chat.message",
+            "clientId": "client2-2",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046885045-000@108uQSFTgCAR6a79152879:000",
+            "data": "{\"text\":\"Second test message with metadata\",\"metadata\":{\"timestamp\":1798046884295,\"type\":\"test\"}}",
+            "extras": {
+              "headers": {}
+            }
+          }
+        ],
+        "timestamp": 1798046885045
+      },
+      "test": "Rooms E2E Tests > Message publish and subscribe functionality > should allow publishing and subscribing to messages"
+    },
+    {
+      "type": "response",
+      "id": 2,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "serial": "01798046885045-000@108uQSFTgCAR6a79152879:000",
+        "text": "Second test message with metadata",
+        "clientId": "client2-2",
+        "action": "message.create",
+        "metadata": {
+          "timestamp": 1798046884295,
+          "type": "test"
+        },
+        "headers": {},
+        "version": {
+          "serial": "01798046885045-000@108uQSFTgCAR6a79152879:000",
+          "timestamp": 1798046885045
+        },
+        "timestamp": 1798046885045,
+        "reactions": {}
+      },
+      "test": "Rooms E2E Tests > Message publish and subscribe functionality > should allow publishing and subscribing to messages"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 12,
+        "channel": "room-test-46eed8b4-cd07-4028-95c5-eb977ac794f1::$chat"
+      },
+      "test": "Rooms E2E Tests > Message publish and subscribe functionality > should allow publishing and subscribing to messages"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 13,
+        "channel": "room-test-46eed8b4-cd07-4028-95c5-eb977ac794f1::$chat"
+      },
+      "test": "Rooms E2E Tests > Message publish and subscribe functionality > should allow publishing and subscribing to messages"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Rooms E2E Tests > Message publish and subscribe functionality > should allow publishing and subscribing to messages"
+    },
+    {
+      "type": "close",
+      "conn": 3,
+      "by": "client",
+      "code": 1005,
+      "test": "Rooms E2E Tests > Message publish and subscribe functionality > should allow publishing and subscribing to messages"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Rooms E2E Tests > Command Structure Tests > should have properly structured presence commands"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Rooms E2E Tests > Command Structure Tests > should have properly structured message commands"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

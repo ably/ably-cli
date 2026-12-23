@@ -1,0 +1,407 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy get > should get occupancy metrics for a room"
+    },
+    {
+      "type": "request",
+      "id": 0,
+      "method": "GET",
+      "path": "/chat/v4/rooms/room-occ-test-107f40c8-124c-4f41-a7dc-72c6a38568ff/occupancy",
+      "encoding": "text",
+      "body": null,
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy get > should get occupancy metrics for a room"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "connections": 0,
+        "presenceMembers": 0
+      },
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy get > should get occupancy metrics for a room"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "open",
+      "conn": 0,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "occ-client-1",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "CdEOMpTwDo",
+        "connectionDetails": {
+          "clientId": "occ-client-1",
+          "connectionKey": "108mqQwiw_rWb2!CdEOMpTwDoAaIHgcFdWSlw-38e16",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.ca93.eu-west-1-A.i-0133a0bba497e09c1.108mqQwiw_rWb2",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "room-occ-test-d171bfab-2801-4b2d-9215-7097cb3cc4a4::$chat",
+        "params": {
+          "agent": "chat-js/2.0.0",
+          "occupancy": "metrics"
+        },
+        "flags": 3080192
+      },
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "room-occ-test-d171bfab-2801-4b2d-9215-7097cb3cc4a4::$chat",
+        "channelSerial": "01798047039247-000@108QtWJcQCAR6b17457013",
+        "flags": 3080257,
+        "params": {
+          "occupancy": "metrics"
+        }
+      },
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "vqi-xp837Q:0",
+        "channel": "room-occ-test-d171bfab-2801-4b2d-9215-7097cb3cc4a4::$chat",
+        "messages": [
+          {
+            "name": "[meta]occupancy",
+            "encoding": "json",
+            "action": 3,
+            "data": "{\"metrics\":{\"connections\":1,\"publishers\":1,\"subscribers\":1,\"presenceConnections\":1,\"presenceMembers\":0,\"presenceSubscribers\":1,\"objectSubscribers\":0,\"objectPublishers\":0}}"
+          }
+        ],
+        "timestamp": 1798047039249
+      },
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5jn7yQQyWA:0",
+        "channel": "room-occ-test-d171bfab-2801-4b2d-9215-7097cb3cc4a4::$chat",
+        "messages": [
+          {
+            "name": "[meta]occupancy",
+            "encoding": "json",
+            "action": 3,
+            "data": "{\"metrics\":{\"connections\":1,\"publishers\":1,\"subscribers\":1,\"presenceConnections\":1,\"presenceMembers\":0,\"presenceSubscribers\":1,\"objectSubscribers\":0,\"objectPublishers\":0}}"
+          }
+        ],
+        "timestamp": 1798047039517
+      },
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "room-occ-test-d171bfab-2801-4b2d-9215-7097cb3cc4a4::$chat",
+        "channelSerial": "d6440e45:",
+        "presence": []
+      },
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "open",
+      "conn": 1,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "occ-enter-0",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "Y1H_NzFuBp",
+        "connectionDetails": {
+          "clientId": "occ-enter-0",
+          "connectionKey": "108tvJFEQzoxrj!Y1H_NzFuBpAcObrptyxGXH-8e4b7",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.c384.eu-west-1-A.i-0c1d7b6600ed20e41.108tvJFEQzoxrj",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "room-occ-test-d171bfab-2801-4b2d-9215-7097cb3cc4a4::$chat",
+        "params": {
+          "agent": "chat-js/2.0.0"
+        },
+        "flags": 3080192
+      },
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "room-occ-test-d171bfab-2801-4b2d-9215-7097cb3cc4a4::$chat",
+        "channelSerial": "01798047039247-000@108QtWJcQCAR6b17457013",
+        "flags": 3080256
+      },
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "room-occ-test-d171bfab-2801-4b2d-9215-7097cb3cc4a4::$chat",
+        "presence": [
+          {
+            "action": 2
+          }
+        ],
+        "msgSerial": 0
+      },
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "Y1H_NzFuBp:0",
+        "channel": "room-occ-test-d171bfab-2801-4b2d-9215-7097cb3cc4a4::$chat",
+        "channelSerial": "01798047041999-000@108QtWJcQCAR6b17457013",
+        "connectionId": "Y1H_NzFuBp",
+        "presence": [
+          {
+            "id": "Y1H_NzFuBp:0:0",
+            "timestamp": 1798047041999,
+            "clientId": "occ-enter-0",
+            "connectionId": "Y1H_NzFuBp",
+            "action": 2
+          }
+        ],
+        "timestamp": 1798047041999
+      },
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "i9GVMdQwRg:0",
+        "channel": "room-occ-test-d171bfab-2801-4b2d-9215-7097cb3cc4a4::$chat",
+        "messages": [
+          {
+            "name": "[meta]occupancy",
+            "encoding": "json",
+            "action": 3,
+            "data": "{\"metrics\":{\"connections\":2,\"publishers\":2,\"subscribers\":2,\"presenceConnections\":2,\"presenceMembers\":1,\"presenceSubscribers\":2,\"objectSubscribers\":0,\"objectPublishers\":0}}"
+          }
+        ],
+        "timestamp": 1798047042001
+      },
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 0,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "Y1H_NzFuBp:0",
+        "channel": "room-occ-test-d171bfab-2801-4b2d-9215-7097cb3cc4a4::$chat",
+        "channelSerial": "01798047041999-000@108QtWJcQCAR6b17457013",
+        "connectionId": "Y1H_NzFuBp",
+        "presence": [
+          {
+            "id": "Y1H_NzFuBp:0:0",
+            "timestamp": 1798047041999,
+            "clientId": "occ-enter-0",
+            "connectionId": "Y1H_NzFuBp",
+            "action": 2
+          }
+        ],
+        "timestamp": 1798047041999
+      },
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 12,
+        "channel": "room-occ-test-d171bfab-2801-4b2d-9215-7097cb3cc4a4::$chat"
+      },
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 12,
+        "channel": "room-occ-test-d171bfab-2801-4b2d-9215-7097cb3cc4a4::$chat"
+      },
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 13,
+        "channel": "room-occ-test-d171bfab-2801-4b2d-9215-7097cb3cc4a4::$chat"
+      },
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "close",
+      "conn": 1,
+      "by": "client",
+      "code": 1005,
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 13,
+        "channel": "room-occ-test-d171bfab-2801-4b2d-9215-7097cb3cc4a4::$chat"
+      },
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "close",
+      "conn": 0,
+      "by": "client",
+      "code": 1005,
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 8
+      },
+      "test": "Rooms Occupancy E2E Tests > rooms occupancy subscribe > should receive occupancy updates when members join a room"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

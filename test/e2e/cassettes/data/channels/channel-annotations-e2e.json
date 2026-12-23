@@ -1,0 +1,668 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "request",
+      "id": 0,
+      "method": "POST",
+      "path": "/channels/e2e-mutable%3Aannotations-c8509ece/messages",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "data": "annotate-me",
+          "id": "FU6cbhEmziLd:0",
+          "action": 0,
+          "size": 11
+        }
+      ],
+      "test": "(hooks)"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "channel": "e2e-mutable:annotations-c8509ece",
+        "messageId": "FU6cbhEmziLd",
+        "serials": [
+          "01798046928805-000@108csJ4mwCAQsy79580033:000"
+        ]
+      },
+      "test": "(hooks)"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "method": "GET",
+      "path": "/channels/e2e-mutable%3Aannotations-c8509ece/messages?direction=backwards&limit=1",
+      "encoding": "text",
+      "body": null,
+      "test": "(hooks)"
+    },
+    {
+      "type": "response",
+      "id": 1,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?direction=backwards&limit=1>; rel=\"first\", <./messages?direction=backwards&limit=1>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "FU6cbhEmziLd:0",
+          "timestamp": 1798046928805,
+          "clientId": "cli-e2e-default",
+          "action": 0,
+          "serial": "01798046928805-000@108csJ4mwCAQsy79580033:000",
+          "data": "annotate-me"
+        }
+      ],
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel Annotations E2E Tests > should publish an annotation on a message"
+    },
+    {
+      "type": "request",
+      "id": 2,
+      "method": "POST",
+      "path": "/channels/e2e-mutable%3Aannotations-c8509ece/messages/01798046928805-000%40108csJ4mwCAQsy79580033%3A000/annotations",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "type": "reactions:flag.v1",
+          "messageSerial": "01798046928805-000@108csJ4mwCAQsy79580033:000",
+          "action": 0
+        }
+      ],
+      "test": "Channel Annotations E2E Tests > should publish an annotation on a message"
+    },
+    {
+      "type": "response",
+      "id": 2,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "channel": "e2e-mutable:annotations-c8509ece",
+        "messageId": "Zh1UlSfUqe:0"
+      },
+      "test": "Channel Annotations E2E Tests > should publish an annotation on a message"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel Annotations E2E Tests > should get annotations for a message"
+    },
+    {
+      "type": "request",
+      "id": 3,
+      "method": "POST",
+      "path": "/channels/e2e-mutable%3Aannotations-c8509ece/messages/01798046928805-000%40108csJ4mwCAQsy79580033%3A000/annotations",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "type": "metrics:total.v1",
+          "messageSerial": "01798046928805-000@108csJ4mwCAQsy79580033:000",
+          "action": 0
+        }
+      ],
+      "test": "Channel Annotations E2E Tests > should get annotations for a message"
+    },
+    {
+      "type": "response",
+      "id": 3,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "channel": "e2e-mutable:annotations-c8509ece",
+        "messageId": "vtMLhh4sit:0"
+      },
+      "test": "Channel Annotations E2E Tests > should get annotations for a message"
+    },
+    {
+      "type": "request",
+      "id": 4,
+      "method": "GET",
+      "path": "/channels/e2e-mutable%3Aannotations-c8509ece/messages/01798046928805-000%40108csJ4mwCAQsy79580033%3A000/annotations?limit=100",
+      "encoding": "text",
+      "body": null,
+      "test": "Channel Annotations E2E Tests > should get annotations for a message"
+    },
+    {
+      "type": "response",
+      "id": 4,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?direction=backwards&limit=100>; rel=\"first\", <./messages?direction=backwards&limit=100>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "Zh1UlSfUqe:0:0",
+          "action": 0,
+          "clientId": "cli-e2e-default",
+          "type": "reactions:flag.v1",
+          "serial": "01798046929787-000@108csJ4mwCAQsy79580033:000",
+          "messageSerial": "01798046928805-000@108csJ4mwCAQsy79580033:000",
+          "timestamp": 1798046929787
+        },
+        {
+          "id": "vtMLhh4sit:0:0",
+          "action": 0,
+          "clientId": "cli-e2e-default",
+          "type": "metrics:total.v1",
+          "serial": "01798046930296-000@108csJ4mwCAQsy79580033:000",
+          "messageSerial": "01798046928805-000@108csJ4mwCAQsy79580033:000",
+          "timestamp": 1798046930296
+        }
+      ],
+      "test": "Channel Annotations E2E Tests > should get annotations for a message"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel Annotations E2E Tests > should delete an annotation on a message"
+    },
+    {
+      "type": "request",
+      "id": 5,
+      "method": "POST",
+      "path": "/channels/e2e-mutable%3Aannotations-c8509ece/messages/01798046928805-000%40108csJ4mwCAQsy79580033%3A000/annotations",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "type": "receipts:flag.v1",
+          "messageSerial": "01798046928805-000@108csJ4mwCAQsy79580033:000",
+          "action": 0
+        }
+      ],
+      "test": "Channel Annotations E2E Tests > should delete an annotation on a message"
+    },
+    {
+      "type": "response",
+      "id": 5,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "channel": "e2e-mutable:annotations-c8509ece",
+        "messageId": "ptnVphUmfO:0"
+      },
+      "test": "Channel Annotations E2E Tests > should delete an annotation on a message"
+    },
+    {
+      "type": "open",
+      "conn": 0,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "cli-e2e-default",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Channel Annotations E2E Tests > should delete an annotation on a message"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "bGo77n5zWR",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default",
+          "connectionKey": "108-5ROhA2zNs3!bGo77n5zWRAZbJPMBI4Kmw-5984f",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.c75b.eu-west-1-A.i-0c7877b90a81b3c1d.108-5ROhA2zNs3",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Channel Annotations E2E Tests > should delete an annotation on a message"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 21,
+        "channel": "e2e-mutable:annotations-c8509ece",
+        "annotations": [
+          {
+            "type": "receipts:flag.v1",
+            "action": 1,
+            "messageSerial": "01798046928805-000@108csJ4mwCAQsy79580033:000"
+          }
+        ],
+        "msgSerial": 0
+      },
+      "test": "Channel Annotations E2E Tests > should delete an annotation on a message"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 0,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Channel Annotations E2E Tests > should delete an annotation on a message"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Channel Annotations E2E Tests > should delete an annotation on a message"
+    },
+    {
+      "type": "close",
+      "conn": 0,
+      "by": "client",
+      "code": 1005,
+      "test": "Channel Annotations E2E Tests > should delete an annotation on a message"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 8
+      },
+      "test": "Channel Annotations E2E Tests > should delete an annotation on a message"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel Annotations E2E Tests > should subscribe to annotation events on a channel"
+    },
+    {
+      "type": "open",
+      "conn": 1,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "cli-e2e-default",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Channel Annotations E2E Tests > should subscribe to annotation events on a channel"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "r57GluQHmE",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default",
+          "connectionKey": "108O1x0IwO2tuY!r57GluQHmEATclUgHmUK0R-77d63",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.b5f5.eu-west-1-A.i-0d09a56c8466eda25.108O1x0IwO2tuY",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Channel Annotations E2E Tests > should subscribe to annotation events on a channel"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "e2e-mutable:annotations-c8509ece",
+        "flags": 4194304
+      },
+      "test": "Channel Annotations E2E Tests > should subscribe to annotation events on a channel"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "e2e-mutable:annotations-c8509ece",
+        "channelSerial": "01798046936009-000@108csJ4mwCAQsy79580033",
+        "flags": 4194368
+      },
+      "test": "Channel Annotations E2E Tests > should subscribe to annotation events on a channel"
+    },
+    {
+      "type": "request",
+      "id": 6,
+      "method": "POST",
+      "path": "/channels/e2e-mutable%3Aannotations-c8509ece/messages/01798046928805-000%40108csJ4mwCAQsy79580033%3A000/annotations",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "type": "reactions:total.v1",
+          "messageSerial": "01798046928805-000@108csJ4mwCAQsy79580033:000",
+          "action": 0
+        }
+      ],
+      "test": "Channel Annotations E2E Tests > should subscribe to annotation events on a channel"
+    },
+    {
+      "type": "response",
+      "id": 6,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "channel": "e2e-mutable:annotations-c8509ece",
+        "messageId": "la1yLoM1d4:0"
+      },
+      "test": "Channel Annotations E2E Tests > should subscribe to annotation events on a channel"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 21,
+        "id": "la1yLoM1d4:0",
+        "channel": "e2e-mutable:annotations-c8509ece",
+        "channelSerial": "01798046937135-000@108csJ4mwCAQsy79580033",
+        "annotations": [
+          {
+            "action": 0,
+            "clientId": "cli-e2e-default",
+            "type": "reactions:total.v1",
+            "serial": "01798046937135-000@108csJ4mwCAQsy79580033:000",
+            "messageSerial": "01798046928805-000@108csJ4mwCAQsy79580033:000"
+          }
+        ],
+        "timestamp": 1798046937135
+      },
+      "test": "Channel Annotations E2E Tests > should subscribe to annotation events on a channel"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Channel Annotations E2E Tests > should subscribe to annotation events on a channel"
+    },
+    {
+      "type": "close",
+      "conn": 1,
+      "by": "client",
+      "code": 1005,
+      "test": "Channel Annotations E2E Tests > should subscribe to annotation events on a channel"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 8
+      },
+      "test": "Channel Annotations E2E Tests > should subscribe to annotation events on a channel"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel Annotations E2E Tests > should receive a message.summary event when an annotation is published"
+    },
+    {
+      "type": "request",
+      "id": 7,
+      "method": "POST",
+      "path": "/channels/e2e-mutable%3Asummary-a17d6239/messages",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "data": "summarise-me",
+          "id": "jeCA5fRl7pLP:0",
+          "action": 0,
+          "size": 12
+        }
+      ],
+      "test": "Channel Annotations E2E Tests > should receive a message.summary event when an annotation is published"
+    },
+    {
+      "type": "response",
+      "id": 7,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "channel": "e2e-mutable:summary-a17d6239",
+        "messageId": "jeCA5fRl7pLP",
+        "serials": [
+          "01798046938273-000@108Q7_m_QCAQiX66844914:000"
+        ]
+      },
+      "test": "Channel Annotations E2E Tests > should receive a message.summary event when an annotation is published"
+    },
+    {
+      "type": "request",
+      "id": 8,
+      "method": "GET",
+      "path": "/channels/e2e-mutable%3Asummary-a17d6239/messages?direction=backwards&limit=1",
+      "encoding": "text",
+      "body": null,
+      "test": "Channel Annotations E2E Tests > should receive a message.summary event when an annotation is published"
+    },
+    {
+      "type": "response",
+      "id": 8,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?direction=backwards&limit=1>; rel=\"first\", <./messages?direction=backwards&limit=1>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "jeCA5fRl7pLP:0",
+          "timestamp": 1798046938273,
+          "clientId": "cli-e2e-default",
+          "action": 0,
+          "serial": "01798046938273-000@108Q7_m_QCAQiX66844914:000",
+          "data": "summarise-me"
+        }
+      ],
+      "test": "Channel Annotations E2E Tests > should receive a message.summary event when an annotation is published"
+    },
+    {
+      "type": "open",
+      "conn": 2,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "cli-e2e-default",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Channel Annotations E2E Tests > should receive a message.summary event when an annotation is published"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "YYif9-zDjV",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default",
+          "connectionKey": "108sbRgfQZm8gH!YYif9-zDjVAZBvK87z53AR-1476d7",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.4dde.eu-west-1-A.i-07f71e72202076c14.108sbRgfQZm8gH",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Channel Annotations E2E Tests > should receive a message.summary event when an annotation is published"
+    },
+    {
+      "type": "client",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "e2e-mutable:summary-a17d6239"
+      },
+      "test": "Channel Annotations E2E Tests > should receive a message.summary event when an annotation is published"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "e2e-mutable:summary-a17d6239",
+        "channelSerial": "01798046938273-000@108Q7_m_QCAQiX66844914",
+        "flags": 3080256
+      },
+      "test": "Channel Annotations E2E Tests > should receive a message.summary event when an annotation is published"
+    },
+    {
+      "type": "request",
+      "id": 9,
+      "method": "POST",
+      "path": "/channels/e2e-mutable%3Asummary-a17d6239/messages/01798046938273-000%40108Q7_m_QCAQiX66844914%3A000/annotations",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "type": "reactions:flag.v1",
+          "messageSerial": "01798046938273-000@108Q7_m_QCAQiX66844914:000",
+          "action": 0
+        }
+      ],
+      "test": "Channel Annotations E2E Tests > should receive a message.summary event when an annotation is published"
+    },
+    {
+      "type": "response",
+      "id": 9,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "channel": "e2e-mutable:summary-a17d6239",
+        "messageId": "l5adKKZaFV:0"
+      },
+      "test": "Channel Annotations E2E Tests > should receive a message.summary event when an annotation is published"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "IohDXqtrBjc:0",
+        "channel": "e2e-mutable:summary-a17d6239",
+        "channelSerial": "01798046939865-000@108Q7_m_QCAQiX66844914",
+        "messages": [
+          {
+            "timestamp": 1798046938273,
+            "clientId": "cli-e2e-default",
+            "action": 4,
+            "serial": "01798046938273-000@108Q7_m_QCAQiX66844914:000",
+            "annotations": {
+              "summary": {
+                "reactions:flag.v1": {
+                  "total": 1,
+                  "clientIds": [
+                    "cli-e2e-default"
+                  ]
+                }
+              }
+            },
+            "data": "summarise-me"
+          }
+        ],
+        "timestamp": 1798046939865
+      },
+      "test": "Channel Annotations E2E Tests > should receive a message.summary event when an annotation is published"
+    },
+    {
+      "type": "client",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Channel Annotations E2E Tests > should receive a message.summary event when an annotation is published"
+    },
+    {
+      "type": "close",
+      "conn": 2,
+      "by": "client",
+      "code": 1005,
+      "test": "Channel Annotations E2E Tests > should receive a message.summary event when an annotation is published"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

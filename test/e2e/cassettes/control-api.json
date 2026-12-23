@@ -1,0 +1,2048 @@
+{
+  "version": 1,
+  "interactions": [
+    {
+      "test": "(hooks)",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for luke.oliff@ably.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Control API E2E Tests > App Management > should create a new app",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for luke.oliff@ably.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Control API E2E Tests > App Management > should create a new app",
+      "method": "POST",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 201,
+      "request": {
+        "name": "Test App 1798047382058",
+        "tlsOnly": false
+      },
+      "response": {
+        "accountId": "S_G54g",
+        "id": "Uoz-Gw",
+        "name": "Test App 1798047382058",
+        "status": "enabled",
+        "tlsOnly": false,
+        "apnsUseSandboxEndpoint": false,
+        "apnsAuthType": null,
+        "apnsCertificateConfigured": false,
+        "apnsSigningKeyConfigured": false,
+        "apnsIssuerKey": null,
+        "apnsSigningKeyId": null,
+        "apnsTopicHeader": null,
+        "fcmProjectId": null,
+        "fcmServiceAccountConfigured": false,
+        "created": 1798047382856,
+        "modified": 1798047382856
+      }
+    },
+    {
+      "test": "Control API E2E Tests > App Management > should list apps",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for luke.oliff@ably.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Control API E2E Tests > App Management > should list apps",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "Uoz-Gw",
+          "name": "Test App 1798047382058",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047382856,
+          "modified": 1798047384128
+        }
+      ]
+    },
+    {
+      "test": "Control API E2E Tests > App Management > should get a specific app",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for luke.oliff@ably.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Control API E2E Tests > App Management > should get a specific app",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "Uoz-Gw",
+          "name": "Test App 1798047382058",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047382856,
+          "modified": 1798047384128
+        }
+      ]
+    },
+    {
+      "test": "Control API E2E Tests > App Management > should update an app",
+      "method": "PATCH",
+      "path": "/v1/apps/Uoz-Gw",
+      "status": 200,
+      "request": {
+        "name": "Updated Test App 1798047385541",
+        "tlsOnly": true
+      },
+      "response": {
+        "accountId": "S_G54g",
+        "id": "Uoz-Gw",
+        "name": "Updated Test App 1798047385541",
+        "status": "enabled",
+        "tlsOnly": true,
+        "apnsUseSandboxEndpoint": false,
+        "apnsAuthType": null,
+        "apnsCertificateConfigured": false,
+        "apnsSigningKeyConfigured": false,
+        "apnsIssuerKey": null,
+        "apnsSigningKeyId": null,
+        "apnsTopicHeader": null,
+        "fcmProjectId": null,
+        "fcmServiceAccountConfigured": false,
+        "created": 1798047382856,
+        "modified": 1798047385722
+      }
+    },
+    {
+      "test": "Control API E2E Tests > API Key Management > should create a new API key",
+      "method": "POST",
+      "path": "/v1/apps/Uoz-Gw/keys",
+      "status": 201,
+      "request": {
+        "name": "Test Key 1798047386034",
+        "capability": {
+          "[*]*": [
+            "*"
+          ]
+        }
+      },
+      "response": {
+        "appId": "Uoz-Gw",
+        "id": "MABbyg",
+        "name": "Test Key 1798047386034",
+        "key": "Uoz-Gw.MABbyg:REDACTED",
+        "status": 0,
+        "capability": {
+          "[*]*": [
+            "annotation-publish",
+            "annotation-subscribe",
+            "channel-metadata",
+            "history",
+            "message-delete-any",
+            "message-delete-own",
+            "message-subscribe",
+            "message-update-any",
+            "message-update-own",
+            "object-publish",
+            "object-subscribe",
+            "presence",
+            "presence-subscribe",
+            "privileged-headers",
+            "publish",
+            "push-admin",
+            "push-subscribe",
+            "statistics"
+          ]
+        },
+        "created": 1798047386398,
+        "modified": 1798047386398,
+        "revocableTokens": false
+      }
+    },
+    {
+      "test": "Control API E2E Tests > API Key Management > should list API keys",
+      "method": "GET",
+      "path": "/v1/apps/Uoz-Gw/keys",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "appId": "Uoz-Gw",
+          "id": "-GYtzA",
+          "name": "Root",
+          "key": "Uoz-Gw.-GYtzA:REDACTED",
+          "status": 0,
+          "capability": {
+            "[*]*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047383542,
+          "modified": 1798047383542,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Uoz-Gw",
+          "id": "CHaBZA",
+          "name": "Subscribe only",
+          "key": "Uoz-Gw.CHaBZA:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "subscribe"
+            ]
+          },
+          "created": 1798047383979,
+          "modified": 1798047383979,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Uoz-Gw",
+          "id": "MABbyg",
+          "name": "Test Key 1798047386034",
+          "key": "Uoz-Gw.MABbyg:REDACTED",
+          "status": 0,
+          "capability": {
+            "[*]*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047386398,
+          "modified": 1798047386398,
+          "revocableTokens": false
+        }
+      ]
+    },
+    {
+      "test": "Control API E2E Tests > API Key Management > should get a specific API key",
+      "method": "GET",
+      "path": "/v1/apps/Uoz-Gw/keys",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "appId": "Uoz-Gw",
+          "id": "-GYtzA",
+          "name": "Root",
+          "key": "Uoz-Gw.-GYtzA:REDACTED",
+          "status": 0,
+          "capability": {
+            "[*]*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047383542,
+          "modified": 1798047383542,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Uoz-Gw",
+          "id": "CHaBZA",
+          "name": "Subscribe only",
+          "key": "Uoz-Gw.CHaBZA:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "subscribe"
+            ]
+          },
+          "created": 1798047383979,
+          "modified": 1798047383979,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Uoz-Gw",
+          "id": "MABbyg",
+          "name": "Test Key 1798047386034",
+          "key": "Uoz-Gw.MABbyg:REDACTED",
+          "status": 0,
+          "capability": {
+            "[*]*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047386398,
+          "modified": 1798047386398,
+          "revocableTokens": false
+        }
+      ]
+    },
+    {
+      "test": "Control API E2E Tests > API Key Management > should update an API key",
+      "method": "PATCH",
+      "path": "/v1/apps/Uoz-Gw/keys/MABbyg",
+      "status": 200,
+      "request": {
+        "name": "Updated Test Key 1798047386918",
+        "capability": {
+          "channel1": [
+            "publish"
+          ],
+          "channel2": [
+            "subscribe"
+          ]
+        }
+      },
+      "response": {
+        "appId": "Uoz-Gw",
+        "id": "MABbyg",
+        "name": "Updated Test Key 1798047386918",
+        "key": "Uoz-Gw.MABbyg:REDACTED",
+        "status": 0,
+        "capability": {
+          "channel1": [
+            "publish"
+          ],
+          "channel2": [
+            "subscribe"
+          ]
+        },
+        "created": 1798047386398,
+        "modified": 1798047387120,
+        "revocableTokens": false
+      }
+    },
+    {
+      "test": "Control API E2E Tests > Queue Management > should create a new queue",
+      "method": "POST",
+      "path": "/v1/apps/Uoz-Gw/queues",
+      "status": 201,
+      "request": {
+        "name": "test-queue-1798047387246",
+        "maxLength": 1000,
+        "ttl": 60,
+        "region": "us-east-1-a"
+      },
+      "response": {
+        "id": "Uoz-Gw:us-east-1-a:test-queue-1798047387246",
+        "appId": "Uoz-Gw",
+        "name": "test-queue-1798047387246",
+        "region": "us-east-1-a",
+        "amqp": {
+          "uri": "amqps://us-east-1-a-queue.ably.io:5671/shared",
+          "queueName": "Uoz-Gw:test-queue-1798047387246"
+        },
+        "stomp": {
+          "uri": "stomp://us-east-1-a-queue.ably.io:61614",
+          "host": "shared",
+          "destination": "/amqp/queue/Uoz-Gw:test-queue-1798047387246"
+        },
+        "state": "Running",
+        "messages": {
+          "ready": null,
+          "unacknowledged": null,
+          "total": null
+        },
+        "stats": {
+          "publishRate": null,
+          "deliveryRate": null,
+          "acknowledgementRate": null
+        },
+        "ttl": 60,
+        "maxLength": 1000,
+        "deadletter": false,
+        "deadletterId": "Uoz-Gw:us-east-1-a:deadletter"
+      }
+    },
+    {
+      "test": "Control API E2E Tests > Queue Management > should list queues",
+      "method": "GET",
+      "path": "/v1/apps/Uoz-Gw/queues",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "id": "Uoz-Gw:us-east-1-a:deadletter",
+          "appId": "Uoz-Gw",
+          "name": "deadletter",
+          "region": "us-east-1-a",
+          "amqp": {
+            "uri": "amqps://us-east-1-a-queue.ably.io:5671/shared",
+            "queueName": "Uoz-Gw:deadletter"
+          },
+          "stomp": {
+            "uri": "stomp://us-east-1-a-queue.ably.io:61614",
+            "host": "shared",
+            "destination": "/amqp/queue/Uoz-Gw:deadletter"
+          },
+          "state": "Running",
+          "messages": {
+            "ready": null,
+            "unacknowledged": null,
+            "total": null
+          },
+          "stats": {
+            "publishRate": null,
+            "deliveryRate": null,
+            "acknowledgementRate": null
+          },
+          "ttl": 1440,
+          "maxLength": 50000,
+          "deadletter": true,
+          "deadletterId": null
+        },
+        {
+          "id": "Uoz-Gw:us-east-1-a:test-queue-1798047387246",
+          "appId": "Uoz-Gw",
+          "name": "test-queue-1798047387246",
+          "region": "us-east-1-a",
+          "amqp": {
+            "uri": "amqps://us-east-1-a-queue.ably.io:5671/shared",
+            "queueName": "Uoz-Gw:test-queue-1798047387246"
+          },
+          "stomp": {
+            "uri": "stomp://us-east-1-a-queue.ably.io:61614",
+            "host": "shared",
+            "destination": "/amqp/queue/Uoz-Gw:test-queue-1798047387246"
+          },
+          "state": "Running",
+          "messages": {
+            "ready": null,
+            "unacknowledged": null,
+            "total": null
+          },
+          "stats": {
+            "publishRate": null,
+            "deliveryRate": null,
+            "acknowledgementRate": null
+          },
+          "ttl": 60,
+          "maxLength": 1000,
+          "deadletter": false,
+          "deadletterId": "Uoz-Gw:us-east-1-a:deadletter"
+        }
+      ]
+    },
+    {
+      "test": "Control API E2E Tests > Integration/Rules Management > should create a new integration rule",
+      "method": "POST",
+      "path": "/v1/apps/Uoz-Gw/rules",
+      "status": 201,
+      "request": {
+        "requestMode": "single",
+        "ruleType": "http",
+        "source": {
+          "channelFilter": "test-channel",
+          "type": "channel.message"
+        },
+        "target": {
+          "url": "https://httpbin.org/post",
+          "format": "json",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        }
+      },
+      "response": {
+        "id": "KiKpHA",
+        "appId": "Uoz-Gw",
+        "ruleType": "http",
+        "requestMode": "single",
+        "status": "enabled",
+        "source": {
+          "channelFilter": "test-channel",
+          "type": "channel.message"
+        },
+        "target": {
+          "url": "https://httpbin.org/post",
+          "signingKeyId": null,
+          "enveloped": true,
+          "format": "json",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "version": "1.0",
+        "created": 1798047389517,
+        "modified": 1798047389517,
+        "_links": {
+          "self": "https://control.ably.net/v1/apps/Uoz-Gw/rules/KiKpHA"
+        }
+      }
+    },
+    {
+      "test": "Control API E2E Tests > Integration/Rules Management > should list integration rules",
+      "method": "GET",
+      "path": "/v1/apps/Uoz-Gw/rules",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "id": "KiKpHA",
+          "appId": "Uoz-Gw",
+          "ruleType": "http",
+          "requestMode": "single",
+          "status": "enabled",
+          "source": {
+            "channelFilter": "test-channel",
+            "type": "channel.message"
+          },
+          "target": {
+            "url": "https://httpbin.org/post",
+            "signingKeyId": null,
+            "enveloped": true,
+            "format": "json",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "version": "1.0",
+          "created": 1798047389517,
+          "modified": 1798047389517,
+          "_links": {
+            "self": "https://control.ably.net/v1/apps/Uoz-Gw/rules/KiKpHA"
+          }
+        }
+      ]
+    },
+    {
+      "test": "Control API E2E Tests > Integration/Rules Management > should get a specific integration rule",
+      "method": "GET",
+      "path": "/v1/apps/Uoz-Gw/rules/KiKpHA",
+      "status": 200,
+      "request": null,
+      "response": {
+        "id": "KiKpHA",
+        "appId": "Uoz-Gw",
+        "ruleType": "http",
+        "requestMode": "single",
+        "status": "enabled",
+        "source": {
+          "channelFilter": "test-channel",
+          "type": "channel.message"
+        },
+        "target": {
+          "url": "https://httpbin.org/post",
+          "signingKeyId": null,
+          "enveloped": true,
+          "format": "json",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "version": "1.0",
+        "created": 1798047389517,
+        "modified": 1798047389517,
+        "_links": {
+          "self": "https://control.ably.net/v1/apps/Uoz-Gw/rules/KiKpHA"
+        }
+      }
+    },
+    {
+      "test": "Control API E2E Tests > Integration/Rules Management > should update an integration rule",
+      "method": "PATCH",
+      "path": "/v1/apps/Uoz-Gw/rules/KiKpHA",
+      "status": 200,
+      "request": {
+        "ruleType": "http",
+        "requestMode": "single",
+        "source": {
+          "channelFilter": "updated-channel",
+          "type": "channel.message"
+        },
+        "target": {
+          "url": "https://httpbin.org/put",
+          "format": "json"
+        }
+      },
+      "response": {
+        "id": "KiKpHA",
+        "appId": "Uoz-Gw",
+        "ruleType": "http",
+        "requestMode": "single",
+        "status": "enabled",
+        "source": {
+          "channelFilter": "updated-channel",
+          "type": "channel.message"
+        },
+        "target": {
+          "url": "https://httpbin.org/put",
+          "signingKeyId": null,
+          "enveloped": true,
+          "format": "json",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "version": "1.0",
+        "created": 1798047389517,
+        "modified": 1798047390163,
+        "_links": {
+          "self": "https://control.ably.net/v1/apps/Uoz-Gw/rules/KiKpHA"
+        }
+      }
+    },
+    {
+      "test": "Control API E2E Tests > Namespace/Rules Management > should create a new namespace",
+      "method": "POST",
+      "path": "/v1/apps/Uoz-Gw/namespaces",
+      "status": 201,
+      "request": {
+        "id": "test-namespace-1798047390281",
+        "persisted": true,
+        "pushEnabled": false,
+        "tlsOnly": true
+      },
+      "response": {
+        "appId": "Uoz-Gw",
+        "identified": false,
+        "authenticated": false,
+        "created": 1798047390616,
+        "modified": 1798047390616,
+        "id": "test-namespace-1798047390281",
+        "mode": "namespace",
+        "persisted": true,
+        "persistLast": false,
+        "pushEnabled": false,
+        "tlsOnly": true,
+        "exposeTimeserial": false,
+        "mutableMessages": false,
+        "batchingEnabled": false,
+        "batchingInterval": null,
+        "conflationEnabled": false,
+        "conflationInterval": null,
+        "conflationKey": null
+      }
+    },
+    {
+      "test": "Control API E2E Tests > Namespace/Rules Management > should list namespaces",
+      "method": "GET",
+      "path": "/v1/apps/Uoz-Gw/namespaces",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "appId": "Uoz-Gw",
+          "identified": false,
+          "authenticated": false,
+          "created": 1798047390616,
+          "modified": 1798047390616,
+          "id": "test-namespace-1798047390281",
+          "mode": "namespace",
+          "persisted": true,
+          "persistLast": false,
+          "pushEnabled": false,
+          "tlsOnly": true,
+          "exposeTimeserial": false,
+          "mutableMessages": false,
+          "batchingEnabled": false,
+          "batchingInterval": null,
+          "conflationEnabled": false,
+          "conflationInterval": null,
+          "conflationKey": null
+        }
+      ]
+    },
+    {
+      "test": "Control API E2E Tests > Namespace/Rules Management > should get a specific namespace",
+      "method": "GET",
+      "path": "/v1/apps/Uoz-Gw/namespaces",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "appId": "Uoz-Gw",
+          "identified": false,
+          "authenticated": false,
+          "created": 1798047390616,
+          "modified": 1798047390616,
+          "id": "test-namespace-1798047390281",
+          "mode": "namespace",
+          "persisted": true,
+          "persistLast": false,
+          "pushEnabled": false,
+          "tlsOnly": true,
+          "exposeTimeserial": false,
+          "mutableMessages": false,
+          "batchingEnabled": false,
+          "batchingInterval": null,
+          "conflationEnabled": false,
+          "conflationInterval": null,
+          "conflationKey": null
+        }
+      ]
+    },
+    {
+      "test": "Control API E2E Tests > Namespace/Rules Management > should update a namespace",
+      "method": "PATCH",
+      "path": "/v1/apps/Uoz-Gw/namespaces/test-namespace-1798047390281",
+      "status": 200,
+      "request": {
+        "persisted": false,
+        "pushEnabled": true,
+        "batchingEnabled": true,
+        "batchingInterval": 500
+      },
+      "response": {
+        "appId": "Uoz-Gw",
+        "identified": false,
+        "authenticated": false,
+        "created": 1798047390616,
+        "modified": 1798047391255,
+        "id": "test-namespace-1798047390281",
+        "mode": "namespace",
+        "persisted": false,
+        "persistLast": false,
+        "pushEnabled": true,
+        "tlsOnly": true,
+        "exposeTimeserial": false,
+        "mutableMessages": false,
+        "batchingEnabled": true,
+        "batchingInterval": 500,
+        "conflationEnabled": false,
+        "conflationInterval": null,
+        "conflationKey": null
+      }
+    },
+    {
+      "test": "Control API E2E Tests > Namespace/Rules Management > should delete a namespace",
+      "method": "POST",
+      "path": "/v1/apps/Uoz-Gw/namespaces",
+      "status": 201,
+      "request": {
+        "id": "test-delete-ns-1798047391373",
+        "persisted": false,
+        "pushEnabled": false
+      },
+      "response": {
+        "appId": "Uoz-Gw",
+        "identified": false,
+        "authenticated": false,
+        "created": 1798047391561,
+        "modified": 1798047391561,
+        "id": "test-delete-ns-1798047391373",
+        "mode": "namespace",
+        "persisted": false,
+        "persistLast": false,
+        "pushEnabled": false,
+        "tlsOnly": false,
+        "exposeTimeserial": false,
+        "mutableMessages": false,
+        "batchingEnabled": false,
+        "batchingInterval": null,
+        "conflationEnabled": false,
+        "conflationInterval": null,
+        "conflationKey": null
+      }
+    },
+    {
+      "test": "Control API E2E Tests > Namespace/Rules Management > should delete a namespace",
+      "method": "DELETE",
+      "path": "/v1/apps/Uoz-Gw/namespaces/test-delete-ns-1798047391373",
+      "status": 204,
+      "request": null,
+      "response": null
+    },
+    {
+      "test": "Control API E2E Tests > Namespace/Rules Management > should delete a namespace",
+      "method": "GET",
+      "path": "/v1/apps/Uoz-Gw/namespaces",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "appId": "Uoz-Gw",
+          "identified": false,
+          "authenticated": false,
+          "created": 1798047390616,
+          "modified": 1798047391255,
+          "id": "test-namespace-1798047390281",
+          "mode": "namespace",
+          "persisted": false,
+          "persistLast": false,
+          "pushEnabled": true,
+          "tlsOnly": true,
+          "exposeTimeserial": false,
+          "mutableMessages": false,
+          "batchingEnabled": true,
+          "batchingInterval": 500,
+          "conflationEnabled": false,
+          "conflationInterval": null,
+          "conflationKey": null
+        }
+      ]
+    },
+    {
+      "test": "Control API E2E Tests > Error Handling > should handle 404 errors for non-existent resources",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for luke.oliff@ably.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Control API E2E Tests > Error Handling > should handle 404 errors for non-existent resources",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "Uoz-Gw",
+          "name": "Updated Test App 1798047385541",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047382856,
+          "modified": 1798047385722
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        }
+      ]
+    },
+    {
+      "test": "Control API E2E Tests > Error Handling > should handle invalid API keys",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 401,
+      "request": null,
+      "response": {
+        "message": "Access denied",
+        "code": 40100,
+        "statusCode": 401,
+        "href": "https://help.ably.io/error/40100",
+        "details": null
+      }
+    },
+    {
+      "test": "Control API E2E Tests > Error Handling > should handle malformed requests",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for luke.oliff@ably.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Control API E2E Tests > Error Handling > should handle malformed requests",
+      "method": "POST",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 422,
+      "request": {
+        "name": ""
+      },
+      "response": {
+        "message": "Invalid resource",
+        "code": 40022,
+        "statusCode": 422,
+        "href": "https://help.ably.io/error/40022",
+        "details": {
+          "name": [
+            "Name is required"
+          ]
+        }
+      }
+    },
+    {
+      "test": "Control API E2E Tests > Rate Limiting and Performance > should handle multiple concurrent requests",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for luke.oliff@ably.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Control API E2E Tests > Rate Limiting and Performance > should handle multiple concurrent requests",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for luke.oliff@ably.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Control API E2E Tests > Rate Limiting and Performance > should handle multiple concurrent requests",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for luke.oliff@ably.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Control API E2E Tests > Rate Limiting and Performance > should handle multiple concurrent requests",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for luke.oliff@ably.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Control API E2E Tests > Rate Limiting and Performance > should handle multiple concurrent requests",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for luke.oliff@ably.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Control API E2E Tests > Rate Limiting and Performance > should handle multiple concurrent requests",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "Uoz-Gw",
+          "name": "Updated Test App 1798047385541",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047382856,
+          "modified": 1798047385722
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        }
+      ]
+    },
+    {
+      "test": "Control API E2E Tests > Rate Limiting and Performance > should handle multiple concurrent requests",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "Uoz-Gw",
+          "name": "Updated Test App 1798047385541",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047382856,
+          "modified": 1798047385722
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        }
+      ]
+    },
+    {
+      "test": "Control API E2E Tests > Rate Limiting and Performance > should handle multiple concurrent requests",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "Uoz-Gw",
+          "name": "Updated Test App 1798047385541",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047382856,
+          "modified": 1798047385722
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        }
+      ]
+    },
+    {
+      "test": "Control API E2E Tests > Rate Limiting and Performance > should handle multiple concurrent requests",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "Uoz-Gw",
+          "name": "Updated Test App 1798047385541",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047382856,
+          "modified": 1798047385722
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        }
+      ]
+    },
+    {
+      "test": "Control API E2E Tests > Rate Limiting and Performance > should handle multiple concurrent requests",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "Uoz-Gw",
+          "name": "Updated Test App 1798047385541",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047382856,
+          "modified": 1798047385722
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        }
+      ]
+    },
+    {
+      "test": "Control API E2E Tests > Rate Limiting and Performance > should handle pagination for large datasets",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for luke.oliff@ably.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Control API E2E Tests > Rate Limiting and Performance > should handle pagination for large datasets",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "Uoz-Gw",
+          "name": "Updated Test App 1798047385541",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047382856,
+          "modified": 1798047385722
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        }
+      ]
+    },
+    {
+      "test": "(hooks)",
+      "method": "DELETE",
+      "path": "/v1/apps/Uoz-Gw/rules/KiKpHA",
+      "status": 204,
+      "request": null,
+      "response": null
+    },
+    {
+      "test": "(hooks)",
+      "method": "DELETE",
+      "path": "/v1/apps/Uoz-Gw/namespaces/test-namespace-1798047390281",
+      "status": 204,
+      "request": null,
+      "response": null
+    },
+    {
+      "test": "(hooks)",
+      "method": "DELETE",
+      "path": "/v1/apps/Uoz-Gw/namespaces/test-delete-ns-1798047391373",
+      "status": 404,
+      "request": null,
+      "response": {
+        "message": "Could not find namespace with id 'test-delete-ns-1798047391373'",
+        "code": 40400,
+        "statusCode": 404,
+        "href": "https://help.ably.io/error/40400",
+        "details": null
+      }
+    },
+    {
+      "test": "(hooks)",
+      "method": "DELETE",
+      "path": "/v1/apps/Uoz-Gw/queues/test-queue-1798047387246",
+      "status": 400,
+      "request": null,
+      "response": {
+        "message": "Missing parts in ID: region and name",
+        "code": 40000,
+        "statusCode": 400,
+        "href": "https://help.ably.io/error/40000",
+        "details": null
+      }
+    },
+    {
+      "test": "(hooks)",
+      "method": "POST",
+      "path": "/v1/apps/Uoz-Gw/keys/MABbyg/revoke",
+      "status": 200,
+      "request": null,
+      "response": null
+    },
+    {
+      "test": "(hooks)",
+      "method": "DELETE",
+      "path": "/v1/apps/Uoz-Gw",
+      "status": 204,
+      "request": null,
+      "response": null
+    }
+  ]
+}

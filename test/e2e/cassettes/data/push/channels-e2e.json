@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "request",
+      "id": 0,
+      "method": "PUT",
+      "path": "/push/deviceRegistrations/cli-e2e-channel-test-1798047012778-device",
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-channel-test-1798047012778-device",
+        "platform": "android",
+        "formFactor": "phone",
+        "clientId": "e2e-channel-test-user",
+        "push": {
+          "recipient": {
+            "transportType": "fcm",
+            "registrationToken": "fake-fcm-channel-test-1798047012779"
+          }
+        }
+      },
+      "test": "(hooks)"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "id": "cli-e2e-channel-test-1798047012778-device",
+        "appId": "LWFlqA",
+        "clientId": "e2e-channel-test-user",
+        "platform": "android",
+        "formFactor": "phone",
+        "modified": 1798047012951,
+        "push": {
+          "state": "ACTIVE",
+          "recipient": {
+            "transportType": "fcm",
+            "registrationToken": "fake-fcm-channel-test-1798047012779"
+          }
+        },
+        "deviceIdentityToken": {
+          "token": "REDACTED",
+          "keyName": "LWFlqA.4_SgcA",
+          "issued": 1798047013228,
+          "expires": 1829583013228,
+          "capability": "{}",
+          "clientId": "e2e-channel-test-user"
+        }
+      },
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Channel Subscriptions E2E Tests > push channels save - validation > should error when neither device-id nor client-id provided"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Channel Subscriptions E2E Tests > push channels save - validation > should error when both device-id and client-id provided"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Channel Subscriptions E2E Tests > push channels list - validation > should require channel argument"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Channel Subscriptions E2E Tests > push channels list-channels > should list channels (may be empty if no push subscriptions)"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "method": "GET",
+      "path": "/push/channels?limit=100",
+      "encoding": "text",
+      "body": null,
+      "test": "Push Channel Subscriptions E2E Tests > push channels list-channels > should list channels (may be empty if no push subscriptions)"
+    },
+    {
+      "type": "response",
+      "id": 1,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./push/channels?limit=100&format=msgpack>; rel=\"current\", <./push/channels?limit=100&format=msgpack>; rel=\"first\""
+      },
+      "encoding": "msgpack",
+      "body": [],
+      "test": "Push Channel Subscriptions E2E Tests > push channels list-channels > should list channels (may be empty if no push subscriptions)"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Channel Subscriptions E2E Tests > push channels list-channels > should output JSON when --json flag is used"
+    },
+    {
+      "type": "request",
+      "id": 2,
+      "method": "GET",
+      "path": "/push/channels?limit=100",
+      "encoding": "text",
+      "body": null,
+      "test": "Push Channel Subscriptions E2E Tests > push channels list-channels > should output JSON when --json flag is used"
+    },
+    {
+      "type": "response",
+      "id": 2,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./push/channels?limit=100&format=msgpack>; rel=\"current\", <./push/channels?limit=100&format=msgpack>; rel=\"first\""
+      },
+      "encoding": "msgpack",
+      "body": [],
+      "test": "Push Channel Subscriptions E2E Tests > push channels list-channels > should output JSON when --json flag is used"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Push Channel Subscriptions E2E Tests > push channels remove - validation > should error when neither device-id nor client-id provided"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "request",
+      "id": 3,
+      "method": "DELETE",
+      "path": "/push/deviceRegistrations/cli-e2e-channel-test-1798047012778-device",
+      "encoding": "text",
+      "body": null,
+      "test": "(hooks)"
+    },
+    {
+      "type": "response",
+      "id": 3,
+      "status": 204,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": null,
+      "test": "(hooks)"
+    }
+  ]
+}

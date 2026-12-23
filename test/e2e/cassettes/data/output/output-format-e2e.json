@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "--pretty-json output shape > channels publish emits multi-line, indented, parseable JSON under --pretty-json"
+    },
+    {
+      "type": "request",
+      "id": 0,
+      "method": "POST",
+      "path": "/channels/pretty-json-test-1798046911493/messages",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "data": "hello-pretty",
+          "id": "2YbBu0oo3e10:0",
+          "action": 0,
+          "size": 12
+        }
+      ],
+      "test": "--pretty-json output shape > channels publish emits multi-line, indented, parseable JSON under --pretty-json"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "channel": "pretty-json-test-1798046911493",
+        "messageId": "2YbBu0oo3e10",
+        "serials": [
+          "01798046912065-000@108WtGxLwCAQsw00958152:000"
+        ]
+      },
+      "test": "--pretty-json output shape > channels publish emits multi-line, indented, parseable JSON under --pretty-json"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "--pretty-json output shape > channels history emits parseable pretty JSON matching the --json envelope shape"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "method": "POST",
+      "path": "/channels/pretty-json-history-1798046912049/messages",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "data": "msg-for-history",
+          "id": "ci2Gy71JbjGH:0",
+          "action": 0,
+          "size": 15
+        }
+      ],
+      "test": "--pretty-json output shape > channels history emits parseable pretty JSON matching the --json envelope shape"
+    },
+    {
+      "type": "response",
+      "id": 1,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "channel": "pretty-json-history-1798046912049",
+        "messageId": "ci2Gy71JbjGH",
+        "serials": [
+          "01798046912535-000@108AaJ0gQCAOmF03648324:000"
+        ]
+      },
+      "test": "--pretty-json output shape > channels history emits parseable pretty JSON matching the --json envelope shape"
+    },
+    {
+      "type": "request",
+      "id": 2,
+      "method": "GET",
+      "path": "/channels/pretty-json-history-1798046912049/messages?direction=backwards&limit=50",
+      "encoding": "text",
+      "body": null,
+      "test": "--pretty-json output shape > channels history emits parseable pretty JSON matching the --json envelope shape"
+    },
+    {
+      "type": "request",
+      "id": 3,
+      "method": "GET",
+      "path": "/channels/pretty-json-history-1798046912049/messages?direction=backwards&limit=50",
+      "encoding": "text",
+      "body": null,
+      "test": "--pretty-json output shape > channels history emits parseable pretty JSON matching the --json envelope shape"
+    },
+    {
+      "type": "response",
+      "id": 2,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?start=1797960514&end=1798046914590&limit=50&direction=backwards&cont=true&format=msgpack&firstEnd=1798046914590&fromDate=1798046914590&mode=all>; rel=\"first\", <./messages?start=1797960514&end=1798046914590&limit=50&direction=backwards&cont=true&format=msgpack&firstEnd=1798046914590&fromDate=1798046914590&mode=all>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "ci2Gy71JbjGH:0",
+          "clientId": "cli-e2e-default",
+          "timestamp": 1798046912535,
+          "data": "msg-for-history",
+          "action": 0,
+          "serial": "01798046912535-000@108AaJ0gQCAOmF03648324:000"
+        }
+      ],
+      "test": "--pretty-json output shape > channels history emits parseable pretty JSON matching the --json envelope shape"
+    },
+    {
+      "type": "response",
+      "id": 3,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?start=1797960514&end=1798046914798&limit=50&direction=backwards&cont=true&format=msgpack&firstEnd=1798046914798&fromDate=1798046914798&mode=all>; rel=\"first\", <./messages?start=1797960514&end=1798046914798&limit=50&direction=backwards&cont=true&format=msgpack&firstEnd=1798046914798&fromDate=1798046914798&mode=all>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "ci2Gy71JbjGH:0",
+          "clientId": "cli-e2e-default",
+          "timestamp": 1798046912535,
+          "data": "msg-for-history",
+          "action": 0,
+          "serial": "01798046912535-000@108AaJ0gQCAOmF03648324:000"
+        }
+      ],
+      "test": "--pretty-json output shape > channels history emits parseable pretty JSON matching the --json envelope shape"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "--json error envelope consistency > channels history with an invalid API key produces the standard error envelope"
+    },
+    {
+      "type": "request",
+      "id": 4,
+      "method": "GET",
+      "path": "/channels/anything/messages?direction=backwards&limit=50",
+      "encoding": "text",
+      "body": null,
+      "test": "--json error envelope consistency > channels history with an invalid API key produces the standard error envelope"
+    },
+    {
+      "type": "response",
+      "id": 4,
+      "status": 401,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "x-ably-errorcode": "40101",
+        "x-ably-errormessage": "unable to handle request; no application id found in request"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "error": {
+          "message": "unable to handle request; no application id found in request",
+          "href": "https://help.ably.io/error/40101",
+          "code": 40101,
+          "statusCode": 401
+        }
+      },
+      "test": "--json error envelope consistency > channels history with an invalid API key produces the standard error envelope"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "--json error envelope consistency > auth keys get with a non-existent key produces the standard error envelope"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "--json error envelope consistency > apps delete on a non-existent app produces the standard error envelope"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "--json error envelope consistency > error envelope includes a friendly hint for known Ably error codes"
+    },
+    {
+      "type": "request",
+      "id": 5,
+      "method": "GET",
+      "path": "/channels/allowed-history-test/messages?direction=backwards&limit=50",
+      "encoding": "text",
+      "body": null,
+      "test": "--json error envelope consistency > error envelope includes a friendly hint for known Ably error codes"
+    },
+    {
+      "type": "response",
+      "id": 5,
+      "status": 401,
+      "headers": {
+        "content-type": "application/json",
+        "x-ably-errorcode": "40160",
+        "x-ably-errormessage": "action not permitted, app = tg_svg"
+      },
+      "encoding": "json",
+      "body": {
+        "error": {
+          "message": "action not permitted, app = tg_svg",
+          "code": 40160,
+          "statusCode": 401,
+          "nonfatal": false,
+          "href": "https://help.ably.io/error/40160",
+          "serverId": "frontend.b658.1.eu-west-1-A.i-06938108372ebf702.108enz9WACAQxk"
+        }
+      },
+      "test": "--json error envelope consistency > error envelope includes a friendly hint for known Ably error codes"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}
