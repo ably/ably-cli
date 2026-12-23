@@ -1,9 +1,6 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { pipeline } from "node:stream/promises";
-import { createGunzip } from "node:zlib";
-import { Readable } from "node:stream";
 import { extract } from "tar";
 
 import {
@@ -171,11 +168,7 @@ export class SkillsDownloader {
 
     this.tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "ably-skills-"));
 
-    await pipeline(
-      Readable.from(tarball),
-      createGunzip(),
-      extract({ cwd: this.tempDir, strip: 1 }),
-    );
+    await extract({ input: tarball, cwd: this.tempDir, strip: 1 });
 
     const source: SkillsSource = {
       repo: SKILLS_REPO,

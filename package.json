@@ -135,8 +135,8 @@
     "sigstore": "^4.1.0",
     "slugify": "^1.6.9",
     "smol-toml": "^1.6.1",
-    "tar": "^7.5.21",
-    "ws": "^8.20.0",
+    "tar": "^8.1.9",
+    "ws": "^8.23.2",
     "zod": "^3.25.76"
   },
   "devDependencies": {
@@ -154,9 +154,9 @@
     "@types/ws": "^8.5.11",
     "@typescript-eslint/eslint-plugin": "^8.59.2",
     "@typescript-eslint/parser": "^8.59.2",
-    "@vitest/coverage-v8": "^4.1.5",
+    "@vitest/coverage-v8": "^4.1.12",
     "@vitest/eslint-plugin": "^1.6.17",
-    "@vitest/ui": "^4.1.5",
+    "@vitest/ui": "^4.1.12",
     "dotenv": "^17.4.2",
     "eslint": "^10.3.0",
     "eslint-config-prettier": "^10.1.8",
@@ -179,7 +179,7 @@
     "strip-ansi": "^7.2.0",
     "ts-node": "11.0.0-beta.1",
     "typescript": "^5.9.3",
-    "vitest": "^4.1.5"
+    "vitest": "^4.1.12"
   },
   "engines": {
     "node": ">=22.0.0"
