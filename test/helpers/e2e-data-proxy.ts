@@ -705,6 +705,9 @@ export async function startDataProxy(
       return;
     }
     const [e, i] = pick;
+    log(
+      `e2e replay: WebSocket clientId=${query.clientId ?? "-"} resume=${query.resume ? "yes" : "no"} is recorded #${e.conn} (clientId=${e.query.clientId ?? "-"})`,
+    );
     status.set(i, "matched");
     live.recorded = e.conn;
     liveByRecorded.set(e.conn, live);
