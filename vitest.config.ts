@@ -1,8 +1,9 @@
 import { existsSync, readFileSync } from "node:fs";
 import { defineConfig } from "vitest/config";
 
-// E2E files that only talk to the Control API. CI replays their recorded
-// traffic (docs/decisions/0001-record-and-replay-control-api-e2e.md).
+// E2E files that only talk to the Control API. Every other E2E file is in the
+// e2e project, which replays data plane traffic as well
+// (docs/decisions/0001-record-and-replay-control-api-e2e.md).
 const CONTROL_E2E_FILES = [
   "test/e2e/control-api.test.ts",
   "test/e2e/control/**/*.test.ts",
@@ -18,6 +19,11 @@ const RECORDING = process.env.E2E_MODE === "record";
 const RECORDED_KEY_NAME = existsSync("test/e2e/cassettes/e2e-key-name")
   ? readFileSync("test/e2e/cassettes/e2e-key-name", "utf8").trim()
   : "replay.app";
+// Replay needs no secrets; these only get past the skip guards.
+const REPLAY_CREDENTIALS = {
+  E2E_ABLY_API_KEY: `${RECORDED_KEY_NAME}:REDACTED`,
+  E2E_ABLY_ACCESS_TOKEN: "replay-access-token",
+};
 
 export default defineConfig({
   test: {
@@ -88,18 +94,27 @@ export default defineConfig({
             "test/e2e/web-cli/**/*.test.ts",
             ...CONTROL_E2E_FILES,
           ],
-          setupFiles: ["./test/setup.ts", "./test/e2e/setup.ts"],
+          // Data plane traffic is replayed too, and some of these files also
+          // create apps or keys through the Control API.
+          setupFiles: [
+            "./test/setup.ts",
+            "./test/e2e/setup.ts",
+            "./test/e2e/replay-setup.ts",
+            "./test/e2e/data-replay-setup.ts",
+          ],
           env: {
             ABLY_API_KEY: undefined,
             // One fixed identity for CLI subprocesses that don't pass
             // --client-id, so runs don't mint a new MAU per fresh config dir.
             ABLY_CLIENT_ID: "cli-e2e-default",
+            ...(RECORDING ? {} : REPLAY_CREDENTIALS),
           },
           testTimeout: 20000, // Allow 20s per test for plenty of time on actions
           hookTimeout: 60000, // 60 seconds for hooks
-          // Run e2e tests sequentially to avoid API rate limits
           sequence: { shuffle: false },
-          fileParallelism: false,
+          // Recording stays sequential to avoid API rate limits; replay makes
+          // no network calls.
+          fileParallelism: !RECORDING,
         },
       },
       {
@@ -115,13 +130,7 @@ export default defineConfig({
           env: {
             ABLY_API_KEY: undefined,
             ABLY_CLIENT_ID: "cli-e2e-default",
-            // Replay needs no secrets; these only get past the skip guards.
-            ...(RECORDING
-              ? {}
-              : {
-                  E2E_ABLY_API_KEY: `${RECORDED_KEY_NAME}:REDACTED`,
-                  E2E_ABLY_ACCESS_TOKEN: "replay-access-token",
-                }),
+            ...(RECORDING ? {} : REPLAY_CREDENTIALS),
           },
           testTimeout: 20000,
           hookTimeout: 60000,

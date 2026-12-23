@@ -12,6 +12,7 @@ import {
   cleanupGlobalProcesses,
 } from "../setup.js";
 import stripAnsi from "strip-ansi";
+import { proxyClientOptions } from "./e2e-data-proxy.js";
 import { onTestFailed } from "vitest";
 
 // Constants
@@ -105,6 +106,8 @@ export function createAblyClient(): Ably.PubSubHttpClient {
   const client = createHttpClient({
     key: E2E_API_KEY,
     clientId: clientId,
+    // Record and replay route the data plane through a local proxy.
+    ...proxyClientOptions(),
   });
 
   // Track the created client
@@ -139,6 +142,8 @@ export function createAblyRealtimeClient(): Ably.PubSubRealtimeClient {
   const client = createRealtimeClient({
     key: E2E_API_KEY,
     clientId: clientId,
+    // Record and replay route the data plane through a local proxy.
+    ...proxyClientOptions(),
   });
 
   // Track the created client
