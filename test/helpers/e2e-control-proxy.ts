@@ -227,13 +227,18 @@ export async function startControlProxy(
     const test = opts.currentTest();
     const method = req.method ?? "GET";
     const lookupPath = substitute(upstreamPath, liveToRecorded) as string;
-    const index = cassette!.interactions.findIndex(
-      (it, i) =>
-        !used.has(i) &&
-        it.test === test &&
-        it.method === method &&
-        pathsMatch(it.path, lookupPath),
+    const all = cassette!.interactions;
+    const matches = (it: Interaction) =>
+      it.method === method && pathsMatch(it.path, lookupPath);
+    let index = all.findIndex(
+      (it, i) => !used.has(i) && it.test === test && matches(it),
     );
+    // A GET only reads, so a repeat (an extra lookup or retry) may reuse a
+    // recording. Writes must match one for one.
+    if (index === -1 && method === "GET") {
+      index = all.findLastIndex((it) => it.test === test && matches(it));
+      if (index === -1) index = all.findLastIndex((it) => matches(it));
+    }
     if (index === -1) {
       misses.push(`${method} ${upstreamPath} (test: ${test})`);
       send(res, 500, {

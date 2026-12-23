@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from "node:fs";
 import { defineConfig } from "vitest/config";
 
 // E2E files that only talk to the Control API. CI replays their recorded
@@ -12,6 +13,11 @@ const CONTROL_E2E_FILES = [
   "test/e2e/stats/**/*.test.ts",
 ];
 const RECORDING = process.env.E2E_MODE === "record";
+// Name of the key the cassettes were recorded with, so replay's placeholder
+// key points at the recorded app (see test/e2e/replay-setup.ts).
+const RECORDED_KEY_NAME = existsSync("test/e2e/cassettes/e2e-key-name")
+  ? readFileSync("test/e2e/cassettes/e2e-key-name", "utf8").trim()
+  : "replay.app";
 
 export default defineConfig({
   test: {
@@ -113,7 +119,7 @@ export default defineConfig({
             ...(RECORDING
               ? {}
               : {
-                  E2E_ABLY_API_KEY: "replay.app:REDACTED",
+                  E2E_ABLY_API_KEY: `${RECORDED_KEY_NAME}:REDACTED`,
                   E2E_ABLY_ACCESS_TOKEN: "replay-access-token",
                 }),
           },

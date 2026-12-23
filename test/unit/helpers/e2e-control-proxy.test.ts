@@ -60,6 +60,17 @@ async function call(host: string, method: string, p: string, body?: unknown) {
   };
 }
 
+function meInteraction(method: string) {
+  return {
+    test: "t",
+    method,
+    path: "/v1/me",
+    status: 200,
+    request: null,
+    response: { ok: true },
+  };
+}
+
 describe("e2e control proxy", () => {
   it("records real responses and stores them redacted", async () => {
     const cassettePath = path.join(dir, "a.json");
@@ -137,6 +148,36 @@ describe("e2e control proxy", () => {
 
     expect(res.status).toBe(500);
     expect(replay.takeMisses()).toEqual(["GET /v1/me (test: t)"]);
+  });
+
+  it("lets a repeated GET reuse a recording but not a repeated write", async () => {
+    const cassettePath = path.join(dir, "d.json");
+    fs.writeFileSync(
+      cassettePath,
+      JSON.stringify({
+        version: 1,
+        interactions: [meInteraction("GET"), meInteraction("POST")],
+      }),
+    );
+    const replay = await startControlProxy({
+      mode: "replay",
+      cassettePath,
+      currentTest: () => "t",
+    });
+
+    const gets = [
+      await call(replay.host, "GET", "/api/v1/me"),
+      await call(replay.host, "GET", "/api/v1/me"),
+    ];
+    const posts = [
+      await call(replay.host, "POST", "/api/v1/me", {}),
+      await call(replay.host, "POST", "/api/v1/me", {}),
+    ];
+    await replay.stop();
+
+    expect(gets.map((r) => r.status)).toEqual([200, 200]);
+    expect(posts.map((r) => r.status)).toEqual([200, 500]);
+    expect(replay.takeMisses()).toEqual(["POST /v1/me (test: t)"]);
   });
 
   it("maps the CLI's local path prefix to the service's", () => {

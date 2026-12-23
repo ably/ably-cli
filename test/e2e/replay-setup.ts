@@ -1,5 +1,6 @@
+import * as fs from "node:fs";
 import * as path from "node:path";
-import { afterAll, afterEach, beforeAll, expect } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, expect } from "vitest";
 import {
   startControlProxy,
   type ControlProxy,
@@ -13,7 +14,22 @@ const cassetteDir =
   process.env.E2E_CASSETTE_DIR ??
   path.resolve(import.meta.dirname, "cassettes");
 
+// Replay's placeholder key needs the recorded app ID, so the recording keeps
+// the key's name (never its secret). vitest.config.ts reads it.
+const keyName = process.env.E2E_ABLY_API_KEY?.split(":")[0];
+if (mode === "record" && keyName) {
+  fs.mkdirSync(cassetteDir, { recursive: true });
+  fs.writeFileSync(path.join(cassetteDir, "e2e-key-name"), `${keyName}\n`);
+}
+
 let proxy: ControlProxy | undefined;
+// Vitest keeps the last test's name during beforeAll/afterAll, so calls made
+// in those hooks would be filed under whichever test happened to run last.
+let currentTest = "(hooks)";
+
+beforeEach(() => {
+  currentTest = expect.getState().currentTestName ?? "(hooks)";
+});
 
 beforeAll(async () => {
   const testPath = expect.getState().testPath;
@@ -24,12 +40,13 @@ beforeAll(async () => {
   proxy = await startControlProxy({
     mode,
     cassettePath: path.join(cassetteDir, relative),
-    currentTest: () => expect.getState().currentTestName ?? "(hooks)",
+    currentTest: () => currentTest,
   });
   process.env.ABLY_CONTROL_HOST = proxy.host;
 });
 
 afterEach(() => {
+  currentTest = "(hooks)";
   const misses = proxy?.takeMisses() ?? [];
   if (misses.length > 0) {
     throw new Error(
