@@ -116,6 +116,13 @@ const HOOKS = "(hooks)";
 const SECRET_QUERY = new Set(["key", "accessToken", "access_token"]);
 const SECRET_FIELDS = new Set(["mac"]);
 const HEARTBEAT = 0;
+// Shutdown frames and the server's standard replies to them.
+const CLOSE = 7;
+const CLOSED = 8;
+const TEARDOWN_REPLIES = new Map([
+  [CLOSE, CLOSED],
+  [12, 13], // DETACH -> DETACHED
+]);
 // Headers that undici refuses to forward, or that describe the hop itself.
 const HOP_HEADERS = new Set([
   "connection",
@@ -657,6 +664,24 @@ export async function startDataProxy(
         const bound = recordedToLive.get(rec);
         return bound === undefined || bound === channel;
       });
+    const reply =
+      action === undefined ? undefined : TEARDOWN_REPLIES.get(action);
+    if (!pick && reply !== undefined) {
+      // Whether a killed CLI gets to detach and close depends on how fast the
+      // server answered before the kill, so the recording may lack them.
+      log(`e2e replay: answered unrecorded frame action=${action} itself`);
+      connection.socket.send(
+        encodePayload(
+          channel === undefined
+            ? { action: reply }
+            : { action: reply, channel },
+          connection.binary ? "msgpack" : "json",
+        ),
+        { binary: connection.binary },
+      );
+      if (action === CLOSE) connection.socket.close(1000);
+      return;
+    }
     if (!pick) {
       if (action !== HEARTBEAT) {
         misses.push(

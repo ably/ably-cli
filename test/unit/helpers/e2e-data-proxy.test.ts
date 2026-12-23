@@ -529,6 +529,21 @@ describe("e2e data proxy", () => {
     expect(message.channel).toBe("chan-live-1");
   });
 
+  it("answers an unrecorded detach and close instead of failing", async () => {
+    writeCassette("teardown.json", subscriberTimeline.slice(0, 4));
+    const replay = await proxy("replay", "teardown.json");
+    replay.setTest("t");
+    const a = await openSocket(replay.url, "format=json");
+    await waitFor(() => frameWith(a, CONNECTED));
+    a.socket.send(JSON.stringify({ action: 12, channel: "ch-1" }));
+    a.socket.send(JSON.stringify({ action: CLOSE }));
+
+    await waitFor(() => a.closeCode);
+
+    expect(a.frames.map((f) => f.action)).toEqual([CONNECTED, 13, CLOSED]);
+    expect(replay.takeMisses()).toEqual([]);
+  });
+
   it("fails requests, connections and frames it has no recording for", async () => {
     writeCassette("miss.json", subscriberTimeline.slice(0, 4));
     const replay = await proxy("replay", "miss.json");
