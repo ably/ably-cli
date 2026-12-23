@@ -30,7 +30,8 @@ beforeAll(async () => {
   // A developer's own CLI config (current app or account) would change which
   // requests the CLI makes, so each file starts from an empty one.
   configDir = fs.mkdtempSync(path.join(os.tmpdir(), "ably-e2e-config-"));
-  process.env.ABLY_CLI_CONFIG_DIR = configDir;
+  // Named like the default dir, which `config path` tests look for.
+  process.env.ABLY_CLI_CONFIG_DIR = path.join(configDir, ".ably");
   proxy = await startDataProxy({
     mode,
     cassettePath: path.join(cassetteDir, "data", relative),
