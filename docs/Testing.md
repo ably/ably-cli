@@ -21,6 +21,8 @@ Run against real Ably services with real credentials (via env vars). These cover
 
 E2E files that only call the Control API run in the `e2e-control` project (`CONTROL_E2E_FILES` in `vitest.config.ts`). CI replays their recorded traffic from `test/e2e/cassettes/` with no secrets; `pnpm test:e2e:record` re-records them against the real API. A test that makes a request with no recording fails and says so. See [decision 0001](decisions/0001-record-and-replay-control-api-e2e.md).
 
+The Web CLI Playwright tests do the same for terminal server traffic. By default they replay `test/e2e/web-cli/cassettes/` through a local WebSocket proxy, with no secrets or terminal server; `pnpm test:web-cli:record` re-records them live. `z-rate-limit-trigger.test.ts` runs only when recording, since it tests the real server's rate limits.
+
 Ably counts every distinct client ID it sees towards the account's MAU, so E2E tests never mint random client IDs: use `getTestClientId(prefix)` from `test/helpers/e2e-test-helper.ts`, which draws from a small fixed pool per prefix (successive calls return distinct IDs), and CLI subprocesses that don't pass `--client-id` act as the fixed `ABLY_CLIENT_ID` set for the `e2e` project in `vitest.config.ts`.
 
 ### TTY tests
@@ -110,7 +112,8 @@ Explicit rules:
 | `pnpm test` | Unit + integration + E2E |
 | `pnpm test test/unit/commands/foo.test.ts` | Specific test file |
 | `pnpm test test/unit/commands/auth/**/*.test.ts` | All tests in a directory |
-| `pnpm test:playwright` | Web CLI browser tests (Playwright, separate from Vitest) |
+| `pnpm test:playwright` | Web CLI browser tests (Playwright, separate from Vitest), replayed from recordings |
+| `pnpm test:web-cli:record` | Web CLI browser tests live, re-recording `test/e2e/web-cli/cassettes/` |
 
 ### Debugging E2E failures
 
