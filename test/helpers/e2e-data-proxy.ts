@@ -116,13 +116,17 @@ const HOOKS = "(hooks)";
 const SECRET_QUERY = new Set(["key", "accessToken", "access_token"]);
 const SECRET_FIELDS = new Set(["mac"]);
 const HEARTBEAT = 0;
-// Shutdown frames and the server's standard replies to them.
+const ACK = 1;
 const CLOSE = 7;
 const CLOSED = 8;
-const TEARDOWN_REPLIES = new Map([
-  [CLOSE, CLOSED],
-  [12, 13], // DETACH -> DETACHED
-]);
+const ATTACH = 10;
+const ATTACHED = 11;
+const DETACH = 12;
+const DETACHED = 13;
+// Actions the server acknowledges by msgSerial: PRESENCE, MESSAGE, OBJECT, ANNOTATION.
+const ACKED = new Set([14, 15, 19, 21]);
+// An abnormal close: the process was killed rather than closing the socket.
+const KILLED = 1006;
 // Headers that undici refuses to forward, or that describe the hop itself.
 const HOP_HEADERS = new Set([
   "connection",
@@ -262,6 +266,28 @@ function sendableCode(code: number): number {
     : 1000;
 }
 
+/** What the server would send back for a client frame, if anything. */
+export function standardReply(frame: unknown): unknown {
+  const action = frameAction(frame);
+  const channel = frameChannel(frame);
+  const { msgSerial, flags } = (frame ?? {}) as {
+    msgSerial?: unknown;
+    flags?: unknown;
+  };
+  if (action === ATTACH)
+    return { action: ATTACHED, channel, flags: flags ?? 0 };
+  if (action === DETACH) return { action: DETACHED, channel };
+  if (action === CLOSE) return { action: CLOSED };
+  if (
+    action !== undefined &&
+    ACKED.has(action) &&
+    typeof msgSerial === "number"
+  ) {
+    return { action: ACK, msgSerial, count: 1 };
+  }
+  return undefined;
+}
+
 function frameAction(frame: unknown): number | undefined {
   const action = (frame as { action?: unknown } | null)?.action;
   return typeof action === "number" ? action : undefined;
@@ -366,6 +392,13 @@ export async function startDataProxy(
   const events =
     opts.mode === "replay" ? readDataCassette(opts.cassettePath).events : [];
   const status = new Map<number, "matched" | "skipped">();
+  const killedInRecording = new Set(
+    events.flatMap((e) =>
+      e.type === "close" && e.by === "client" && e.code === KILLED
+        ? [e.conn]
+        : [],
+    ),
+  );
   const recordedToLive = new Map<string, string>();
   const liveToRecorded = new Map<string, string>();
   const liveByRecorded = new Map<number, LiveConnection>();
@@ -664,19 +697,14 @@ export async function startDataProxy(
         const bound = recordedToLive.get(rec);
         return bound === undefined || bound === channel;
       });
-    const reply =
-      action === undefined ? undefined : TEARDOWN_REPLIES.get(action);
-    if (!pick && reply !== undefined) {
-      // Whether a killed CLI gets to detach and close depends on how fast the
-      // server answered before the kill, so the recording may lack them.
+    const reply = pick ? undefined : standardReply(frame);
+    if (reply && killedInRecording.has(conn)) {
+      // The recording ends with this process killed mid-run. Replay answers
+      // sooner, so the process can get further, often into its own shutdown,
+      // before the same kill. Those frames get the server's usual answer.
       log(`e2e replay: answered unrecorded frame action=${action} itself`);
       connection.socket.send(
-        encodePayload(
-          channel === undefined
-            ? { action: reply }
-            : { action: reply, channel },
-          connection.binary ? "msgpack" : "json",
-        ),
+        encodePayload(reply, connection.binary ? "msgpack" : "json"),
         { binary: connection.binary },
       );
       if (action === CLOSE) connection.socket.close(1000);
@@ -685,7 +713,7 @@ export async function startDataProxy(
     if (!pick) {
       if (action !== HEARTBEAT) {
         misses.push(
-          `WebSocket frame action=${action} channel=${channel ?? "-"} (test: ${currentTest})`,
+          `WebSocket frame action=${action} channel=${channel ?? "-"} on recorded #${conn} (test: ${currentTest})`,
         );
       }
       return;

@@ -529,18 +529,28 @@ describe("e2e data proxy", () => {
     expect(message.channel).toBe("chan-live-1");
   });
 
-  it("answers an unrecorded detach and close instead of failing", async () => {
-    writeCassette("teardown.json", subscriberTimeline.slice(0, 4));
-    const replay = await proxy("replay", "teardown.json");
+  it("answers extra frames from a client the recording shows was killed", async () => {
+    writeCassette("killed.json", [
+      ...subscriberTimeline.slice(0, 4),
+      { test: "t", type: "close", conn: 0, by: "client", code: 1006 },
+    ]);
+    const replay = await proxy("replay", "killed.json");
     replay.setTest("t");
     const a = await openSocket(replay.url, "format=json");
     await waitFor(() => frameWith(a, CONNECTED));
+    a.socket.send(
+      JSON.stringify({ action: 14, channel: "ch-1", msgSerial: 3 }),
+    );
     a.socket.send(JSON.stringify({ action: 12, channel: "ch-1" }));
     a.socket.send(JSON.stringify({ action: CLOSE }));
 
     await waitFor(() => a.closeCode);
 
-    expect(a.frames.map((f) => f.action)).toEqual([CONNECTED, 13, CLOSED]);
+    expect(a.frames.slice(1)).toEqual([
+      { action: 1, msgSerial: 3, count: 1 },
+      { action: 13, channel: "ch-1" },
+      { action: CLOSED },
+    ]);
     expect(replay.takeMisses()).toEqual([]);
   });
 
@@ -564,7 +574,7 @@ describe("e2e data proxy", () => {
     expect(code).toBe(1011);
     expect(replay.takeMisses().toSorted()).toEqual([
       "POST /channels/x-1/messages (test: t)",
-      "WebSocket frame action=10 channel=ch-9 (test: t)",
+      "WebSocket frame action=10 channel=ch-9 on recorded #0 (test: t)",
       "WebSocket open format=json (test: t)",
     ]);
   });
