@@ -105,7 +105,8 @@ function pathsMatch(recorded: string, incoming: string): boolean {
   );
 }
 
-function collectStrings(
+/** Pairs strings that differ between a recording and this run, e.g. names with timestamps. */
+export function collectStrings(
   recorded: unknown,
   incoming: unknown,
   out: Map<string, string>,
@@ -132,7 +133,7 @@ function collectStrings(
   }
 }
 
-function substitute(value: unknown, map: Map<string, string>): unknown {
+export function substitute(value: unknown, map: Map<string, string>): unknown {
   if (map.size === 0) return value;
   if (typeof value === "string") {
     let out = value;
@@ -281,7 +282,8 @@ export async function startControlProxy(
     takeMisses: () => misses.splice(0),
     stop: async () => {
       await new Promise<void>((resolve) => server.close(() => resolve()));
-      if (opts.mode === "record") {
+      // Data plane files share this setup but may never call the Control API.
+      if (opts.mode === "record" && recorded.length > 0) {
         fs.mkdirSync(path.dirname(opts.cassettePath), { recursive: true });
         const out: Cassette = { version: 1, interactions: recorded };
         fs.writeFileSync(
