@@ -1,5 +1,6 @@
-// Compares the response *shapes* (keys and types, not values) of two cassette
-// directories: the committed one and a fresh recording. Exits 1 when any
+// Compares the response and server frame *shapes* (keys and types, not
+// values) of two cassette directories: the committed one and a fresh
+// recording, for Control API and data plane cassettes alike. Exits 1 when any
 // shape moved, so the weekly live run knows to open a PR.
 // See docs/decisions/0001-record-and-replay-control-api-e2e.md.
 import fs from "node:fs";
@@ -32,8 +33,51 @@ function listCassettes(directory) {
     .toSorted();
 }
 
+// Generated names (channels, device IDs) carry digits; fixed path words don't.
+function pathPattern(p) {
+  return p
+    .split("?")[0]
+    .split("/")
+    .map((s) => (/\d/.test(s) ? ":id" : s))
+    .join("/");
+}
+
+// Data plane cassettes hold a timeline. Frame and response counts vary with
+// timing, so each key keeps the distinct shapes it saw, not a list.
+function dataShapesFor(events) {
+  const sets = new Map();
+  const requests = new Map();
+  const add = (key, shape) => {
+    sets.set(key, (sets.get(key) ?? new Set()).add(JSON.stringify(shape)));
+  };
+  for (const event of events) {
+    if (event.type === "request") requests.set(event.id, event);
+    if (event.type === "response") {
+      const request = requests.get(event.id);
+      add(
+        `${event.test} :: ${request?.method} ${pathPattern(request?.path ?? "")}`,
+        {
+          status: event.status,
+          body: shapeOf(event.body),
+        },
+      );
+    }
+    if (event.type === "server") {
+      add(
+        `${event.test} :: frame action=${event.frame?.action}`,
+        shapeOf(event.frame),
+      );
+    }
+  }
+  return new Map(
+    [...sets].map(([key, shapes]) => [key, [...shapes].toSorted()]),
+  );
+}
+
 function shapesFor(file) {
-  const { interactions } = JSON.parse(fs.readFileSync(file, "utf8"));
+  const cassette = JSON.parse(fs.readFileSync(file, "utf8"));
+  if (cassette.events) return dataShapesFor(cassette.events);
+  const { interactions } = cassette;
   const out = new Map();
   for (const it of interactions) {
     const key = `${it.test} :: ${it.method} ${it.path.split("?")[0]}`;

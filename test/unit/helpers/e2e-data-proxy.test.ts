@@ -6,6 +6,7 @@ import * as http from "node:http";
 import type { AddressInfo } from "node:net";
 import * as os from "node:os";
 import * as path from "node:path";
+import { spawnSync } from "node:child_process";
 import WebSocket, { WebSocketServer, type RawData } from "ws";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
@@ -575,3 +576,78 @@ async function publishThroughSdk(
   realtime.close();
   return data;
 }
+
+const SHAPES_SCRIPT = path.resolve(
+  import.meta.dirname,
+  "../../../scripts/compare-cassette-shapes.mjs",
+);
+
+function dataCassette(frame: unknown, body: unknown): string {
+  const events: TimelineEvent[] = [
+    { test: "t", type: "test" },
+    {
+      test: "t",
+      type: "request",
+      id: 0,
+      method: "GET",
+      path: "/channels/chan-1234/messages?limit=1",
+      encoding: "msgpack",
+      body: null,
+    },
+    {
+      test: "t",
+      type: "response",
+      id: 0,
+      status: 200,
+      headers: {},
+      encoding: "msgpack",
+      body,
+    },
+    { test: "t", type: "server", conn: 0, encoding: "msgpack", frame },
+  ];
+  return JSON.stringify({ version: 1, events });
+}
+
+function compareDataShapes(
+  before: [unknown, unknown],
+  after: [unknown, unknown],
+) {
+  for (const [name, [frame, body]] of [
+    ["committed", before],
+    ["fresh", after],
+  ] as const) {
+    fs.mkdirSync(path.join(dir, name, "data"), { recursive: true });
+    fs.writeFileSync(
+      path.join(dir, name, "data", "x.json"),
+      dataCassette(frame, body),
+    );
+  }
+  return spawnSync(
+    process.execPath,
+    [SHAPES_SCRIPT, path.join(dir, "committed"), path.join(dir, "fresh")],
+    { encoding: "utf8" },
+  );
+}
+
+describe("data cassette shape comparison", () => {
+  it("passes when only values changed", () => {
+    const result = compareDataShapes(
+      [{ action: 15, channel: "a" }, [{ data: "x" }]],
+      [{ action: 15, channel: "b" }, [{ data: "y" }]],
+    );
+    expect(result.stdout).toContain("unchanged");
+    expect(result.status).toBe(0);
+  });
+
+  it("names the frame or response whose shape moved", () => {
+    const result = compareDataShapes(
+      [{ action: 15, channel: "a" }, [{ data: "x" }]],
+      [{ action: 15, channel: 1 }, [{ data: "y", extra: true }]],
+    );
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain("data/x.json: t :: frame action=15");
+    expect(result.stdout).toContain(
+      "data/x.json: t :: GET /channels/:id/messages",
+    );
+  });
+});
