@@ -1,5 +1,18 @@
 import { defineConfig } from "vitest/config";
 
+// E2E files that only talk to the Control API. CI replays their recorded
+// traffic (docs/decisions/0001-record-and-replay-control-api-e2e.md).
+const CONTROL_E2E_FILES = [
+  "test/e2e/control-api.test.ts",
+  "test/e2e/control/**/*.test.ts",
+  "test/e2e/integrations/**/*.test.ts",
+  "test/e2e/push/push-config-e2e.test.ts",
+  "test/e2e/accounts/**/*.test.ts",
+  "test/e2e/auth/auth-keys-e2e.test.ts",
+  "test/e2e/stats/**/*.test.ts",
+];
+const RECORDING = process.env.E2E_MODE === "record";
+
 export default defineConfig({
   test: {
     // Needed for oclif testing
@@ -67,6 +80,7 @@ export default defineConfig({
             "**/node_modules/**",
             "**/dist/**",
             "test/e2e/web-cli/**/*.test.ts",
+            ...CONTROL_E2E_FILES,
           ],
           setupFiles: ["./test/setup.ts", "./test/e2e/setup.ts"],
           env: {
@@ -80,6 +94,34 @@ export default defineConfig({
           // Run e2e tests sequentially to avoid API rate limits
           sequence: { shuffle: false },
           fileParallelism: false,
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: "e2e-control",
+          include: CONTROL_E2E_FILES,
+          setupFiles: [
+            "./test/setup.ts",
+            "./test/e2e/setup.ts",
+            "./test/e2e/replay-setup.ts",
+          ],
+          env: {
+            ABLY_API_KEY: undefined,
+            ABLY_CLIENT_ID: "cli-e2e-default",
+            // Replay needs no secrets; these only get past the skip guards.
+            ...(RECORDING
+              ? {}
+              : {
+                  E2E_ABLY_API_KEY: "replay.app:REDACTED",
+                  E2E_ABLY_ACCESS_TOKEN: "replay-access-token",
+                }),
+          },
+          testTimeout: 20000,
+          hookTimeout: 60000,
+          sequence: { shuffle: false },
+          // Replay makes no network calls, so files can run side by side.
+          fileParallelism: !RECORDING,
         },
       },
       {

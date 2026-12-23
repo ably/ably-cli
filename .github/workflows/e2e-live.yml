@@ -1,0 +1,122 @@
+# Runs the E2E suites against the real Ably APIs, by hand or weekly, and
+# re-records the Control API cassettes that PR CI replays. A PR is opened only
+# when a response shape moved, or when a manual run asks for one.
+# See docs/decisions/0001-record-and-replay-control-api-e2e.md.
+name: E2E Live
+
+on:
+  workflow_dispatch:
+    inputs:
+      update_cassettes:
+        description: "Open a PR with fresh cassettes even if shapes are unchanged"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+
+concurrency:
+  group: e2e-live
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      NO_COLOR: 1
+      E2E_ABLY_API_KEY: ${{ secrets.E2E_ABLY_API_KEY }}
+      E2E_ABLY_ACCESS_TOKEN: ${{ secrets.E2E_ABLY_ABLY_ACCESS_TOKEN }}
+      TERMINAL_SERVER_SIGNING_SECRET: ${{ secrets.TERMINAL_SERVER_SIGNING_SECRET }}
+      E2E_TESTS: true
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 10
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.x"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm run build
+
+      - name: Record Control API E2E against the real API
+        id: record
+        env:
+          E2E_CASSETTE_DIR: ${{ github.workspace }}/tmp/cassettes
+        run: pnpm test:e2e:record
+
+      - name: Run data plane E2E against the real API
+        run: pnpm test:e2e
+
+      - name: Compare cassette shapes
+        id: shapes
+        if: ${{ !cancelled() && steps.record.outcome == 'success' }}
+        run: |
+          set +e
+          node scripts/compare-cassette-shapes.mjs test/e2e/cassettes tmp/cassettes | tee shape-report.txt
+          code=${PIPESTATUS[0]}
+          if [ "$code" -eq 1 ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          elif [ "$code" -ne 0 ]; then
+            exit "$code"
+          fi
+
+      - name: Upload cassettes
+        if: ${{ !cancelled() && steps.record.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-cassettes
+          path: tmp/cassettes
+          retention-days: 14
+
+      - name: Generate token for the cassette PR
+        id: app-token
+        if: ${{ steps.shapes.outputs.changed == 'true' || (steps.record.outcome == 'success' && inputs.update_cassettes) }}
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ secrets.CI_APP_ID }}
+          private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
+
+      - name: Open a PR with the new cassettes
+        if: ${{ steps.app-token.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          branch="e2e/cassettes-$(date -u +%Y%m%d)-${GITHUB_RUN_ID}"
+          rm -rf test/e2e/cassettes
+          cp -R tmp/cassettes test/e2e/cassettes
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add test/e2e/cassettes
+          if git diff --cached --quiet; then
+            echo "No cassette changes to commit."
+            exit 0
+          fi
+          git commit -m "test(e2e): re-record Control API cassettes"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch"
+          {
+            echo "The live E2E run (${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}) recorded Control API responses whose shape differs from the committed cassettes."
+            echo
+            echo '```'
+            cat shape-report.txt
+            echo '```'
+            echo
+            echo "Check the CLI still handles the new shape before merging."
+          } > pr-body.md
+          gh pr create --base main --head "$branch" \
+            --title "test(e2e): re-record Control API cassettes" \
+            --body-file pr-body.md

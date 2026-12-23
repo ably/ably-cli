@@ -19,6 +19,8 @@ The workhorse. Every command gets unit tests. They should cover every code branc
 
 Run against real Ably services with real credentials (via env vars). These cover the entire journey — the CLI's interaction with the actual Ably service, end to end. Every command must have an E2E test. E2E tests should cover the happy path and major sad paths (e.g., invalid capabilities, nonexistent resources). They are slow and can incur costs, so use them deliberately.
 
+E2E files that only call the Control API run in the `e2e-control` project (`CONTROL_E2E_FILES` in `vitest.config.ts`). CI replays their recorded traffic from `test/e2e/cassettes/` with no secrets; `pnpm test:e2e:record` re-records them against the real API. A test that makes a request with no recording fails and says so. See [decision 0001](decisions/0001-record-and-replay-control-api-e2e.md).
+
 Ably counts every distinct client ID it sees towards the account's MAU, so E2E tests never mint random client IDs: use `getTestClientId(prefix)` from `test/helpers/e2e-test-helper.ts`, which draws from a small fixed pool per prefix (successive calls return distinct IDs), and CLI subprocesses that don't pass `--client-id` act as the fixed `ABLY_CLIENT_ID` set for the `e2e` project in `vitest.config.ts`.
 
 ### TTY tests
@@ -101,7 +103,9 @@ Explicit rules:
 |---------|-------------|
 | `pnpm test:unit` | All unit tests |
 | `pnpm test:integration` | Subprocess/interactive tests |
-| `pnpm test:e2e` | E2E tests (needs `E2E_ABLY_API_KEY` etc.) |
+| `pnpm test:e2e` | Data plane E2E tests (needs `E2E_ABLY_API_KEY` etc.) |
+| `pnpm test:e2e:replay` | Control API E2E tests from recordings (no secrets) |
+| `pnpm test:e2e:record` | Control API E2E tests live, re-recording `test/e2e/cassettes/` |
 | `pnpm test:tty` | TTY tests (local only, needs real terminal) |
 | `pnpm test` | Unit + integration + E2E |
 | `pnpm test test/unit/commands/foo.test.ts` | Specific test file |

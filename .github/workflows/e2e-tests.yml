@@ -72,9 +72,22 @@ jobs:
           echo "E2E_ABLY_ACCESS_TOKEN=${{ secrets.E2E_ABLY_ABLY_ACCESS_TOKEN }}" >> .env.test
           echo "TERMINAL_SERVER_SIGNING_SECRET=${{ secrets.TERMINAL_SERVER_SIGNING_SECRET }}" >> .env.test
 
-      - name: Run All E2E CLI Tests
+      - name: Record Control API cassettes (bootstrap)
+        env:
+          E2E_CASSETTE_DIR: ${{ github.workspace }}/tmp/cassettes
+        run: pnpm test:e2e:record
+
+      - name: Upload cassettes (bootstrap)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-cassettes
+          path: tmp/cassettes
+          retention-days: 3
+
+      - name: Run data plane E2E CLI Tests
         run: |
-          echo "Running All E2E CLI Tests..."
+          echo "Running data plane E2E CLI Tests..."
           timeout 1800s pnpm test:e2e || {
             echo "E2E CLI tests failed or timed out"
             exit 1
