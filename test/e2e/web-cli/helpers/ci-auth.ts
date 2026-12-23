@@ -73,6 +73,9 @@ export function getTerminalServerUrl(): string {
  * stabilisation delays).
  */
 export function isRemoteServer(): boolean {
+  // Recording goes through a localhost proxy to the real server, so it keeps
+  // the remote pacing that stops it tripping the server's connection limit.
+  if (process.env.E2E_MODE === "record") return true;
   const url = getTerminalServerUrl();
   return (
     url.includes("web-cli-terminal.ably-dev.com") ||

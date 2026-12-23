@@ -13,7 +13,7 @@ concurrency:
 jobs:
   e2e-cli:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75 # bootstrap recording; back to 30 once replay is on
 
     env:
       NO_COLOR: 1
@@ -72,23 +72,25 @@ jobs:
           echo "E2E_ABLY_ACCESS_TOKEN=${{ secrets.E2E_ABLY_ABLY_ACCESS_TOKEN }}" >> .env.test
           echo "TERMINAL_SERVER_SIGNING_SECRET=${{ secrets.TERMINAL_SERVER_SIGNING_SECRET }}" >> .env.test
 
-      - name: Record Control API cassettes (bootstrap)
+      - name: Record CLI cassettes (bootstrap)
         env:
           E2E_CASSETTE_DIR: ${{ github.workspace }}/tmp/cassettes
         run: pnpm test:e2e:record
+
+      # One suite after another, so recording can't trip the terminal
+      # server's connection limit.
+      - name: Record Web CLI cassettes (bootstrap)
+        if: ${{ !cancelled() }}
+        env:
+          E2E_WEB_CLI_CASSETTE_DIR: ${{ github.workspace }}/tmp/web-cli-cassettes
+        run: pnpm test:web-cli:record
 
       - name: Upload cassettes (bootstrap)
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: e2e-cassettes
-          path: tmp/cassettes
+          path: |
+            tmp/cassettes
+            tmp/web-cli-cassettes
           retention-days: 3
-
-      - name: Run data plane E2E CLI Tests
-        run: |
-          echo "Running data plane E2E CLI Tests..."
-          timeout 1800s pnpm test:e2e || {
-            echo "E2E CLI tests failed or timed out"
-            exit 1
-          }

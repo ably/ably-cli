@@ -24,6 +24,8 @@ if (mode === "record" && keyName) {
 }
 
 let proxy: ControlProxy | undefined;
+let configDir: string | undefined;
+const previousConfigDir = process.env.ABLY_CLI_CONFIG_DIR;
 // Vitest keeps the last test's name during beforeAll/afterAll, so calls made
 // in those hooks would be filed under whichever test happened to run last.
 let currentTest = "(hooks)";
@@ -46,9 +48,10 @@ beforeAll(async () => {
   process.env.ABLY_CONTROL_HOST = proxy.host;
   // A developer's own CLI config (current app, account) must not change
   // which requests the CLI makes, or replay stops matching the recording.
-  process.env.ABLY_CLI_CONFIG_DIR = fs.mkdtempSync(
-    path.join(os.tmpdir(), "ably-e2e-config-"),
-  );
+  // This file also runs in the e2e project, so it owns the dir for both.
+  configDir = fs.mkdtempSync(path.join(os.tmpdir(), "ably-e2e-config-"));
+  // Named like the default dir, which `config path` tests look for.
+  process.env.ABLY_CLI_CONFIG_DIR = path.join(configDir, ".ably");
 });
 
 afterEach(() => {
@@ -64,11 +67,7 @@ afterEach(() => {
 afterAll(async () => {
   await proxy?.stop();
   delete process.env.ABLY_CONTROL_HOST;
-  if (process.env.ABLY_CLI_CONFIG_DIR) {
-    fs.rmSync(process.env.ABLY_CLI_CONFIG_DIR, {
-      recursive: true,
-      force: true,
-    });
-    delete process.env.ABLY_CLI_CONFIG_DIR;
-  }
+  if (previousConfigDir === undefined) delete process.env.ABLY_CLI_CONFIG_DIR;
+  else process.env.ABLY_CLI_CONFIG_DIR = previousConfigDir;
+  if (configDir) fs.rmSync(configDir, { recursive: true, force: true });
 });
