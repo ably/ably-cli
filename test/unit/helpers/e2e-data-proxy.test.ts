@@ -218,7 +218,11 @@ async function waitFor<T>(
 async function proxy(
   mode: "record" | "replay",
   cassette: string,
-  extra: { stallMs?: number; log?: (line: string) => void } = {},
+  extra: {
+    stallMs?: number;
+    idleMs?: number;
+    log?: (line: string) => void;
+  } = {},
 ): Promise<DataProxy> {
   const started = await startDataProxy({
     mode,
@@ -464,6 +468,7 @@ describe("e2e data proxy", () => {
     const lines: string[] = [];
     const replay = await proxy("replay", "stall.json", {
       stallMs: 100,
+      idleMs: 300,
       log: (line) => lines.push(line),
     });
     replay.setTest("t");
@@ -476,6 +481,52 @@ describe("e2e data proxy", () => {
     expect(lines.join("\n")).toContain(
       "skipped recorded frame action=15 channel=chan-rec-1111",
     );
+  });
+
+  it("waits for a slow input while nothing later has arrived", async () => {
+    writeCassette("slow.json", subscriberTimeline);
+    const lines: string[] = [];
+    const replay = await proxy("replay", "slow.json", {
+      stallMs: 100,
+      idleMs: 5000,
+      log: (line) => lines.push(line),
+    });
+    replay.setTest("t");
+    await openSocket(replay.url, "format=json");
+    await new Promise((r) => setTimeout(r, 400));
+    const b = await openSocket(replay.url, "format=json");
+
+    const connected = await waitFor(() => frameWith(b, CONNECTED));
+
+    expect(connected.connectionId).toBe("rec-conn-1");
+    expect(lines.filter((l) => l.includes("skipped"))).toEqual([]);
+  });
+
+  it("skips a missing input soon once a later one has arrived", async () => {
+    writeCassette("later.json", [
+      ...subscriberTimeline.slice(0, 7),
+      {
+        test: "t",
+        type: "client",
+        conn: 1,
+        encoding: "json",
+        frame: { action: ATTACH, channel: "chan-rec-1111" },
+      },
+      ...subscriberTimeline.slice(7),
+    ]);
+    const replay = await proxy("replay", "later.json", {
+      stallMs: 100,
+      idleMs: 5000,
+    });
+    replay.setTest("t");
+    await openSocket(replay.url, "format=json");
+    const b = await openSocket(replay.url, "format=json");
+    await waitFor(() => frameWith(b, CONNECTED));
+    b.socket.send(JSON.stringify({ action: ATTACH, channel: "chan-live-1" }));
+
+    const message = await waitFor(() => frameWith(b, MESSAGE), 1000);
+
+    expect(message.channel).toBe("chan-live-1");
   });
 
   it("fails requests, connections and frames it has no recording for", async () => {

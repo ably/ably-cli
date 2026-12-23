@@ -103,8 +103,10 @@ export interface DataProxyOptions {
   mode: ProxyMode;
   cassettePath: string;
   upstream?: string;
-  /** How long replay waits on a recorded input before skipping it. */
+  /** How long replay waits on a recorded input once a later one has arrived. */
   stallMs?: number;
+  /** How long replay waits on a recorded input when nothing later has arrived. */
+  idleMs?: number;
   log?: (line: string) => void;
 }
 
@@ -338,6 +340,7 @@ export async function startDataProxy(
   const wsUpstream = upstream.replace(/^http/, "ws");
   const log = opts.log ?? defaultLog;
   const stallMs = opts.stallMs ?? 2000;
+  const idleMs = opts.idleMs ?? 10_000;
   const wss = new WebSocketServer({ noServer: true });
   const misses: string[] = [];
   const sockets = new Set<WebSocket>();
@@ -370,6 +373,7 @@ export async function startDataProxy(
   // leaves it alone so later tests still find theirs.
   let searchFrom = 0;
   let stallTimer: NodeJS.Timeout | undefined;
+  let stuck: { index: number; since: number } | undefined;
 
   const findSegment = (name: string) => {
     const marker = events.findIndex(
@@ -444,6 +448,18 @@ export async function startDataProxy(
     for (const i of indices) deliver(i);
   };
 
+  // A slow process (a CLI subprocess starting up) only delays its inputs,
+  // so replay waits for it. Skipping early is for inputs the live run has
+  // clearly moved past: a later recorded input has already arrived.
+  const shouldSkip = (waited: number) => {
+    if (waited >= idleMs) return true;
+    if (waited < stallMs) return false;
+    for (let i = pointer + 1; i < segmentEnd; i++) {
+      if (status.get(i) === "matched" && isBlocking(events[i]!)) return true;
+    }
+    return false;
+  };
+
   const pump = () => {
     while (pointer < segmentEnd) {
       const e = events[pointer]!;
@@ -460,10 +476,10 @@ export async function startDataProxy(
       return;
     }
     if (stallTimer) return;
-    const stuckAt = pointer;
+    if (stuck?.index !== pointer) stuck = { index: pointer, since: Date.now() };
     stallTimer = setTimeout(() => {
       stallTimer = undefined;
-      if (pointer === stuckAt) {
+      if (stuck?.index === pointer && shouldSkip(Date.now() - stuck.since)) {
         // Skip the run of inputs holding the next output back. Anything they
         // would have answered waits, parked, in case they arrive late.
         for (let i = pointer; i < segmentEnd; i++) {
@@ -472,7 +488,7 @@ export async function startDataProxy(
           if (!status.has(i)) {
             status.set(i, "skipped");
             log(
-              `e2e replay: skipped recorded ${describeEvent(e)} (test: ${e.test}) after ${stallMs}ms`,
+              `e2e replay: skipped recorded ${describeEvent(e)} (test: ${e.test}) after ${Date.now() - stuck.since}ms`,
             );
           }
         }
@@ -504,6 +520,7 @@ export async function startDataProxy(
     pointer = segment.start;
     clearTimeout(stallTimer);
     stallTimer = undefined;
+    stuck = undefined;
     pump();
   };
 
