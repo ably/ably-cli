@@ -554,6 +554,28 @@ describe("e2e data proxy", () => {
     expect(replay.takeMisses()).toEqual([]);
   });
 
+  it("acks a repeat of a frame the connection already sent", async () => {
+    writeCassette("repeat.json", subscriberTimeline);
+    const replay = await proxy("replay", "repeat.json");
+    replay.setTest("t");
+    const a = await openSocket(replay.url, "format=json");
+    const b = await openSocket(replay.url, "format=json");
+    await waitFor(() => frameWith(b, CONNECTED));
+    const publish = {
+      action: MESSAGE,
+      channel: "chan-live-2222",
+      messages: [{ data: "payload-live-2222" }],
+    };
+    a.socket.send(JSON.stringify({ ...publish, msgSerial: 0 }));
+    await waitFor(() => frameWith(b, MESSAGE));
+    a.socket.send(JSON.stringify({ ...publish, msgSerial: 1 }));
+
+    const ack = await waitFor(() => frameWith(a, 1));
+
+    expect(ack).toEqual({ action: 1, msgSerial: 1, count: 1 });
+    expect(replay.takeMisses()).toEqual([]);
+  });
+
   it("fails requests, connections and frames it has no recording for", async () => {
     writeCassette("miss.json", subscriberTimeline.slice(0, 4));
     const replay = await proxy("replay", "miss.json");

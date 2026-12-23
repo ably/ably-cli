@@ -439,6 +439,11 @@ export async function startDataProxy(
     }
   };
 
+  const liveName = (recorded: string | undefined) =>
+    recorded === undefined
+      ? undefined
+      : (recordedToLive.get(recorded) ?? recorded);
+
   const unmatched = (i: number) => status.get(i) !== "matched";
 
   const park = (key: string, index: number) => {
@@ -701,10 +706,23 @@ export async function startDataProxy(
         return bound === undefined || bound === channel;
       });
     const reply = pick ? undefined : standardReply(frame);
-    if (reply && killedInRecording.has(conn)) {
-      // The recording ends with this process killed mid-run. Replay answers
-      // sooner, so the process can get further, often into its own shutdown,
-      // before the same kill. Those frames get the server's usual answer.
+    // A repeat of a frame this connection already sent, such as a cursor
+    // published on a timer, fires more or less often than in the recording.
+    const repeat =
+      reply !== undefined &&
+      events.some(
+        (e, i) =>
+          e.type === "client" &&
+          e.conn === conn &&
+          status.get(i) === "matched" &&
+          frameAction(e.frame) === action &&
+          liveName(frameChannel(e.frame)) === channel,
+      );
+    if (reply && (repeat || killedInRecording.has(conn))) {
+      // Or the recording ends with this process killed mid-run. Replay
+      // answers sooner, so the process can get further, often into its own
+      // shutdown, before the same kill. Those frames get the server's usual
+      // answer.
       log(`e2e replay: answered unrecorded frame action=${action} itself`);
       connection.socket.send(
         encodePayload(reply, connection.binary ? "msgpack" : "json"),
