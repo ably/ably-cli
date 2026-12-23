@@ -371,7 +371,10 @@ export async function startDataProxy(
 ): Promise<DataProxy> {
   const upstream = opts.upstream ?? DEFAULT_UPSTREAM;
   const wsUpstream = upstream.replace(/^http/, "ws");
-  const log = opts.log ?? defaultLog;
+  const started = Date.now();
+  const file = path.basename(opts.cassettePath);
+  const log = (line: string) =>
+    (opts.log ?? defaultLog)(`${line} [${file} +${Date.now() - started}ms]`);
   const stallMs = opts.stallMs ?? 2000;
   const idleMs = opts.idleMs ?? 10_000;
   const wss = new WebSocketServer({ noServer: true });
