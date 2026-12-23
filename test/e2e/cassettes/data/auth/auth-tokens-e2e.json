@@ -6,12 +6,47 @@
       "test": "(hooks)"
     },
     {
+      "type": "request",
+      "id": 0,
+      "method": "POST",
+      "path": "/keys/LWFlqA.4_SgcA/revokeTokens",
+      "encoding": "msgpack",
+      "body": {
+        "targets": [
+          "clientId:__revocation-probe__"
+        ]
+      },
+      "test": "(hooks)"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 401,
+      "headers": {
+        "content-type": "application/json",
+        "x-ably-errorcode": "40164",
+        "x-ably-errormessage": "Can only revoke tokens issued from a key with the revocableTokens attribute set"
+      },
+      "encoding": "json",
+      "body": {
+        "error": {
+          "message": "Can only revoke tokens issued from a key with the revocableTokens attribute set",
+          "code": 40164,
+          "statusCode": 401,
+          "nonfatal": false,
+          "href": "https://help.ably.io/error/40164",
+          "serverId": "frontend.26dc.1.eu-west-1-A.i-0c580a86e5bcca38d.108ZhX-LQCAR6z"
+        }
+      },
+      "test": "(hooks)"
+    },
+    {
       "type": "test",
       "test": "Auth Tokens E2E Tests > auth issue-ably-token > should issue an Ably token with --json"
     },
     {
       "type": "request",
-      "id": 0,
+      "id": 1,
       "method": "POST",
       "path": "/keys/LWFlqA.4_SgcA/requestToken",
       "encoding": "json",
@@ -20,15 +55,15 @@
         "capability": "{\"*\":[\"*\"]}",
         "ttl": 3600000,
         "clientId": "cli-e2e-default",
-        "timestamp": 1798046942871,
-        "nonce": "9839777296068024",
+        "timestamp": 1798052279642,
+        "nonce": "7252881499316437",
         "mac": "REDACTED"
       },
       "test": "Auth Tokens E2E Tests > auth issue-ably-token > should issue an Ably token with --json"
     },
     {
       "type": "response",
-      "id": 0,
+      "id": 1,
       "status": 201,
       "headers": {
         "content-type": "application/json"
@@ -37,8 +72,8 @@
       "body": {
         "token": "REDACTED",
         "keyName": "LWFlqA.4_SgcA",
-        "issued": 1798046942871,
-        "expires": 1798050542871,
+        "issued": 1798052279642,
+        "expires": 1798055879642,
         "capability": "{\"*\":[\"*\"]}",
         "clientId": "cli-e2e-default"
       },
