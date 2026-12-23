@@ -13,10 +13,7 @@ import {
   executeCommandWithRetry,
 } from "./wait-helpers.js";
 import { waitForRateLimitLock } from "./rate-limit-lock";
-import { getTerminalServerUrl } from "./helpers/ci-auth.js";
 import type { AblyCliWindow } from "./types";
-
-const TERMINAL_SERVER_URL = getTerminalServerUrl();
 
 // Removed _waitForPrompt - using wait helpers instead
 
@@ -42,10 +39,7 @@ test.describe("Session Resume E2E Tests", () => {
       );
     }
 
-    await page.goto(
-      `${getTestUrl()}?serverUrl=${encodeURIComponent(TERMINAL_SERVER_URL)}`,
-      { waitUntil: "networkidle" },
-    );
+    await page.goto(`${getTestUrl()}`, { waitUntil: "networkidle" });
 
     // Authenticate first
     await authenticateWebCli(page, apiKey);
@@ -258,10 +252,7 @@ test.describe("Session Resume E2E Tests", () => {
     // Wait for any ongoing rate limit pause
     await waitForRateLimitLock();
 
-    await page.goto(
-      `${getTestUrl()}?serverUrl=${encodeURIComponent(TERMINAL_SERVER_URL)}`,
-      { waitUntil: "networkidle" },
-    );
+    await page.goto(`${getTestUrl()}`, { waitUntil: "networkidle" });
     await authenticateWebCli(page);
     const _terminal = page.locator(".xterm");
 
@@ -459,10 +450,7 @@ test.describe("Session Resume E2E Tests", () => {
     // Add timeout log
     log("Starting session timeout test...");
 
-    await page.goto(
-      `${getTestUrl()}?serverUrl=${encodeURIComponent(TERMINAL_SERVER_URL)}`,
-      { waitUntil: "networkidle" },
-    );
+    await page.goto(`${getTestUrl()}`, { waitUntil: "networkidle" });
     await authenticateWebCli(page);
     const _terminal = page.locator(".xterm");
 

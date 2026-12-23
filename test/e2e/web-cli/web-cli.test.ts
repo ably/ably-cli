@@ -8,7 +8,6 @@ import {
 import { authenticateWebCli } from "./auth-helper.js";
 import { waitForRateLimitLock } from "./rate-limit-lock";
 import { waitForTerminalReady, waitForTerminalStable } from "./wait-helpers.js";
-import { getTerminalServerUrl } from "./helpers/ci-auth.js";
 import type { AblyCliWindow } from "./types";
 
 // Type for browser context in evaluate() calls
@@ -19,7 +18,6 @@ type _BrowserContext = {
 
 // Constants
 const DRAWER_OPEN_KEY = "ablyCliDrawerOpen";
-const TERMINAL_SERVER_URL = getTerminalServerUrl();
 
 /**
  * Wait for the terminal prompt to appear, indicating the terminal is ready
@@ -99,7 +97,7 @@ test.describe("Web CLI E2E Tests", () => {
     await waitForTerminalStable(page, 2000);
 
     // Use the public terminal server
-    const pageUrl = `${getTestUrl()}?serverUrl=${encodeURIComponent(TERMINAL_SERVER_URL)}`;
+    const pageUrl = `${getTestUrl()}`;
     log(`Navigating to: ${pageUrl}`);
 
     await page.goto(pageUrl);

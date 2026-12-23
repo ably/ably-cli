@@ -11,11 +11,8 @@ import { test, expect, getTestUrl } from "./helpers/base-test";
 const log = console.log.bind(console);
 import { authenticateWebCli } from "./auth-helper.js";
 import { waitForRateLimitLock } from "./rate-limit-lock";
-import { getTerminalServerUrl } from "./helpers/ci-auth.js";
 import type { AblyCliWindow } from "./types";
 import { waitForConnectionState } from "./wait-helpers";
-
-const TERMINAL_SERVER_URL = getTerminalServerUrl();
 
 test.describe("Web CLI Reconnection Diagnostic E2E Tests", () => {
   // Increase timeout significantly for CI environments
@@ -41,9 +38,7 @@ test.describe("Web CLI Reconnection Diagnostic E2E Tests", () => {
 
     // 1. Navigate to the Web CLI app with debugging enabled
     log("Navigating to Web CLI app with debugging enabled...");
-    await page.goto(
-      `${getTestUrl()}?serverUrl=${encodeURIComponent(TERMINAL_SERVER_URL)}&cliDebug=true`,
-    );
+    await page.goto(`${getTestUrl()}&cliDebug=true`);
 
     // 2. Authenticate using API key
     const apiKey = process.env.E2E_ABLY_API_KEY || process.env.ABLY_API_KEY;
@@ -147,9 +142,7 @@ test.describe("Web CLI Reconnection Diagnostic E2E Tests", () => {
     });
 
     // Navigate with debugging enabled
-    await page.goto(
-      `${getTestUrl()}?serverUrl=${encodeURIComponent(TERMINAL_SERVER_URL)}&cliDebug=true`,
-    );
+    await page.goto(`${getTestUrl()}&cliDebug=true`);
 
     // Authenticate
     const apiKey = process.env.E2E_ABLY_API_KEY || process.env.ABLY_API_KEY;
@@ -200,9 +193,7 @@ test.describe("Web CLI Reconnection Diagnostic E2E Tests", () => {
     await page.waitForTimeout(15000);
 
     // Navigate with debugging enabled
-    await page.goto(
-      `${getTestUrl()}?serverUrl=${encodeURIComponent(TERMINAL_SERVER_URL)}&cliDebug=true`,
-    );
+    await page.goto(`${getTestUrl()}&cliDebug=true`);
 
     // Authenticate
     const apiKey = process.env.E2E_ABLY_API_KEY || process.env.ABLY_API_KEY;

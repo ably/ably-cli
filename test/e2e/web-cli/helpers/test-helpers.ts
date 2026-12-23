@@ -1,5 +1,6 @@
 import { Page } from "playwright/test";
 import { createSignedConfig } from "./signing-helper";
+import { getTerminalServerUrl } from "./ci-auth";
 
 // Helper to suppress console output unless tests fail
 let consoleMessages: Array<{ type: string; text: string; time: Date }> = [];
@@ -54,22 +55,15 @@ export function markTestAsFailing(): void {
   isTestFailing = true;
 }
 
-// Helper to get the base URL from environment
+// Base URL with serverUrl always set, so callers append params with "&".
 export function getTestUrl(): string {
   const baseUrl = process.env.WEB_CLI_TEST_URL;
   if (!baseUrl) {
     throw new Error("WEB_CLI_TEST_URL not set. Is the global setup running?");
   }
-
-  // If a custom terminal server URL is set, append it as a query param
-  const terminalServerUrl = process.env.TERMINAL_SERVER_URL;
-  if (terminalServerUrl) {
-    const url = new URL(baseUrl);
-    url.searchParams.set("serverUrl", terminalServerUrl);
-    return url.toString();
-  }
-
-  return baseUrl;
+  const url = new URL(baseUrl);
+  url.searchParams.set("serverUrl", getTerminalServerUrl());
+  return url.toString();
 }
 
 // Helper to build URL with query params

@@ -324,9 +324,12 @@ export async function startTerminalProxy(
     });
     test.open.add(client);
 
-    const upstreamUrl = new URL(requestUrl, options.upstream).toString();
+    // The app's path and query only point it at this proxy; the dev
+    // server's load balancer answers 403 to a query holding a URL.
+    const upstreamUrl = options.upstream;
     const headers: Record<string, string> = {};
     if (request.headers.origin) headers.origin = request.headers.origin;
+    // The load balancer also answers 403 without a browser user agent.
     if (request.headers["user-agent"])
       headers["user-agent"] = request.headers["user-agent"];
     const upstream = new WebSocket(upstreamUrl, { headers });

@@ -18,10 +18,7 @@ import {
   getTerminalContent,
 } from "./wait-helpers";
 import { createSignedConfig } from "./helpers/signing-helper";
-import { getTerminalServerUrl } from "./helpers/ci-auth.js";
 import type { AblyCliWindow } from "./types";
-
-const TERMINAL_SERVER_URL = getTerminalServerUrl();
 
 test.describe("Web CLI Prompt Integrity E2E Tests", () => {
   test.setTimeout(120_000);
@@ -46,7 +43,7 @@ test.describe("Web CLI Prompt Integrity E2E Tests", () => {
     });
 
     await page.goto(
-      `${getTestUrl()}?serverUrl=${encodeURIComponent(TERMINAL_SERVER_URL)}&cliDebug=true&signedConfig=${encodeURIComponent(signedConfig)}&signature=${encodeURIComponent(signature)}`,
+      `${getTestUrl()}&cliDebug=true&signedConfig=${encodeURIComponent(signedConfig)}&signature=${encodeURIComponent(signature)}`,
       { waitUntil: "networkidle" },
     );
     const terminal = page.locator(".xterm:not(#initial-xterm-placeholder)");
@@ -164,7 +161,7 @@ test.describe("Web CLI Prompt Integrity E2E Tests", () => {
     });
 
     await page.goto(
-      `${getTestUrl()}?serverUrl=${encodeURIComponent(TERMINAL_SERVER_URL)}&cliDebug=true&signedConfig=${encodeURIComponent(signedConfig)}&signature=${encodeURIComponent(signature)}`,
+      `${getTestUrl()}&cliDebug=true&signedConfig=${encodeURIComponent(signedConfig)}&signature=${encodeURIComponent(signature)}`,
       { waitUntil: "networkidle" },
     );
     const terminal = page.locator(".xterm:not(#initial-xterm-placeholder)");
