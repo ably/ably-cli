@@ -37,6 +37,7 @@
     "pretest:tty": "node scripts/ensure-node-pty-executable.mjs",
     "test:tty": "VITEST_TTY=1 vitest run --project tty",
     "test:web-cli": "pnpm test:web-cli:build && playwright test --config test/e2e/web-cli/playwright.config.ts",
+    "test:web-cli:record": "E2E_MODE=record pnpm test:web-cli",
     "test:web-cli:build": "pnpm build && pnpm --filter @ably/react-web-cli build && pnpm --filter ./examples/web-cli build",
     "test:web-cli:parallel": "pnpm test:web-cli:build && playwright test --config test/e2e/web-cli/playwright-parallel.config.ts",
     "test:web-cli:parallel:auth": "TEST_GROUP=auth pnpm test:web-cli:build && playwright test --config test/e2e/web-cli/playwright-parallel.config.ts test/e2e/web-cli/authentication.test.ts test/e2e/web-cli/domain-scoped-auth.test.ts",

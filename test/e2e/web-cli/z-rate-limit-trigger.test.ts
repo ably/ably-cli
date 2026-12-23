@@ -8,6 +8,11 @@ import type { AblyCliWindow } from "./types";
 const log = console.log.bind(console);
 
 test.describe("Z-Rate Limit Config Test - MUST RUN LAST", () => {
+  // Live only: it asserts on the real terminal server's rate limiting.
+  test.skip(
+    process.env.E2E_MODE !== "record",
+    "live only (server rate limits)",
+  );
   test.setTimeout(120_000); // 2 minute timeout for CI rate limit scenarios
 
   test.beforeEach(async ({ page }) => {

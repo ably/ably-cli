@@ -3,6 +3,7 @@ import { setupRateLimiter } from "./rate-limit-config";
 import { resetRateLimiter } from "./helpers/rate-limiter";
 import { resetConnectionCount } from "./test-rate-limiter";
 import { clearRateLimitLock } from "./rate-limit-lock";
+import { isRecording, startWebCliReplay } from "./replay-setup";
 import { config } from "dotenv";
 import { resolve } from "node:path";
 import { existsSync } from "node:fs";
@@ -47,8 +48,11 @@ async function globalSetup() {
     );
   }
 
+  // Before anything reads TERMINAL_SERVER_URL or the signing secret.
+  const stopReplayProxy = await startWebCliReplay();
+
   // In CI, test network connectivity to the WebSocket server
-  if (process.env.CI && process.env.VERBOSE_TESTS) {
+  if (process.env.CI && process.env.VERBOSE_TESTS && isRecording()) {
     console.log("[Global Setup] Testing network connectivity in CI...");
     try {
       const https = await import("node:https");
@@ -137,6 +141,7 @@ async function globalSetup() {
 
   // Return cleanup function
   return async () => {
+    await stopReplayProxy();
     if (!process.env.CI || process.env.VERBOSE_TESTS) {
       console.log(
         `[Global Setup] Cleanup called at ${new Date().toISOString()}`,
