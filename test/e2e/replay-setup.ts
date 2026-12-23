@@ -1,4 +1,5 @@
 import * as fs from "node:fs";
+import * as os from "node:os";
 import * as path from "node:path";
 import { afterAll, afterEach, beforeAll, beforeEach, expect } from "vitest";
 import {
@@ -43,6 +44,11 @@ beforeAll(async () => {
     currentTest: () => currentTest,
   });
   process.env.ABLY_CONTROL_HOST = proxy.host;
+  // A developer's own CLI config (current app, account) must not change
+  // which requests the CLI makes, or replay stops matching the recording.
+  process.env.ABLY_CLI_CONFIG_DIR = fs.mkdtempSync(
+    path.join(os.tmpdir(), "ably-e2e-config-"),
+  );
 });
 
 afterEach(() => {
@@ -58,4 +64,11 @@ afterEach(() => {
 afterAll(async () => {
   await proxy?.stop();
   delete process.env.ABLY_CONTROL_HOST;
+  if (process.env.ABLY_CLI_CONFIG_DIR) {
+    fs.rmSync(process.env.ABLY_CLI_CONFIG_DIR, {
+      recursive: true,
+      force: true,
+    });
+    delete process.env.ABLY_CLI_CONFIG_DIR;
+  }
 });
