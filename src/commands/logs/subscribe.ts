@@ -82,68 +82,58 @@ export default class LogsSubscribe extends AblyBaseCommand {
         includeUserFriendlyMessages: true,
       });
 
-      // Determine which log types to subscribe to
-      const logTypes = flags.type
-        ? [flags.type]
-        : [
-            "channel.lifecycle",
-            "channel.occupancy",
-            "channel.presence",
-            "connection.lifecycle",
-            "push.publish",
-          ];
-
       this.logCliEvent(
         flags,
         "logs",
         "subscribing",
-        `Subscribing to log events: ${logTypes.join(", ")}`,
-        { logTypes, channel: logsChannelName },
+        `Subscribing to log events: ${flags.type ?? "all types"}`,
+        { logType: flags.type, channel: logsChannelName },
       );
 
-      // Subscribe to specified log types
-      const subscribePromises: Promise<unknown>[] = [];
-      for (const logType of logTypes) {
-        subscribePromises.push(
-          channel.subscribe(logType, (message: Ably.Message) => {
-            const timestamp = formatMessageTimestamp(message.timestamp);
-            const event = {
-              logType,
-              timestamp,
-              data: message.data as unknown,
-              id: message.id,
-            };
-            this.logCliEvent(
-              flags,
-              "logs",
-              "logReceived",
-              `Log received: ${logType}`,
-              event,
-            );
-
-            if (this.shouldOutputJson(flags)) {
-              this.logJsonEvent({ log: event }, flags);
-            } else {
-              this.log(
-                `${formatTimestamp(timestamp)} Type: ${formatEventType(logType)}`,
-              );
-
-              if (message.data !== null && message.data !== undefined) {
-                this.log(
-                  `${formatLabel("Data")} ${escapeJsonControlChars(JSON.stringify(message.data, null, 2))}`,
-                );
-              }
-
-              this.log(""); // Empty line for better readability
-            }
-          }),
+      const onMessage = (message: Ably.Message) => {
+        const logType = message.name || "unknown";
+        const timestamp = formatMessageTimestamp(message.timestamp);
+        const event = {
+          logType,
+          timestamp,
+          data: message.data as unknown,
+          id: message.id,
+        };
+        this.logCliEvent(
+          flags,
+          "logs",
+          "logReceived",
+          `Log received on ${logsChannelName}`,
+          event,
         );
-      }
 
-      await Promise.all(subscribePromises);
+        if (this.shouldOutputJson(flags)) {
+          this.logJsonEvent({ log: event }, flags);
+        } else {
+          this.log(
+            `${formatTimestamp(timestamp)} Type: ${formatEventType(logType)}`,
+          );
+
+          if (message.data !== null && message.data !== undefined) {
+            this.log(
+              `${formatLabel("Data")} ${escapeJsonControlChars(JSON.stringify(message.data, null, 2))}`,
+            );
+          }
+
+          this.log(""); // Empty line for better readability
+        }
+      };
+
+      // Without --type, subscribe unfiltered: Ably matches on message.name, so a
+      // fixed list of names would drop every log event not in that list
+      await (flags.type
+        ? channel.subscribe(flags.type, onMessage)
+        : channel.subscribe(onMessage));
 
       this.logSuccessMessage(
-        `Subscribed to app logs: ${formatResource(logTypes.join(", "))}.`,
+        flags.type
+          ? `Subscribed to app logs: ${formatResource(flags.type)}.`
+          : "Subscribed to app logs.",
         flags,
       );
 

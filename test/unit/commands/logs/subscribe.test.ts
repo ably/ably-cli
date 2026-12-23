@@ -108,28 +108,59 @@ describe("logs:subscribe command", () => {
       expect(subscribeCalls[0][0]).toBe("channel.presence");
     });
 
-    it("should subscribe to all log types without --type", async () => {
+    it("should subscribe without a name filter when --type is omitted", async () => {
       const mock = getMockAblyRealtime();
       const channel = mock.channels._getChannel("[meta]log");
 
       await runCommand(["logs:subscribe"], import.meta.url);
 
-      // Should subscribe to all 5 default log types
-      const subscribeCalls = channel.subscribe.mock.calls.filter(
-        (call: unknown[]) => typeof call[0] === "string",
-      );
-      expect(subscribeCalls.length).toBe(5);
-
-      const subscribedTypes = subscribeCalls.map((call: unknown[]) => call[0]);
-      expect(subscribedTypes).toContain("channel.lifecycle");
-      expect(subscribedTypes).toContain("channel.occupancy");
-      expect(subscribedTypes).toContain("channel.presence");
-      expect(subscribedTypes).toContain("connection.lifecycle");
-      expect(subscribedTypes).toContain("push.publish");
+      expect(channel.subscribe).toHaveBeenCalledTimes(1);
+      expect(channel.subscribe).toHaveBeenCalledWith(expect.any(Function));
     });
   });
 
   describe("JSON output", () => {
+    it.each([
+      { name: "some.other.event", expected: "some.other.event" },
+      { name: undefined, expected: "unknown" },
+    ])(
+      "should emit events named $name when --type is omitted",
+      async ({ name, expected }) => {
+        const mock = getMockAblyRealtime();
+        const channel = mock.channels._getChannel("[meta]log");
+
+        const records = await captureJsonLogs(async () => {
+          const commandPromise = runCommand(
+            ["logs:subscribe", "--json"],
+            import.meta.url,
+          );
+
+          await vi.waitFor(() => {
+            expect(channel.subscribe).toHaveBeenCalled();
+          });
+
+          channel._emit({
+            name,
+            data: { detail: "test" },
+            timestamp: Date.now(),
+            id: "log-456",
+          });
+
+          await commandPromise;
+        });
+
+        // The mock also delivers channel state changes to unfiltered listeners
+        const events = records.filter(
+          (r) => r.type === "event" && r.log?.id === "log-456",
+        );
+        expect(events).toHaveLength(1);
+        expect(events[0].log).toMatchObject({
+          logType: expected,
+          data: { detail: "test" },
+        });
+      },
+    );
+
     it("should emit JSON envelope with command for --json events", async () => {
       const mock = getMockAblyRealtime();
       const channel = mock.channels._getChannel("[meta]log");
