@@ -6,42 +6,7 @@ import {
   normalizeAgentName,
 } from "../../../src/utils/agent-context.js";
 import { getCliVersion } from "../../../src/utils/version.js";
-
-const AGENT_ENV_VARS = [
-  "AI_AGENT",
-  "ANTIGRAVITY_AGENT",
-  "AUGMENT_AGENT",
-  "CLAUDECODE",
-  "CLAUDE_CODE",
-  "CLAUDE_CODE_IS_COWORK",
-  "CODEX_CI",
-  "CODEX_SANDBOX",
-  "CODEX_THREAD_ID",
-  "COPILOT_AGENT_SESSION_ID",
-  "COPILOT_CLI",
-  "CURSOR_AGENT",
-  "CURSOR_EXTENSION_HOST_ROLE",
-  "CURSOR_TRACE_ID",
-  "GEMINI_CLI",
-  "OPENCODE",
-  "OPENCODE_CLIENT",
-  "REPL_ID",
-];
-
-function stubCleanEnv(overrides: Record<string, string> = {}): void {
-  for (const name of [
-    ...AGENT_ENV_VARS,
-    "DO_NOT_TRACK",
-    "ABLY_TELEMETRY",
-    "ABLY_WEB_CLI_MODE",
-  ]) {
-    vi.stubEnv(name, "");
-  }
-  vi.stubEnv("ABLY_CLI_NON_INTERACTIVE", "true");
-  for (const [name, value] of Object.entries(overrides)) {
-    vi.stubEnv(name, value);
-  }
-}
+import { stubCleanAgentEnv } from "../../helpers/agent-env.js";
 
 async function loadAgentContext() {
   vi.resetModules();
@@ -51,7 +16,7 @@ async function loadAgentContext() {
 async function resolvedHeader(
   overrides: Record<string, string>,
 ): Promise<string> {
-  stubCleanEnv(overrides);
+  stubCleanAgentEnv(overrides);
   const agentContext = await loadAgentContext();
   await agentContext.resolveAgentContext(vi.fn());
   return agentContext.getAblyAgentHeader();
@@ -147,7 +112,7 @@ describe("agent context", function () {
 
   describe("getAblyAgentHeader", function () {
     it("carries only the CLI version before the context is resolved", async function () {
-      stubCleanEnv({ CLAUDECODE: "1" });
+      stubCleanAgentEnv({ CLAUDECODE: "1" });
       const agentContext = await loadAgentContext();
 
       expect(agentContext.getAblyAgentHeader()).toBe(`ably-cli/${version}`);
@@ -198,7 +163,7 @@ describe("agent context", function () {
     });
 
     it("prints the added fields once and sends none with ABLY_TELEMETRY=log", async function () {
-      stubCleanEnv({ CLAUDECODE: "1", ABLY_TELEMETRY: "log" });
+      stubCleanAgentEnv({ CLAUDECODE: "1", ABLY_TELEMETRY: "log" });
       const agentContext = await loadAgentContext();
       const log = vi.fn();
 
@@ -220,7 +185,7 @@ describe("agent context", function () {
 
   describe("getAgents", function () {
     it("gives the SDK the same fields as the header", async function () {
-      stubCleanEnv({ CLAUDECODE: "1" });
+      stubCleanAgentEnv({ CLAUDECODE: "1" });
       const agentContext = await loadAgentContext();
       await agentContext.resolveAgentContext(vi.fn());
 
