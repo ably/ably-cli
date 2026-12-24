@@ -10,7 +10,7 @@
       "response": {
         "token": {
           "id": "2795",
-          "name": "OAuth token for luke.oliff@ably.com",
+          "name": "OAuth token for user@example.com",
           "capabilities": [
             "read:app",
             "write:app",
@@ -46,7 +46,7 @@
       "response": {
         "token": {
           "id": "2795",
-          "name": "OAuth token for luke.oliff@ably.com",
+          "name": "OAuth token for user@example.com",
           "capabilities": [
             "read:app",
             "write:app",
@@ -110,7 +110,7 @@
       "response": {
         "token": {
           "id": "2795",
-          "name": "OAuth token for luke.oliff@ably.com",
+          "name": "OAuth token for user@example.com",
           "capabilities": [
             "read:app",
             "write:app",
@@ -227,7 +227,7 @@
       "response": {
         "token": {
           "id": "2795",
-          "name": "OAuth token for luke.oliff@ably.com",
+          "name": "OAuth token for user@example.com",
           "capabilities": [
             "read:app",
             "write:app",
@@ -1104,7 +1104,7 @@
       "response": {
         "token": {
           "id": "2795",
-          "name": "OAuth token for luke.oliff@ably.com",
+          "name": "OAuth token for user@example.com",
           "capabilities": [
             "read:app",
             "write:app",
@@ -1235,7 +1235,7 @@
       "response": {
         "token": {
           "id": "2795",
-          "name": "OAuth token for luke.oliff@ably.com",
+          "name": "OAuth token for user@example.com",
           "capabilities": [
             "read:app",
             "write:app",
@@ -1291,7 +1291,7 @@
       "response": {
         "token": {
           "id": "2795",
-          "name": "OAuth token for luke.oliff@ably.com",
+          "name": "OAuth token for user@example.com",
           "capabilities": [
             "read:app",
             "write:app",
@@ -1327,7 +1327,7 @@
       "response": {
         "token": {
           "id": "2795",
-          "name": "OAuth token for luke.oliff@ably.com",
+          "name": "OAuth token for user@example.com",
           "capabilities": [
             "read:app",
             "write:app",
@@ -1363,7 +1363,7 @@
       "response": {
         "token": {
           "id": "2795",
-          "name": "OAuth token for luke.oliff@ably.com",
+          "name": "OAuth token for user@example.com",
           "capabilities": [
             "read:app",
             "write:app",
@@ -1399,7 +1399,7 @@
       "response": {
         "token": {
           "id": "2795",
-          "name": "OAuth token for luke.oliff@ably.com",
+          "name": "OAuth token for user@example.com",
           "capabilities": [
             "read:app",
             "write:app",
@@ -1435,7 +1435,7 @@
       "response": {
         "token": {
           "id": "2795",
-          "name": "OAuth token for luke.oliff@ably.com",
+          "name": "OAuth token for user@example.com",
           "capabilities": [
             "read:app",
             "write:app",
@@ -1876,7 +1876,7 @@
       "response": {
         "token": {
           "id": "2795",
-          "name": "OAuth token for luke.oliff@ably.com",
+          "name": "OAuth token for user@example.com",
           "capabilities": [
             "read:app",
             "write:app",

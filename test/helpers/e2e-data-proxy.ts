@@ -8,6 +8,7 @@ import WebSocket, { WebSocketServer, type RawData } from "ws";
 import {
   collectStrings,
   redact,
+  UPSTREAM_TIMEOUT_MS,
   substitute,
   type ProxyMode,
 } from "./e2e-control-proxy.js";
@@ -832,6 +833,7 @@ export async function startDataProxy(
       headers,
       body: body.length === 0 ? undefined : body,
       redirect: "manual",
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
     });
     const text = Buffer.from(await response.arrayBuffer());
     const kept: Record<string, string> = {};

@@ -194,6 +194,12 @@ describe("e2e control proxy", () => {
       plain: "keep",
     });
   });
+
+  it("redacts emails inside any field", () => {
+    expect(
+      redact({ token: { name: "OAuth token for jane.doe@ably.com" } }),
+    ).toEqual({ token: { name: "OAuth token for user@example.com" } });
+  });
 });
 
 const SHAPES_SCRIPT = path.resolve(

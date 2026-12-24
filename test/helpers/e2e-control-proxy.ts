@@ -46,6 +46,9 @@ export interface ControlProxyOptions {
 
 const DEFAULT_UPSTREAM = "https://control.ably.net";
 const KEY_PATTERN = /^([\w-]+\.[\w-]+):\S+$/;
+const EMAIL_PATTERN = /[\w.%+-]+@[\w-]+(?:\.[\w-]+)+/g;
+// Long enough for a slow upstream, short enough that a hung one fails the test.
+export const UPSTREAM_TIMEOUT_MS = 30_000;
 const SECRET_FIELDS = new Set([
   "accessToken",
   "access_token",
@@ -55,12 +58,14 @@ const SECRET_FIELDS = new Set([
   "token",
 ]);
 
-/** Masks key secrets, tokens and emails so cassettes can be committed. */
+/** Masks key secrets, tokens and emails (in any field) so cassettes can be committed. */
 export function redact(value: unknown, field?: string): unknown {
   if (typeof value === "string") {
     if (field === "email") return "user@example.com";
     if (field && SECRET_FIELDS.has(field)) return "REDACTED";
-    return value.replace(KEY_PATTERN, "$1:REDACTED");
+    return value
+      .replace(KEY_PATTERN, "$1:REDACTED")
+      .replaceAll(EMAIL_PATTERN, "user@example.com");
   }
   if (Array.isArray(value)) return value.map((v) => redact(v, field));
   if (value && typeof value === "object") {
@@ -201,6 +206,7 @@ export async function startControlProxy(
       method: req.method,
       headers,
       body: bodyText === "" ? undefined : bodyText,
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
     });
     const text = await response.text();
     recorded.push({
@@ -279,7 +285,7 @@ export async function startControlProxy(
 
   return {
     host: `localhost:${port}`,
-    takeMisses: () => misses.splice(0),
+    takeMisses: () => [...new Set(misses.splice(0))],
     stop: async () => {
       await new Promise<void>((resolve) => server.close(() => resolve()));
       // Data plane files share this setup but may never call the Control API.

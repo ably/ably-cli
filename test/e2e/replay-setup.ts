@@ -63,9 +63,15 @@ afterEach(() => {
 });
 
 afterAll(async () => {
+  const misses = proxy.takeMisses();
   await proxy.stop();
   delete process.env.ABLY_CONTROL_HOST;
   if (previousConfigDir === undefined) delete process.env.ABLY_CLI_CONFIG_DIR;
   else process.env.ABLY_CLI_CONFIG_DIR = previousConfigDir;
   fs.rmSync(configDir, { recursive: true, force: true });
+  if (misses.length > 0) {
+    throw new Error(
+      `e2e replay: requests in hooks with no recording.\n${misses.join("\n")}`,
+    );
+  }
 });
