@@ -390,7 +390,7 @@
           "id": "cp4CHG-l",
           "timestamp": 1798046994582,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046994424,\"remoteAddr\":\"3.172.1.140:26406\"},\"connectionId\":\"DeAIYOD70H\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046994424,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"DeAIYOD70H\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046994582-000@108c4v3rQCAR6Y44723985:000",
           "name": "connection.closed"
@@ -399,7 +399,7 @@
           "id": "Ua6SuNq2",
           "timestamp": 1798046994581,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046994424,\"remoteAddr\":\"3.172.1.140:26406\"},\"connectionId\":\"DeAIYOD70H\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046994424,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"DeAIYOD70H\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046994581-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.closed"
@@ -408,7 +408,7 @@
           "id": "mZvEQZU2",
           "timestamp": 1798046994425,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046994424,\"remoteAddr\":\"3.172.1.140:26406\"},\"connectionId\":\"DeAIYOD70H\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046994424,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"DeAIYOD70H\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046994425-001@108c4v3rQCAR6Y44723985:000",
           "name": "transport.opened"
@@ -417,7 +417,7 @@
           "id": "59A1967o",
           "timestamp": 1798046994425,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046994424,\"remoteAddr\":\"3.172.1.140:26406\"},\"connectionId\":\"DeAIYOD70H\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046994424,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"DeAIYOD70H\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046994425-000@108c4v3rQCAR6Y44723985:000",
           "name": "connection.opened"
@@ -426,7 +426,7 @@
           "id": "REwB-ram",
           "timestamp": 1798046993831,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046993146,\"remoteAddr\":\"3.172.1.176:41202\"},\"connectionId\":\"g8-BzwIlw4\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046993146,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"g8-BzwIlw4\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046993831-001@108c4v3rQCAR6Y44723985:000",
           "name": "connection.closed"
@@ -435,7 +435,7 @@
           "id": "bfGi3nNT",
           "timestamp": 1798046993831,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046993146,\"remoteAddr\":\"3.172.1.176:41202\"},\"connectionId\":\"g8-BzwIlw4\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046993146,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"g8-BzwIlw4\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046993831-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.closed"
@@ -444,7 +444,7 @@
           "id": "L5PTiRAK",
           "timestamp": 1798046993158,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046993146,\"remoteAddr\":\"3.172.1.176:41202\"},\"connectionId\":\"g8-BzwIlw4\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046993146,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"g8-BzwIlw4\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046993158-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.opened"
@@ -453,7 +453,7 @@
           "id": "jZreGTD5",
           "timestamp": 1798046993157,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046993146,\"remoteAddr\":\"3.172.1.176:41202\"},\"connectionId\":\"g8-BzwIlw4\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046993146,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"g8-BzwIlw4\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046993157-000@108c4v3rQCAR6Y44723985:000",
           "name": "connection.opened"
@@ -462,7 +462,7 @@
           "id": "r5Q10NeQ",
           "timestamp": 1798046992536,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046992451,\"remoteAddr\":\"3.172.1.137:10428\"},\"connectionId\":\"e8st2SpO3T\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046992451,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"e8st2SpO3T\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046992536-000@108c4v3rQCAR6Y44723985:000",
           "name": "connection.closed"
@@ -471,7 +471,7 @@
           "id": "GwQATqQN",
           "timestamp": 1798046992535,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046992451,\"remoteAddr\":\"3.172.1.137:10428\"},\"connectionId\":\"e8st2SpO3T\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046992451,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"e8st2SpO3T\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046992535-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.closed"
@@ -480,7 +480,7 @@
           "id": "8AAnio69",
           "timestamp": 1798046992453,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046992451,\"remoteAddr\":\"3.172.1.137:10428\"},\"connectionId\":\"e8st2SpO3T\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046992451,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"e8st2SpO3T\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046992453-001@108c4v3rQCAR6Y44723985:000",
           "name": "transport.opened"
@@ -489,7 +489,7 @@
           "id": "8kmIr7RR",
           "timestamp": 1798046992453,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046992451,\"remoteAddr\":\"3.172.1.137:10428\"},\"connectionId\":\"e8st2SpO3T\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046992451,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"e8st2SpO3T\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046992453-000@108c4v3rQCAR6Y44723985:000",
           "name": "connection.opened"
@@ -498,7 +498,7 @@
           "id": "JmLcnhLE",
           "timestamp": 1798046989022,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"msgreact-sub-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046987777,\"remoteAddr\":\"3.172.1.183:61822\"},\"connectionId\":\"F5TyQSOPEY\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"msgreact-sub-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046987777,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"F5TyQSOPEY\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046989022-001@108c4v3rQCAR6Y44723985:000",
           "name": "connection.closed"
@@ -507,7 +507,7 @@
           "id": "ShtAYYvf",
           "timestamp": 1798046989022,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"msgreact-sub-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046987777,\"remoteAddr\":\"3.172.1.183:61822\"},\"connectionId\":\"F5TyQSOPEY\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"msgreact-sub-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046987777,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"F5TyQSOPEY\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046989022-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.closed"
@@ -516,7 +516,7 @@
           "id": "t_8sJR7p",
           "timestamp": 1798046987779,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"msgreact-sub-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046987777,\"remoteAddr\":\"3.172.1.183:61822\"},\"connectionId\":\"F5TyQSOPEY\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"msgreact-sub-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046987777,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"F5TyQSOPEY\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046987779-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.opened"
@@ -525,7 +525,7 @@
           "id": "_p6JDu7z",
           "timestamp": 1798046987778,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"msgreact-sub-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046987777,\"remoteAddr\":\"3.172.1.183:61822\"},\"connectionId\":\"F5TyQSOPEY\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"msgreact-sub-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046987777,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"F5TyQSOPEY\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046987778-000@108c4v3rQCAR6Y44723985:000",
           "name": "connection.opened"
@@ -534,7 +534,7 @@
           "id": "jezMopn-",
           "timestamp": 1798046965779,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-2\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046959257,\"remoteAddr\":\"3.172.1.171:17078\"},\"connectionId\":\"TI2mfYFjOI\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-2\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046959257,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"TI2mfYFjOI\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046965779-001@108c4v3rQCAR6Y44723985:000",
           "name": "connection.closed"
@@ -543,7 +543,7 @@
           "id": "11wqp5sS",
           "timestamp": 1798046965779,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-2\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046959257,\"remoteAddr\":\"3.172.1.171:17078\"},\"connectionId\":\"TI2mfYFjOI\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-2\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046959257,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"TI2mfYFjOI\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046965779-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.closed"
@@ -552,7 +552,7 @@
           "id": "BdyyupRE",
           "timestamp": 1798046964425,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046962610,\"remoteAddr\":\"3.172.1.171:17134\"},\"connectionId\":\"TjWl0vsVTr\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046962610,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"TjWl0vsVTr\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046964425-001@108c4v3rQCAR6Y44723985:000",
           "name": "connection.closed"
@@ -561,7 +561,7 @@
           "id": "0Cybw_Uw",
           "timestamp": 1798046964425,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046962610,\"remoteAddr\":\"3.172.1.171:17134\"},\"connectionId\":\"TjWl0vsVTr\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046962610,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"TjWl0vsVTr\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046964425-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.closed"
@@ -570,7 +570,7 @@
           "id": "HfKx8ikd",
           "timestamp": 1798046962617,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046962610,\"remoteAddr\":\"3.172.1.171:17134\"},\"connectionId\":\"TjWl0vsVTr\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046962610,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"TjWl0vsVTr\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046962617-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.opened"
@@ -579,7 +579,7 @@
           "id": "CA5SYGPP",
           "timestamp": 1798046962616,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046962610,\"remoteAddr\":\"3.172.1.171:17134\"},\"connectionId\":\"TjWl0vsVTr\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046962610,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"TjWl0vsVTr\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046962616-000@108c4v3rQCAR6Y44723985:000",
           "name": "connection.opened"
@@ -588,7 +588,7 @@
           "id": "_moi9RvA",
           "timestamp": 1798046959258,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-2\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046959257,\"remoteAddr\":\"3.172.1.171:17078\"},\"connectionId\":\"TI2mfYFjOI\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-2\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046959257,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"TI2mfYFjOI\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046959258-001@108c4v3rQCAR6Y44723985:000",
           "name": "transport.opened"
@@ -597,7 +597,7 @@
           "id": "Dha-yZrr",
           "timestamp": 1798046959258,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-2\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046959257,\"remoteAddr\":\"3.172.1.171:17078\"},\"connectionId\":\"TI2mfYFjOI\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-2\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046959257,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"TI2mfYFjOI\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046959258-000@108c4v3rQCAR6Y44723985:000",
           "name": "connection.opened"
@@ -606,7 +606,7 @@
           "id": "zuriVzlm",
           "timestamp": 1798046958540,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046952720,\"remoteAddr\":\"3.172.1.164:9644\"},\"connectionId\":\"5l4GdYnW8L\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046952720,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"5l4GdYnW8L\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046958540-000@108c4v3rQCAR6Y44723985:000",
           "name": "connection.closed"
@@ -615,7 +615,7 @@
           "id": "dg_WbCDr",
           "timestamp": 1798046958539,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046952720,\"remoteAddr\":\"3.172.1.164:9644\"},\"connectionId\":\"5l4GdYnW8L\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046952720,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"5l4GdYnW8L\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046958539-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.closed"
@@ -624,7 +624,7 @@
           "id": "APy_Og9_",
           "timestamp": 1798046957004,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-1-subscriber\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046949632,\"remoteAddr\":\"3.172.1.178:63954\"},\"connectionId\":\"12Hy66LmTL\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-1-subscriber\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046949632,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"12Hy66LmTL\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046957004-001@108c4v3rQCAR6Y44723985:000",
           "name": "connection.closed"
@@ -633,7 +633,7 @@
           "id": "dWoqa0ba",
           "timestamp": 1798046957004,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-1-subscriber\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046949632,\"remoteAddr\":\"3.172.1.178:63954\"},\"connectionId\":\"12Hy66LmTL\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-1-subscriber\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046949632,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"12Hy66LmTL\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046957004-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.closed"
@@ -642,7 +642,7 @@
           "id": "rLLH1xrW",
           "timestamp": 1798046956940,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046956584,\"remoteAddr\":\"3.172.1.151:38014\"},\"connectionId\":\"olxICHaDQS\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046956584,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"olxICHaDQS\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046956940-000@108c4v3rQCAR6Y44723985:000",
           "name": "connection.closed"
@@ -651,7 +651,7 @@
           "id": "uB5V6gu5",
           "timestamp": 1798046956939,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046956584,\"remoteAddr\":\"3.172.1.151:38014\"},\"connectionId\":\"olxICHaDQS\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046956584,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"olxICHaDQS\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046956939-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.closed"
@@ -660,7 +660,7 @@
           "id": "Ox0D6x4j",
           "timestamp": 1798046956586,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046956584,\"remoteAddr\":\"3.172.1.151:38014\"},\"connectionId\":\"olxICHaDQS\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046956584,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"olxICHaDQS\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046956586-001@108c4v3rQCAR6Y44723985:000",
           "name": "transport.opened"
@@ -669,7 +669,7 @@
           "id": "LvIftPCC",
           "timestamp": 1798046956586,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046956584,\"remoteAddr\":\"3.172.1.151:38014\"},\"connectionId\":\"olxICHaDQS\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046956584,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"olxICHaDQS\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046956586-000@108c4v3rQCAR6Y44723985:000",
           "name": "connection.opened"
@@ -678,7 +678,7 @@
           "id": "P99uEbXY",
           "timestamp": 1798046952722,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046952720,\"remoteAddr\":\"3.172.1.164:9644\"},\"connectionId\":\"5l4GdYnW8L\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046952720,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"5l4GdYnW8L\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046952722-001@108c4v3rQCAR6Y44723985:000",
           "name": "transport.opened"
@@ -687,7 +687,7 @@
           "id": "zf_fn0av",
           "timestamp": 1798046952722,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046952720,\"remoteAddr\":\"3.172.1.164:9644\"},\"connectionId\":\"5l4GdYnW8L\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046952720,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"5l4GdYnW8L\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046952722-000@108c4v3rQCAR6Y44723985:000",
           "name": "connection.opened"
@@ -696,7 +696,7 @@
           "id": "A9kpO8Ir",
           "timestamp": 1798046949634,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-1-subscriber\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046949632,\"remoteAddr\":\"3.172.1.178:63954\"},\"connectionId\":\"12Hy66LmTL\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-1-subscriber\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046949632,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"12Hy66LmTL\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046949634-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.opened"
@@ -705,7 +705,7 @@
           "id": "HIAVrQnt",
           "timestamp": 1798046949633,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-1-subscriber\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046949632,\"remoteAddr\":\"3.172.1.178:63954\"},\"connectionId\":\"12Hy66LmTL\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-1-subscriber\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046949632,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"12Hy66LmTL\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046949633-000@108c4v3rQCAR6Y44723985:000",
           "name": "connection.opened"
@@ -714,7 +714,7 @@
           "id": "liF8PSjU",
           "timestamp": 1798046949024,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-0\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046944349,\"remoteAddr\":\"3.172.1.135:21328\"},\"connectionId\":\"mFogsreOsw\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-0\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046944349,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"mFogsreOsw\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046949024-001@108c4v3rQCAR6Y44723985:000",
           "name": "connection.closed"
@@ -723,7 +723,7 @@
           "id": "9KTlDJ2V",
           "timestamp": 1798046949024,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-0\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046944349,\"remoteAddr\":\"3.172.1.135:21328\"},\"connectionId\":\"mFogsreOsw\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-0\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046944349,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"mFogsreOsw\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046949024-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.closed"
@@ -732,7 +732,7 @@
           "id": "obtrX0-2",
           "timestamp": 1798046947682,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046947597,\"remoteAddr\":\"3.172.1.170:26342\"},\"connectionId\":\"KH7BKi0vfO\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046947597,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"KH7BKi0vfO\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046947682-001@108c4v3rQCAR6Y44723985:000",
           "name": "connection.closed"
@@ -741,7 +741,7 @@
           "id": "pX79EdZD",
           "timestamp": 1798046947682,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046947597,\"remoteAddr\":\"3.172.1.170:26342\"},\"connectionId\":\"KH7BKi0vfO\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046947597,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"KH7BKi0vfO\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046947682-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.closed"
@@ -750,7 +750,7 @@
           "id": "xp_PfhaA",
           "timestamp": 1798046947610,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046947597,\"remoteAddr\":\"3.172.1.170:26342\"},\"connectionId\":\"KH7BKi0vfO\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046947597,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"KH7BKi0vfO\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046947610-001@108c4v3rQCAR6Y44723985:000",
           "name": "transport.opened"
@@ -759,7 +759,7 @@
           "id": "yajaKPUt",
           "timestamp": 1798046947610,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046947597,\"remoteAddr\":\"3.172.1.170:26342\"},\"connectionId\":\"KH7BKi0vfO\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046947597,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"KH7BKi0vfO\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046947610-000@108c4v3rQCAR6Y44723985:000",
           "name": "connection.opened"
@@ -768,7 +768,7 @@
           "id": "xwQz2cad",
           "timestamp": 1798046944350,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-0\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046944349,\"remoteAddr\":\"3.172.1.135:21328\"},\"connectionId\":\"mFogsreOsw\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-0\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046944349,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"mFogsreOsw\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046944350-001@108c4v3rQCAR6Y44723985:000",
           "name": "transport.opened"
@@ -777,7 +777,7 @@
           "id": "cFkQPZe1",
           "timestamp": 1798046944350,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-0\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046944349,\"remoteAddr\":\"3.172.1.135:21328\"},\"connectionId\":\"mFogsreOsw\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-0\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046944349,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"mFogsreOsw\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046944350-000@108c4v3rQCAR6Y44723985:000",
           "name": "connection.opened"
@@ -786,7 +786,7 @@
           "id": "gRTWV1ua",
           "timestamp": 1798046939911,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046939305,\"remoteAddr\":\"3.172.1.168:48802\"},\"connectionId\":\"YYif9-zDjV\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046939305,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"YYif9-zDjV\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046939911-001@108c4v3rQCAR6Y44723985:000",
           "name": "connection.closed"
@@ -795,7 +795,7 @@
           "id": "_WPINNFq",
           "timestamp": 1798046939911,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046939305,\"remoteAddr\":\"3.172.1.168:48802\"},\"connectionId\":\"YYif9-zDjV\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046939305,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"YYif9-zDjV\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046939911-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.closed"
@@ -804,7 +804,7 @@
           "id": "fBhCRm-B",
           "timestamp": 1798046939307,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046939305,\"remoteAddr\":\"3.172.1.168:48802\"},\"connectionId\":\"YYif9-zDjV\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046939305,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"YYif9-zDjV\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046939307-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.opened"
@@ -813,7 +813,7 @@
           "id": "1OXg8TzE",
           "timestamp": 1798046939306,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046939305,\"remoteAddr\":\"3.172.1.168:48802\"},\"connectionId\":\"YYif9-zDjV\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046939305,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"YYif9-zDjV\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046939306-000@108c4v3rQCAR6Y44723985:000",
           "name": "connection.opened"
@@ -822,7 +822,7 @@
           "id": "4PJqd1Ah",
           "timestamp": 1798046937185,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046936615,\"remoteAddr\":\"3.172.1.170:51116\"},\"connectionId\":\"r57GluQHmE\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046936615,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"r57GluQHmE\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046937185-001@108c4v3rQCAR6Y44723985:000",
           "name": "connection.closed"
@@ -831,7 +831,7 @@
           "id": "fWe3S7zT",
           "timestamp": 1798046937185,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046936615,\"remoteAddr\":\"3.172.1.170:51116\"},\"connectionId\":\"r57GluQHmE\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046936615,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"r57GluQHmE\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046937185-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.closed"
@@ -840,7 +840,7 @@
           "id": "REbBwmRC",
           "timestamp": 1798046936617,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046936615,\"remoteAddr\":\"3.172.1.170:51116\"},\"connectionId\":\"r57GluQHmE\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046936615,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"r57GluQHmE\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046936617-001@108c4v3rQCAR6Y44723985:000",
           "name": "transport.opened"
@@ -849,7 +849,7 @@
           "id": "WY_9SgXm",
           "timestamp": 1798046936617,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046936615,\"remoteAddr\":\"3.172.1.170:51116\"},\"connectionId\":\"r57GluQHmE\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046936615,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"r57GluQHmE\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046936617-000@108c4v3rQCAR6Y44723985:000",
           "name": "connection.opened"
@@ -858,7 +858,7 @@
           "id": "rGV1nacI",
           "timestamp": 1798046936046,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046935964,\"remoteAddr\":\"3.172.1.146:47284\"},\"connectionId\":\"bGo77n5zWR\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046935964,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"bGo77n5zWR\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046936046-000@108c4v3rQCAR6Y44723985:000",
           "name": "connection.closed"
@@ -867,7 +867,7 @@
           "id": "KfZ0DGVF",
           "timestamp": 1798046936045,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046935964,\"remoteAddr\":\"3.172.1.146:47284\"},\"connectionId\":\"bGo77n5zWR\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046935964,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"bGo77n5zWR\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046936045-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.closed"
@@ -876,7 +876,7 @@
           "id": "Tqqa1b_t",
           "timestamp": 1798046935966,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046935964,\"remoteAddr\":\"3.172.1.146:47284\"},\"connectionId\":\"bGo77n5zWR\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046935964,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"bGo77n5zWR\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046935966-001@108c4v3rQCAR6Y44723985:000",
           "name": "transport.opened"
@@ -885,7 +885,7 @@
           "id": "3xG_FkZ_",
           "timestamp": 1798046935966,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046935964,\"remoteAddr\":\"3.172.1.146:47284\"},\"connectionId\":\"bGo77n5zWR\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046935964,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"bGo77n5zWR\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046935966-000@108c4v3rQCAR6Y44723985:000",
           "name": "connection.opened"
@@ -894,7 +894,7 @@
           "id": "Rb42j6l4",
           "timestamp": 1798046885139,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-2\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046882124,\"remoteAddr\":\"3.172.1.146:11482\"},\"connectionId\":\"rh84l2pebd\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-2\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046882124,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"rh84l2pebd\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046885139-000@108c4v3rQCAR6Y44723985:000",
           "name": "connection.closed"
@@ -903,7 +903,7 @@
           "id": "Up_frLTG",
           "timestamp": 1798046885138,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-2\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046882124,\"remoteAddr\":\"3.172.1.146:11482\"},\"connectionId\":\"rh84l2pebd\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-2\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046882124,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"rh84l2pebd\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046885138-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.closed"
@@ -912,7 +912,7 @@
           "id": "7RJqUmMQ",
           "timestamp": 1798046882126,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-2\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046882124,\"remoteAddr\":\"3.172.1.146:11482\"},\"connectionId\":\"rh84l2pebd\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-2\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046882124,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"rh84l2pebd\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046882126-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.opened"
@@ -921,7 +921,7 @@
           "id": "6jOzoa2L",
           "timestamp": 1798046882125,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-2\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046882124,\"remoteAddr\":\"3.172.1.146:11482\"},\"connectionId\":\"rh84l2pebd\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-2\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046882124,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"rh84l2pebd\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046882125-000@108c4v3rQCAR6Y44723985:000",
           "name": "connection.opened"
@@ -930,7 +930,7 @@
           "id": "CijGp1pD",
           "timestamp": 1798046880543,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046870598,\"remoteAddr\":\"3.172.1.164:57616\"},\"connectionId\":\"FB3Dnw275J\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046870598,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"FB3Dnw275J\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046880543-003@108c4v3rQCAR6Y44723985:000",
           "name": "connection.closed"
@@ -939,7 +939,7 @@
           "id": "ieBTLuer",
           "timestamp": 1798046880543,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046870598,\"remoteAddr\":\"3.172.1.164:57616\"},\"connectionId\":\"FB3Dnw275J\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046870598,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"FB3Dnw275J\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046880543-002@108c4v3rQCAR6Y44723985:000",
           "name": "transport.closed"
@@ -948,7 +948,7 @@
           "id": "z9i3XBFf",
           "timestamp": 1798046880543,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client2-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046873350,\"remoteAddr\":\"3.172.1.165:31832\"},\"connectionId\":\"RNAQrN84BH\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client2-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046873350,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"RNAQrN84BH\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046880543-001@108c4v3rQCAR6Y44723985:000",
           "name": "connection.closed"
@@ -957,7 +957,7 @@
           "id": "1eUucuxU",
           "timestamp": 1798046880543,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client2-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046873350,\"remoteAddr\":\"3.172.1.165:31832\"},\"connectionId\":\"RNAQrN84BH\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client2-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046873350,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"RNAQrN84BH\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046880543-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.closed"
@@ -966,7 +966,7 @@
           "id": "zehZpR8Q",
           "timestamp": 1798046873352,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client2-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046873350,\"remoteAddr\":\"3.172.1.165:31832\"},\"connectionId\":\"RNAQrN84BH\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client2-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046873350,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"RNAQrN84BH\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046873352-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.opened"
@@ -975,7 +975,7 @@
           "id": "9zZ9MFtA",
           "timestamp": 1798046873351,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client2-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046873350,\"remoteAddr\":\"3.172.1.165:31832\"},\"connectionId\":\"RNAQrN84BH\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client2-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046873350,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"RNAQrN84BH\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046873351-000@108c4v3rQCAR6Y44723985:000",
           "name": "connection.opened"
@@ -984,7 +984,7 @@
           "id": "bJwZiQQv",
           "timestamp": 1798046870603,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046870598,\"remoteAddr\":\"3.172.1.164:57616\"},\"connectionId\":\"FB3Dnw275J\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046870598,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"FB3Dnw275J\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046870603-001@108c4v3rQCAR6Y44723985:000",
           "name": "transport.opened"
@@ -993,7 +993,7 @@
           "id": "Out1YMB_",
           "timestamp": 1798046870603,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046870598,\"remoteAddr\":\"3.172.1.164:57616\"},\"connectionId\":\"FB3Dnw275J\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046870598,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"FB3Dnw275J\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046870603-000@108c4v3rQCAR6Y44723985:000",
           "name": "connection.opened"
@@ -1002,7 +1002,7 @@
           "id": "GgPSvjKg",
           "timestamp": 1798046870027,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-0\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046866219,\"remoteAddr\":\"3.172.1.166:42746\"},\"connectionId\":\"GdRHb9O2or\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-0\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046866219,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"GdRHb9O2or\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046870027-001@108c4v3rQCAR6Y44723985:000",
           "name": "connection.closed"
@@ -1011,7 +1011,7 @@
           "id": "ZZYdb2bR",
           "timestamp": 1798046870027,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-0\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046866219,\"remoteAddr\":\"3.172.1.166:42746\"},\"connectionId\":\"GdRHb9O2or\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-0\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046866219,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"GdRHb9O2or\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046870027-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.closed"
@@ -1020,7 +1020,7 @@
           "id": "PxQEk8PH",
           "timestamp": 1798046866233,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-0\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046866219,\"remoteAddr\":\"3.172.1.166:42746\"},\"connectionId\":\"GdRHb9O2or\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-0\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046866219,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"GdRHb9O2or\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046866233-000@108c4v3rQCAR6Y44723985:000",
           "name": "transport.opened"
@@ -1029,7 +1029,7 @@
           "id": "GLqhPkMV",
           "timestamp": 1798046866232,
           "encoding": "json",
-          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-0\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046866219,\"remoteAddr\":\"3.172.1.166:42746\"},\"connectionId\":\"GdRHb9O2or\",\"connectionSource\":{\"sourceIp\":\"86.30.52.253\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"GB,Colchester,51.887300,0.863800\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-0\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046866219,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"GdRHb9O2or\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
           "action": 0,
           "serial": "01798046866232-000@108c4v3rQCAR6Y44723985:000",
           "name": "connection.opened"

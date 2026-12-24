@@ -46,6 +46,12 @@ export interface ControlProxyOptions {
 
 const DEFAULT_UPSTREAM = "https://control.ably.net";
 const KEY_PATTERN = /^([\w-]+\.[\w-]+):\S+$/;
+const NETWORK_FIELDS = ["sourceIp", "remoteAddr", "x-geoip"];
+// Also matches these fields inside JSON held in a string (log message data).
+const NETWORK_PATTERN = new RegExp(
+  String.raw`(\\?"(?:${NETWORK_FIELDS.join("|")})\\?"\s*:\s*\\?")[^"\\]*`,
+  "g",
+);
 const EMAIL_PATTERN = /[\w.%+-]+@[\w-]+(?:\.[\w-]+)+/g;
 // Long enough for a slow upstream, short enough that a hung one fails the test.
 export const UPSTREAM_TIMEOUT_MS = 30_000;
@@ -58,13 +64,15 @@ const SECRET_FIELDS = new Set([
   "token",
 ]);
 
-/** Masks key secrets, tokens and emails (in any field) so cassettes can be committed. */
+/** Masks key secrets, tokens, client IPs and locations, and emails (in any field) so cassettes can be committed. */
 export function redact(value: unknown, field?: string): unknown {
   if (typeof value === "string") {
     if (field === "email") return "user@example.com";
     if (field && SECRET_FIELDS.has(field)) return "REDACTED";
+    if (field && NETWORK_FIELDS.includes(field)) return "REDACTED";
     return value
       .replace(KEY_PATTERN, "$1:REDACTED")
+      .replaceAll(NETWORK_PATTERN, "$1REDACTED")
       .replaceAll(EMAIL_PATTERN, "user@example.com");
   }
   if (Array.isArray(value)) return value.map((v) => redact(v, field));

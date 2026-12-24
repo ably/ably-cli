@@ -200,6 +200,34 @@ describe("e2e control proxy", () => {
       redact({ token: { name: "OAuth token for jane.doe@ably.com" } }),
     ).toEqual({ token: { name: "OAuth token for user@example.com" } });
   });
+
+  it("redacts client IPs and locations, also inside JSON strings", () => {
+    const source = {
+      sourceIp: "203.0.113.7",
+      "x-geoip": "GB,Town,51.0,0.1",
+      "user-agent": "keep",
+    };
+    expect(
+      redact({
+        connectionSource: source,
+        data: JSON.stringify({ connectionSource: source, remoteAddr: "x:1" }),
+      }),
+    ).toEqual({
+      connectionSource: {
+        sourceIp: "REDACTED",
+        "x-geoip": "REDACTED",
+        "user-agent": "keep",
+      },
+      data: JSON.stringify({
+        connectionSource: {
+          sourceIp: "REDACTED",
+          "x-geoip": "REDACTED",
+          "user-agent": "keep",
+        },
+        remoteAddr: "REDACTED",
+      }),
+    });
+  });
 });
 
 const SHAPES_SCRIPT = path.resolve(
