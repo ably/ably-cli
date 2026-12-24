@@ -23,6 +23,7 @@ const CANONICAL_NAMES = [
   "ABLY_CLI_DEFAULT_DURATION",
   "ABLY_CONNECT_TIMEOUT",
   "ABLY_CLI_NON_INTERACTIVE",
+  "ABLY_TELEMETRY",
 ];
 
 describe("ENV_VARS_DATA", () => {
@@ -30,8 +31,8 @@ describe("ENV_VARS_DATA", () => {
     expect(ENV_VARS_DATA).toBeInstanceOf(EnvVarsData);
   });
 
-  it("lists exactly 12 variables in canonical order", () => {
-    expect(ENV_VARS_DATA.variables).toHaveLength(12);
+  it("lists exactly 13 variables in canonical order", () => {
+    expect(ENV_VARS_DATA.variables).toHaveLength(13);
     expect(ENV_VARS_DATA.variables.map((v) => v.name)).toEqual(CANONICAL_NAMES);
   });
 

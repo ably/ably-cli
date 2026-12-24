@@ -72,6 +72,7 @@ This document outlines the directory structure of the Ably CLI project.
 │   ├── types/
 │   │   └── cli.ts              # General CLI type definitions
 │   └── utils/
+│       ├── agent-context.ts        # Coding-agent and interactive fields for the Ably-Agent header
 │       ├── channel-rule-display.ts # Channel rule human-readable display
 │       ├── chat-constants.ts       # Shared Chat SDK constants (REACTION_TYPE_MAP)
 │       ├── connection-health.ts    # Detects dead connections (failed, reconnect loops)

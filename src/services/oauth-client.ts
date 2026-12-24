@@ -1,5 +1,7 @@
 import fetch, { type Response as FetchResponse } from "node-fetch";
 
+import { getAblyAgentHeader } from "../utils/agent-context.js";
+
 /**
  * Default OAuth authorization-server host. Shared with config-manager so the
  * session-key scope matches the host that actually minted the tokens. Kept
@@ -53,6 +55,13 @@ export interface DeviceCodeResponse {
   verificationUriComplete: string;
 }
 
+function formHeaders(): Record<string, string> {
+  return {
+    "Ably-Agent": getAblyAgentHeader(),
+    "Content-Type": "application/x-www-form-urlencoded",
+  };
+}
+
 export class OAuthClient {
   private config: OAuthConfig;
 
@@ -77,7 +86,7 @@ export class OAuthClient {
     try {
       response = await fetch(this.config.deviceCodeEndpoint, {
         body: params.toString(),
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        headers: formHeaders(),
         method: "POST",
         signal: controller.signal,
       });
@@ -156,7 +165,7 @@ export class OAuthClient {
 
         response = await fetch(this.config.tokenEndpoint, {
           body: params.toString(),
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          headers: formHeaders(),
           method: "POST",
           signal: controller.signal,
         });
@@ -272,7 +281,7 @@ export class OAuthClient {
     try {
       const response = await fetch(this.config.revocationEndpoint, {
         body: params.toString(),
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        headers: formHeaders(),
         method: "POST",
         signal: controller.signal,
       });
@@ -325,7 +334,7 @@ export class OAuthClient {
     try {
       response = await fetch(this.config.tokenEndpoint, {
         body: body.toString(),
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        headers: formHeaders(),
         method: "POST",
         signal: controller.signal,
       });
