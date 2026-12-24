@@ -52,23 +52,44 @@ export function obfuscateSensitiveData(commandString: string): string {
   return obfuscated;
 }
 
+// Secrets are long (and vitest may cut one short), ports and line numbers are not.
+const KEY_SECRET = /\b([\w-]+\.[\w-]+:)(?!\d{1,5}(?:\/|\b))[\w+/=-]{8,}/g;
+const JWT = /\beyJ[\w-]+\.[\w-]+\.[\w-]+/g;
+const ABLY_TOKEN = /\b([\w-]{4,12}\.)[\w+/=-]{30,}/g;
+const TOKEN_FIELD =
+  /("(?:token|accessToken|access_token|value)"\s*:\s*")[^"]{20,}(")/g;
+const TOKEN_FLAGS = ["--token", "--api-key", "--access-token"];
+
 /**
- * Masks API key secrets (appId.keyId:secret) and token flag values in
- * failure output, which CI prints to public logs. Narrower than
- * obfuscateSensitiveData so timestamps and URLs stay readable.
+ * Masks key secrets, issued tokens and token flag values in failure output,
+ * which CI prints to public logs. Narrower than obfuscateSensitiveData so
+ * timestamps, URLs, ports and file:line references stay readable.
  */
 export function redactKeySecrets(text: string): string {
-  let redacted = text.replaceAll(
-    /([a-zA-Z0-9\-_]+\.[a-zA-Z0-9\-_]+:)[^\s'"]+/g,
-    "$1[REDACTED]",
-  );
-  for (const flag of ["--token", "--api-key", "--access-token"]) {
+  let redacted = text
+    .replaceAll(KEY_SECRET, "$1[REDACTED]")
+    .replaceAll(JWT, "[REDACTED]")
+    .replaceAll(TOKEN_FIELD, "$1[REDACTED]$2")
+    .replaceAll(ABLY_TOKEN, "$1[REDACTED]");
+  for (const flag of TOKEN_FLAGS) {
     redacted = redacted.replaceAll(
       new RegExp(`(${flag}(?:=|[ ]+))([^\\s'"]+)`, "g"),
       "$1[REDACTED]",
     );
   }
   return redacted;
+}
+
+/** Redacts a failed test's errors in place, before the reporter prints them. */
+export function redactTaskErrors(
+  errors: { message?: string; stack?: string; diff?: string }[] | undefined,
+): void {
+  for (const error of errors ?? []) {
+    for (const field of ["message", "stack", "diff"] as const) {
+      const value = error[field];
+      if (typeof value === "string") error[field] = redactKeySecrets(value);
+    }
+  }
 }
 
 /**
