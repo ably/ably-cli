@@ -186,6 +186,26 @@ describe("agent context", function () {
       expect(agentContext.getAblyAgentHeader()).toBe(`ably-cli/${version}`);
     });
 
+    it("adds nothing and doesn't throw when agent detection fails", async function () {
+      stubCleanAgentEnv({ CLAUDECODE: "1" });
+      vi.doMock("@vercel/detect-agent", async (importOriginal) => ({
+        ...(await importOriginal<object>()),
+        determineAgent: vi
+          .fn()
+          .mockRejectedValue(new Error("detection failed")),
+      }));
+
+      try {
+        const agentContext = await loadAgentContext();
+        await expect(
+          agentContext.resolveAgentContext(vi.fn()),
+        ).resolves.toBeUndefined();
+        expect(agentContext.getAblyAgentHeader()).toBe(`ably-cli/${version}`);
+      } finally {
+        vi.doUnmock("@vercel/detect-agent");
+      }
+    });
+
     it("adds nothing for the Web CLI", async function () {
       expect(
         await resolvedHeader({ CLAUDECODE: "1", ABLY_WEB_CLI_MODE: "true" }),
