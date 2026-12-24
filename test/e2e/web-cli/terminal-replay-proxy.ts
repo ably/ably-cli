@@ -170,6 +170,38 @@ export function redactClientText(text: string, secrets: string[]): string {
   return scrub(JSON.stringify(redacted), secrets);
 }
 
+const AUTH_KINDS = new Set(["auth", "auth-resume"]);
+const AUTH_FIELDS = ["config", "signature", "apiKey"];
+
+function parseObject(text: string): Record<string, unknown> {
+  try {
+    const parsed: unknown = JSON.parse(text);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? (parsed as Record<string, unknown>)
+      : {};
+  } catch {
+    return {};
+  }
+}
+
+/** Why a live auth frame doesn't match the recorded one, or undefined if it does. */
+export function checkAuthFrame(
+  recorded: string,
+  live: string,
+): string | undefined {
+  const want = parseObject(recorded);
+  const got = parseObject(live);
+  const missing = AUTH_FIELDS.filter(
+    (field) =>
+      field in want && (typeof got[field] !== "string" || got[field] === ""),
+  );
+  if (missing.length > 0) return `has no ${missing.join(", ")}`;
+  if (typeof want.sessionId === "string" && got.sessionId !== want.sessionId) {
+    return `resumed session ${shorten(String(got.sessionId))}, recording has ${shorten(want.sessionId)}`;
+  }
+  return undefined;
+}
+
 export function redactUrl(raw: string): string {
   const url = new URL(raw, "ws://proxy.invalid");
   for (const key of url.searchParams.keys()) {
@@ -490,9 +522,13 @@ export async function startTerminalProxy(
       cursor.stallTimer = setTimeout(() => {
         cursor.stallTimer = undefined;
         if (cursor.closed || cursor.position !== waitingAt) return;
-        test.stalls.push(
-          `${title}: connection #${connection} waited ${stallMs}ms for client ${describeEvent(event)}, moved on`,
-        );
+        const message = `${title}: connection #${connection} waited ${stallMs}ms for client ${describeEvent(event)}, moved on`;
+        // A missing auth frame means the client never logged in.
+        if (event.type === "client" && AUTH_KINDS.has(event.kind)) {
+          test.misses.push(message);
+        } else {
+          test.stalls.push(message);
+        }
         cursor.satisfied.add(waitingAt);
         void pump();
       }, stallMs);
@@ -529,6 +565,16 @@ export async function startTerminalProxy(
           );
         } else {
           cursor.satisfied.add(index);
+          const recorded = events[index];
+          const problem =
+            AUTH_KINDS.has(kind) && recorded?.type === "client"
+              ? checkAuthFrame(recorded.data, text)
+              : undefined;
+          if (problem) {
+            test.misses.push(
+              `${title}: connection #${connection} sent ${kind} that ${problem}`,
+            );
+          }
         }
       }
       void pump();

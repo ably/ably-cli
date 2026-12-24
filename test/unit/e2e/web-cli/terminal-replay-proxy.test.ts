@@ -8,6 +8,7 @@ import { WebSocket, WebSocketServer } from "ws";
 import {
   TEST_COOKIE,
   cassettePath,
+  checkAuthFrame,
   classifyClientFrame,
   readTerminalCassette,
   startTerminalProxy,
@@ -192,6 +193,30 @@ describe("classifyClientFrame", () => {
     ).toBe("readline-control:complete");
     expect(classifyClientFrame("ls\r")).toBe("input");
     expect(classifyClientFrame("42")).toBe("input");
+  });
+});
+
+describe("checkAuthFrame", () => {
+  const recorded = JSON.stringify({
+    config: "REDACTED",
+    signature: "REDACTED",
+    apiKey: "REDACTED",
+    sessionId: "recorded-1",
+  });
+
+  it("accepts a frame carrying every recorded field and the same session", () => {
+    expect(checkAuthFrame(recorded, authFrame("recorded-1"))).toBeUndefined();
+  });
+
+  it("names the fields a frame is missing", () => {
+    const live = JSON.stringify({ config: "c", sessionId: "recorded-1" });
+    expect(checkAuthFrame(recorded, live)).toBe("has no signature, apiKey");
+  });
+
+  it("rejects a resume with a different session", () => {
+    expect(checkAuthFrame(recorded, authFrame("bogus"))).toBe(
+      'resumed session "bogus", recording has "recorded-1"',
+    );
   });
 });
 
@@ -383,10 +408,49 @@ describe("replay", () => {
     expect(await nextText(client)).toBe("out:ls");
     await client.closed;
     const report = await end(proxy.controlUrl);
-    expect(report.misses).toEqual([]);
-    expect(report.stalls).toHaveLength(2);
-    expect(report.stalls[0]).toMatch(/waited 100ms for client auth/);
-    expect(report.stalls[1]).toMatch(/waited 100ms for client input "ls\\r"/);
+    // A client that never logs in fails; a missing keystroke only warns.
+    expect(report.misses).toHaveLength(1);
+    expect(report.misses[0]).toMatch(/waited 100ms for client auth/);
+    expect(report.stalls).toHaveLength(1);
+    expect(report.stalls[0]).toMatch(/waited 100ms for client input "ls\\r"/);
+  });
+
+  it("fails an auth frame missing what the recording sent", async () => {
+    const recorded = JSON.stringify({
+      config: "REDACTED",
+      signature: "REDACTED",
+      apiKey: "REDACTED",
+      sessionId: "recorded-1",
+    });
+    writeCassette({
+      version: 1,
+      tests: {
+        [TITLE]: [
+          { at: 0, connection: 0, type: "open", url: "/" },
+          {
+            at: 1,
+            connection: 0,
+            type: "client",
+            kind: "auth-resume",
+            data: recorded,
+          },
+          { at: 2, connection: 0, type: "server", data: "ok" },
+        ],
+      },
+    });
+    proxy = await startTerminalProxy({ mode: "replay", cassetteDir: dir });
+    await begin(proxy.controlUrl);
+    const client = await connect(proxy.url);
+    client.socket.send(
+      JSON.stringify({ config: "", sessionId: "bogus-session" }),
+    );
+    expect(await nextText(client)).toBe("ok");
+    client.socket.close();
+    await client.closed;
+    const report = await end(proxy.controlUrl);
+    expect(report.misses).toEqual([
+      `${TITLE}: connection #0 sent auth-resume that has no config, signature, apiKey`,
+    ]);
   });
 
   it("reports traffic with no recording", async () => {
