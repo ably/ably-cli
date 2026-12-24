@@ -6,6 +6,7 @@ import {
   startControlProxy,
   type ControlProxy,
 } from "../helpers/e2e-control-proxy.js";
+import { redactTaskErrors } from "../helpers/e2e-test-helper.js";
 
 // Setup for the e2e-control project (docs/decisions/0001-record-and-replay-control-api-e2e.md).
 // E2E_MODE=record runs against the real Control API and writes the cassette;
@@ -52,7 +53,9 @@ beforeEach(() => {
   currentTest = expect.getState().currentTestName ?? "(hooks)";
 });
 
-afterEach(() => {
+afterEach(({ task }) => {
+  // Assertion diffs can quote CLI output, and CI logs are public.
+  redactTaskErrors(task.result?.errors);
   currentTest = "(hooks)";
   const misses = proxy.takeMisses();
   if (misses.length > 0) {
