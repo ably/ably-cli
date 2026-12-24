@@ -1,6 +1,6 @@
 import fetch, { type RequestInit } from "node-fetch";
 import { CommandError } from "../errors/command-error.js";
-import { getAgentName, getCliVersion } from "../utils/version.js";
+import { getAblyAgentHeader } from "../utils/agent-context.js";
 import isTestMode from "../utils/test-mode.js";
 import type { TokenRefreshMiddleware } from "./token-refresh-middleware.js";
 
@@ -702,7 +702,7 @@ export class ControlApi {
         Accept: "application/json",
         Authorization: `Bearer ${this.accessToken}`,
         ...(!isFormData && { "Content-Type": "application/json" }),
-        "Ably-Agent": `${getAgentName()}/${getCliVersion()}`,
+        "Ably-Agent": getAblyAgentHeader(),
       },
       method,
     };

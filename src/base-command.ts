@@ -54,7 +54,7 @@ import {
   escapeControlChars,
   escapeJsonControlChars,
 } from "./utils/terminal-safe.js";
-import { getAgentName, getCliVersion } from "./utils/version.js";
+import { getAgents, resolveAgentContext } from "./utils/agent-context.js";
 import type { SpacesClient } from "@ably/spaces";
 import { ChatClient } from "@ably/chat";
 import {
@@ -1426,7 +1426,7 @@ export abstract class AblyBaseCommand extends InteractiveBaseCommand {
     // tagged separately so Ably can distinguish hosted vs local usage.
     (
       options as Ably.ClientOptions & { agents: Record<string, string> }
-    ).agents = { [getAgentName()]: getCliVersion() };
+    ).agents = getAgents();
 
     return options;
   }
@@ -1434,6 +1434,8 @@ export abstract class AblyBaseCommand extends InteractiveBaseCommand {
   // Initialize command and check restrictions
   async init() {
     await super.init();
+
+    await resolveAgentContext((message) => this.logToStderr(message));
 
     // Set current command for interrupt feedback
     if (this.id) {

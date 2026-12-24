@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import nock from "nock";
 import { OAuthClient } from "../../../src/services/oauth-client.js";
+import { getCliVersion } from "../../../src/utils/version.js";
 
 describe("OAuthClient", () => {
   beforeEach(() => {
@@ -57,6 +58,60 @@ describe("OAuthClient", () => {
       expect(client.getClientId()).toBe(
         "gb-I8-bZRnXs-gF83jOWKQrUxPPWp_ldTfQtgGP0EFg",
       );
+    });
+  });
+
+  describe("Ably-Agent header", () => {
+    const agent = `ably-cli/${getCliVersion()}`;
+    const tokenResponse = {
+      access_token: "at",
+      expires_in: 3600,
+      refresh_token: "rt",
+      token_type: "Bearer",
+    };
+
+    it("is sent when requesting a device code", async () => {
+      const scope = nock("https://ably.com")
+        .matchHeader("Ably-Agent", agent)
+        .post("/oauth/authorize_device")
+        .reply(200, { device_code: "dc", user_code: "ABCD-1234" });
+
+      await new OAuthClient().requestDeviceCode();
+
+      expect(scope.isDone()).toBe(true);
+    });
+
+    it("is sent when polling for a token", async () => {
+      const scope = nock("https://ably.com")
+        .matchHeader("Ably-Agent", agent)
+        .post("/oauth/token")
+        .reply(200, tokenResponse);
+
+      await new OAuthClient().pollForToken("dc", 0.01, 10);
+
+      expect(scope.isDone()).toBe(true);
+    });
+
+    it("is sent when refreshing a token", async () => {
+      const scope = nock("https://ably.com")
+        .matchHeader("Ably-Agent", agent)
+        .post("/oauth/token")
+        .reply(200, tokenResponse);
+
+      await new OAuthClient().refreshAccessToken("rt");
+
+      expect(scope.isDone()).toBe(true);
+    });
+
+    it("is sent when revoking a token", async () => {
+      const scope = nock("https://ably.com")
+        .matchHeader("Ably-Agent", agent)
+        .post("/oauth/revoke")
+        .reply(200);
+
+      await new OAuthClient().revokeToken("at");
+
+      expect(scope.isDone()).toBe(true);
     });
   });
 
