@@ -44,7 +44,7 @@ Every request the CLI makes carries an `Ably-Agent` header with the CLI's versio
 
 For example: `ably-cli/2.0.1 agent/claude interactive/false`. Nothing else is sent: no prompts, file contents, paths, project names or other environment variable values.
 
-To stop sending the two fields, set `ABLY_TELEMETRY=false` or `DO_NOT_TRACK=1`. The CLI version is still sent. To see what would be added without sending it, set `ABLY_TELEMETRY=log`.
+To stop sending the two fields, set `ABLY_TELEMETRY=false` or `DO_NOT_TRACK=1`. Any value of `ABLY_TELEMETRY` other than `true`, `1` or `log` also stops them. The CLI version is still sent. To see what would be added without sending it, set `ABLY_TELEMETRY=log`.
 
 ## Contributing
 

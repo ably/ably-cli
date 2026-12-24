@@ -19,13 +19,13 @@ let resolved = false;
 export function getTelemetryMode(
   env: NodeJS.ProcessEnv = process.env,
 ): TelemetryMode {
-  const doNotTrack = env.DO_NOT_TRACK?.trim().toLowerCase();
-  if (doNotTrack === "1" || doNotTrack === "true") return "off";
+  const doNotTrack = env.DO_NOT_TRACK?.trim().toLowerCase() ?? "";
+  if (!["", "0", "false"].includes(doNotTrack)) return "off";
 
-  const telemetry = env.ABLY_TELEMETRY?.trim().toLowerCase();
-  if (telemetry === "false" || telemetry === "0") return "off";
+  const telemetry = env.ABLY_TELEMETRY?.trim().toLowerCase() ?? "";
   if (telemetry === "log") return "log";
-  return "send";
+  if (["", "1", "true"].includes(telemetry)) return "send";
+  return "off";
 }
 
 export function normalizeAgentName(name: string): string {
