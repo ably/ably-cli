@@ -1,4 +1,8 @@
-import { determineAgent, KNOWN_AGENTS } from "@vercel/detect-agent";
+import {
+  type AgentResult,
+  determineAgent,
+  KNOWN_AGENTS,
+} from "@vercel/detect-agent";
 
 import { getAgentName, getCliVersion } from "./version.js";
 import isWebCliMode from "./web-mode.js";
@@ -58,7 +62,14 @@ export async function resolveAgentContext(
   const mode = getTelemetryMode();
   if (mode === "off" || isWebCliMode()) return;
 
-  const { agent } = await determineAgent();
+  let detected: AgentResult;
+  try {
+    detected = await determineAgent();
+  } catch {
+    return;
+  }
+
+  const { agent } = detected;
   const tokens = {
     ...(agent && { agent: normalizeAgentName(agent.name) }),
     interactive: String(isInteractiveRun()),
