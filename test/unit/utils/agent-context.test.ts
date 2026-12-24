@@ -34,14 +34,14 @@ describe("agent context", function () {
       expect(getTelemetryMode({})).toBe("send");
     });
 
-    it.each(["1", "true", "TRUE"])(
+    it.each(["1", "true", "TRUE", "yes"])(
       "turns off when DO_NOT_TRACK is %s",
       function (value) {
         expect(getTelemetryMode({ DO_NOT_TRACK: value })).toBe("off");
       },
     );
 
-    it.each(["false", "0"])(
+    it.each(["false", "0", "off", "no", "disabled"])(
       "turns off when ABLY_TELEMETRY is %s",
       function (value) {
         expect(getTelemetryMode({ ABLY_TELEMETRY: value })).toBe("off");
@@ -58,9 +58,19 @@ describe("agent context", function () {
       ).toBe("off");
     });
 
-    it("keeps sending when DO_NOT_TRACK is 0", function () {
-      expect(getTelemetryMode({ DO_NOT_TRACK: "0" })).toBe("send");
-    });
+    it.each(["0", "false", ""])(
+      "keeps sending when DO_NOT_TRACK is %j",
+      function (value) {
+        expect(getTelemetryMode({ DO_NOT_TRACK: value })).toBe("send");
+      },
+    );
+
+    it.each(["true", "1", "TRUE", ""])(
+      "keeps sending when ABLY_TELEMETRY is %j",
+      function (value) {
+        expect(getTelemetryMode({ ABLY_TELEMETRY: value })).toBe("send");
+      },
+    );
   });
 
   describe("normalizeAgentName", function () {

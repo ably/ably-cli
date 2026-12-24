@@ -19,7 +19,7 @@ These environment variables are most commonly used during development as well as
 | `ABLY_HISTORY_FILE` | Configuration | Custom history file location | `~/.ably/history` |
 | `ABLY_CLI_DEFAULT_DURATION` | Behavior | Auto-exit long-running commands (seconds) | None (forever) |
 | `ABLY_CLI_NON_INTERACTIVE` | Behavior | Auto-confirm "Did you mean?" prompts | Not set |
-| `ABLY_TELEMETRY` | Behavior | `false` or `0` (or `DO_NOT_TRACK=1`) stops the agent fields in `Ably-Agent`; `log` prints them instead | Not set (fields are sent) |
+| `ABLY_TELEMETRY` | Behavior | `false`, or any value other than `true`, `1` or `log`, stops the agent fields in `Ably-Agent` (so does `DO_NOT_TRACK=1`); `log` prints them instead | Not set (fields are sent) |
 | `ABLY_URL` | Host Override | Route Realtime/REST API calls to a URL | SDK default |
 | `ABLY_ENDPOINT` | Host Override | Override Realtime/REST API endpoint (host only) | SDK default |
 
