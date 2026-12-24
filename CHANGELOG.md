@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.2] - 2026-12-24
+
+### Fixed
+
+- `ably logs subscribe` without `--type` now shows every app log event. It used to listen only for five event names that app logs never use, so it printed nothing.
+- When an access token reaches several accounts, commands now act on the account you chose at `ably login`. Before, `apps list`, `apps create` and `stats account` used the token's default account, and `accounts current`, `accounts switch` and `stats account` named it.
+- `ably integrations update` works again: it sends the rule type the Control API needs. `ably integrations create` only offers the rule and source types the Control API accepts, sends the queue for AMQP rules, and includes Tisane's required default language.
+- Realtime commands wait for the connection using the SDK's own timeout, instead of a 3-second CLI timer that was too short for distant regions. `--url` and `--endpoint` now show in `--help`.
+
+### Security
+
+- Updated dependencies, including `tar` 8 and `ws` 8.23, and restored the security overrides for transitive dependencies.
+
 ## [2.0.1] - 2026-11-16
 
 ### Fixed
