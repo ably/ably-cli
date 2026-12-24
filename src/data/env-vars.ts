@@ -340,6 +340,30 @@ const ABLY_CLI_NON_INTERACTIVE = new EnvVarEntry(
   ],
 );
 
+const ABLY_TELEMETRY = new EnvVarEntry(
+  "ABLY_TELEMETRY",
+  "Behavioral Control",
+  "Control the agent fields sent in `Ably-Agent`",
+  '`"false"` or `"0"` to turn off, `"log"` to print instead of sending',
+  "Not set (fields are sent)",
+  "`DO_NOT_TRACK=1` or `DO_NOT_TRACK=true` > **`ABLY_TELEMETRY`**",
+  ["all commands"],
+  "Stop the CLI adding the coding agent's name and whether the run is interactive to the `Ably-Agent` header it sends with every request.",
+  new Example([`ABLY_TELEMETRY=log ably apps list`]),
+  [
+    new DetailSection("What is sent", [
+      {
+        kind: "paragraph",
+        text: "By default the CLI adds `agent/<name>` when it runs under a coding agent such as Claude Code, Cursor, Codex or Gemini CLI, and `interactive/true` or `interactive/false`, for example `ably-cli/2.0.1 agent/claude interactive/false`. No prompts, file contents, paths or other environment variable values are sent.",
+      },
+      {
+        kind: "note",
+        text: "With `false` or `0`, or with `DO_NOT_TRACK=1` or `DO_NOT_TRACK=true`, only `ably-cli/<version>` is sent. With `log` the CLI prints the fields it would add to stderr and sends only `ably-cli/<version>`.",
+      },
+    ]),
+  ],
+);
+
 const ABLY_ENDPOINT = new EnvVarEntry(
   "ABLY_ENDPOINT",
   "Host Override",
@@ -597,6 +621,7 @@ export const ENV_VARS_DATA: EnvVarsData = new EnvVarsData(
     ABLY_CLI_DEFAULT_DURATION,
     ABLY_CONNECT_TIMEOUT,
     ABLY_CLI_NON_INTERACTIVE,
+    ABLY_TELEMETRY,
   ],
   {
     authResolutionOrder: AUTH_RESOLUTION_ORDER,

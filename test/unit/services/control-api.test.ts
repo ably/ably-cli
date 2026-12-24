@@ -6,6 +6,7 @@ import {
 } from "../../helpers/control-api-test-helpers.js";
 import { ControlApi } from "../../../src/services/control-api.js";
 import { CommandError } from "../../../src/errors/command-error.js";
+import { getCliVersion } from "../../../src/utils/version.js";
 
 describe("ControlApi", function () {
   const accessToken = "test-access-token";
@@ -26,6 +27,17 @@ describe("ControlApi", function () {
   });
 
   describe("#constructor", function () {
+    it("should send the CLI's Ably-Agent header", async function () {
+      const scope = nock("https://control.ably.test")
+        .matchHeader("Ably-Agent", `ably-cli/${getCliVersion()}`)
+        .get("/v1/me")
+        .reply(200, { account: { id: "test-account-id" } });
+
+      await api.getMe();
+
+      expect(scope.isDone()).toBe(true);
+    });
+
     it("should use provided control host", function () {
       const customApi = new ControlApi({
         accessToken,
