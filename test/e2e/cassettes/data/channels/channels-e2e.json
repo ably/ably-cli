@@ -1,0 +1,1414 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "request",
+      "id": 0,
+      "method": "POST",
+      "path": "/channels/history-test-3d3089dc-a8f9-46f9-bc7d-3cf68794d042/messages",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "name": "test-event",
+          "data": "{\"text\":\"E2E History Test\"}",
+          "id": "dh41EvzlBKgw:0",
+          "action": 0,
+          "encoding": "json",
+          "size": 37
+        }
+      ],
+      "test": "(hooks)"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "channel": "history-test-3d3089dc-a8f9-46f9-bc7d-3cf68794d042",
+        "messageId": "dh41EvzlBKgw",
+        "serials": [
+          "01798046732365-000@1083O_AUQCAQX146948212:000"
+        ]
+      },
+      "test": "(hooks)"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "method": "POST",
+      "path": "/channels/json-history-test-43932b77-c315-40b7-a606-ad63a23cd53b/messages",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "name": "test-event",
+          "data": "{\"text\":\"JSON History Test\"}",
+          "id": "PlcQnol7/5kG:0",
+          "action": 0,
+          "encoding": "json",
+          "size": 38
+        }
+      ],
+      "test": "(hooks)"
+    },
+    {
+      "type": "response",
+      "id": 1,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "channel": "json-history-test-43932b77-c315-40b7-a606-ad63a23cd53b",
+        "messageId": "PlcQnol7/5kG",
+        "serials": [
+          "01798046732505-000@108ZdJafACAOsC22458446:000"
+        ]
+      },
+      "test": "(hooks)"
+    },
+    {
+      "type": "request",
+      "id": 2,
+      "method": "POST",
+      "path": "/channels/list-test-7ffcc456-c82b-4e22-8d4c-1384af2b8d0f/messages",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "name": "test-event",
+          "data": "{\"text\":\"List Test\"}",
+          "id": "EUsfwZhsLvkr:0",
+          "action": 0,
+          "encoding": "json",
+          "size": 30
+        }
+      ],
+      "test": "(hooks)"
+    },
+    {
+      "type": "response",
+      "id": 2,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "channel": "list-test-7ffcc456-c82b-4e22-8d4c-1384af2b8d0f",
+        "messageId": "EUsfwZhsLvkr",
+        "serials": [
+          "01798046732572-000@1088Kf5oQCAOwG72269472:000"
+        ]
+      },
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel E2E Tests > should list channels and verify test channel is included"
+    },
+    {
+      "type": "request",
+      "id": 3,
+      "method": "GET",
+      "path": "/channels?limit=100",
+      "encoding": "text",
+      "body": null,
+      "test": "Channel E2E Tests > should list channels and verify test channel is included"
+    },
+    {
+      "type": "response",
+      "id": 3,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./channels?limit=100&cursor=&format=msgpack&keyPrefix=LWFlqA%3A>; rel=\"current\", <./channels?limit=100&format=msgpack&keyPrefix=LWFlqA%3A>; rel=\"first\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "name": "history-test-3d3089dc-a8f9-46f9-bc7d-3cf68794d042",
+          "channelId": "history-test-3d3089dc-a8f9-46f9-bc7d-3cf68794d042",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "list-test-7ffcc456-c82b-4e22-8d4c-1384af2b8d0f",
+          "channelId": "list-test-7ffcc456-c82b-4e22-8d4c-1384af2b8d0f",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-f441882a-83db-4e60-95aa-3b62c6a30609::$space",
+          "channelId": "space-test-f441882a-83db-4e60-95aa-3b62c6a30609::$space",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-05711e7b-3b12-45a6-a552-6c251d59c201::$space",
+          "channelId": "space-test-05711e7b-3b12-45a6-a552-6c251d59c201::$space",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-f3fe17b8-5d07-4b68-969c-364ac256aee0::$cursors",
+          "channelId": "space-test-f3fe17b8-5d07-4b68-969c-364ac256aee0::$cursors",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-f441882a-83db-4e60-95aa-3b62c6a30609::$cursors",
+          "channelId": "space-test-f441882a-83db-4e60-95aa-3b62c6a30609::$cursors",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "json-history-test-43932b77-c315-40b7-a606-ad63a23cd53b",
+          "channelId": "json-history-test-43932b77-c315-40b7-a606-ad63a23cd53b",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-05711e7b-3b12-45a6-a552-6c251d59c201::$cursors",
+          "channelId": "space-test-05711e7b-3b12-45a6-a552-6c251d59c201::$cursors",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-f3fe17b8-5d07-4b68-969c-364ac256aee0::$space",
+          "channelId": "space-test-f3fe17b8-5d07-4b68-969c-364ac256aee0::$space",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        }
+      ],
+      "test": "Channel E2E Tests > should list channels and verify test channel is included"
+    },
+    {
+      "type": "request",
+      "id": 4,
+      "method": "GET",
+      "path": "/channels",
+      "encoding": "text",
+      "body": null,
+      "test": "Channel E2E Tests > should list channels and verify test channel is included"
+    },
+    {
+      "type": "response",
+      "id": 4,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./channels?limit=100&cursor=&format=msgpack&keyPrefix=LWFlqA%3A>; rel=\"current\", <./channels?limit=100&format=msgpack&keyPrefix=LWFlqA%3A>; rel=\"first\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "name": "history-test-3d3089dc-a8f9-46f9-bc7d-3cf68794d042",
+          "channelId": "history-test-3d3089dc-a8f9-46f9-bc7d-3cf68794d042",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "list-test-7ffcc456-c82b-4e22-8d4c-1384af2b8d0f",
+          "channelId": "list-test-7ffcc456-c82b-4e22-8d4c-1384af2b8d0f",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-f441882a-83db-4e60-95aa-3b62c6a30609::$space",
+          "channelId": "space-test-f441882a-83db-4e60-95aa-3b62c6a30609::$space",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-05711e7b-3b12-45a6-a552-6c251d59c201::$space",
+          "channelId": "space-test-05711e7b-3b12-45a6-a552-6c251d59c201::$space",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-f3fe17b8-5d07-4b68-969c-364ac256aee0::$cursors",
+          "channelId": "space-test-f3fe17b8-5d07-4b68-969c-364ac256aee0::$cursors",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-f441882a-83db-4e60-95aa-3b62c6a30609::$cursors",
+          "channelId": "space-test-f441882a-83db-4e60-95aa-3b62c6a30609::$cursors",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "json-history-test-43932b77-c315-40b7-a606-ad63a23cd53b",
+          "channelId": "json-history-test-43932b77-c315-40b7-a606-ad63a23cd53b",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-05711e7b-3b12-45a6-a552-6c251d59c201::$cursors",
+          "channelId": "space-test-05711e7b-3b12-45a6-a552-6c251d59c201::$cursors",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-f3fe17b8-5d07-4b68-969c-364ac256aee0::$space",
+          "channelId": "space-test-f3fe17b8-5d07-4b68-969c-364ac256aee0::$space",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        }
+      ],
+      "test": "Channel E2E Tests > should list channels and verify test channel is included"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel E2E Tests > should list channels in JSON format and verify test channel is included"
+    },
+    {
+      "type": "request",
+      "id": 5,
+      "method": "GET",
+      "path": "/channels?limit=100",
+      "encoding": "text",
+      "body": null,
+      "test": "Channel E2E Tests > should list channels in JSON format and verify test channel is included"
+    },
+    {
+      "type": "response",
+      "id": 5,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./channels?limit=100&cursor=&format=msgpack&keyPrefix=LWFlqA%3A>; rel=\"current\", <./channels?limit=100&format=msgpack&keyPrefix=LWFlqA%3A>; rel=\"first\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "name": "history-test-3d3089dc-a8f9-46f9-bc7d-3cf68794d042",
+          "channelId": "history-test-3d3089dc-a8f9-46f9-bc7d-3cf68794d042",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "list-test-7ffcc456-c82b-4e22-8d4c-1384af2b8d0f",
+          "channelId": "list-test-7ffcc456-c82b-4e22-8d4c-1384af2b8d0f",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-f441882a-83db-4e60-95aa-3b62c6a30609::$space",
+          "channelId": "space-test-f441882a-83db-4e60-95aa-3b62c6a30609::$space",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-05711e7b-3b12-45a6-a552-6c251d59c201::$space",
+          "channelId": "space-test-05711e7b-3b12-45a6-a552-6c251d59c201::$space",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-f3fe17b8-5d07-4b68-969c-364ac256aee0::$cursors",
+          "channelId": "space-test-f3fe17b8-5d07-4b68-969c-364ac256aee0::$cursors",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-f441882a-83db-4e60-95aa-3b62c6a30609::$cursors",
+          "channelId": "space-test-f441882a-83db-4e60-95aa-3b62c6a30609::$cursors",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "json-history-test-43932b77-c315-40b7-a606-ad63a23cd53b",
+          "channelId": "json-history-test-43932b77-c315-40b7-a606-ad63a23cd53b",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-05711e7b-3b12-45a6-a552-6c251d59c201::$cursors",
+          "channelId": "space-test-05711e7b-3b12-45a6-a552-6c251d59c201::$cursors",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-f3fe17b8-5d07-4b68-969c-364ac256aee0::$space",
+          "channelId": "space-test-f3fe17b8-5d07-4b68-969c-364ac256aee0::$space",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        }
+      ],
+      "test": "Channel E2E Tests > should list channels in JSON format and verify test channel is included"
+    },
+    {
+      "type": "request",
+      "id": 6,
+      "method": "GET",
+      "path": "/channels",
+      "encoding": "text",
+      "body": null,
+      "test": "Channel E2E Tests > should list channels in JSON format and verify test channel is included"
+    },
+    {
+      "type": "response",
+      "id": 6,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./channels?limit=100&cursor=&format=msgpack&keyPrefix=LWFlqA%3A>; rel=\"current\", <./channels?limit=100&format=msgpack&keyPrefix=LWFlqA%3A>; rel=\"first\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "name": "history-test-3d3089dc-a8f9-46f9-bc7d-3cf68794d042",
+          "channelId": "history-test-3d3089dc-a8f9-46f9-bc7d-3cf68794d042",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "list-test-7ffcc456-c82b-4e22-8d4c-1384af2b8d0f",
+          "channelId": "list-test-7ffcc456-c82b-4e22-8d4c-1384af2b8d0f",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-f441882a-83db-4e60-95aa-3b62c6a30609::$space",
+          "channelId": "space-test-f441882a-83db-4e60-95aa-3b62c6a30609::$space",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-05711e7b-3b12-45a6-a552-6c251d59c201::$space",
+          "channelId": "space-test-05711e7b-3b12-45a6-a552-6c251d59c201::$space",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-f3fe17b8-5d07-4b68-969c-364ac256aee0::$cursors",
+          "channelId": "space-test-f3fe17b8-5d07-4b68-969c-364ac256aee0::$cursors",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-f441882a-83db-4e60-95aa-3b62c6a30609::$cursors",
+          "channelId": "space-test-f441882a-83db-4e60-95aa-3b62c6a30609::$cursors",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "json-history-test-43932b77-c315-40b7-a606-ad63a23cd53b",
+          "channelId": "json-history-test-43932b77-c315-40b7-a606-ad63a23cd53b",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-05711e7b-3b12-45a6-a552-6c251d59c201::$cursors",
+          "channelId": "space-test-05711e7b-3b12-45a6-a552-6c251d59c201::$cursors",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-f3fe17b8-5d07-4b68-969c-364ac256aee0::$space",
+          "channelId": "space-test-f3fe17b8-5d07-4b68-969c-364ac256aee0::$space",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        }
+      ],
+      "test": "Channel E2E Tests > should list channels in JSON format and verify test channel is included"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel E2E Tests > should publish a message to a channel and verify it was published"
+    },
+    {
+      "type": "request",
+      "id": 7,
+      "method": "POST",
+      "path": "/channels/cli-test-bb32edd3-4eca-46ec-85e3-890adcc3666b/messages",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "data": "E2E Test Message",
+          "id": "sc8ojjhFynqQ:0",
+          "action": 0,
+          "size": 16
+        }
+      ],
+      "test": "Channel E2E Tests > should publish a message to a channel and verify it was published"
+    },
+    {
+      "type": "response",
+      "id": 7,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "channel": "cli-test-bb32edd3-4eca-46ec-85e3-890adcc3666b",
+        "messageId": "sc8ojjhFynqQ",
+        "serials": [
+          "01798046737719-000@108yZ5gCgCAOpA26130210:000"
+        ]
+      },
+      "test": "Channel E2E Tests > should publish a message to a channel and verify it was published"
+    },
+    {
+      "type": "request",
+      "id": 8,
+      "method": "GET",
+      "path": "/channels/cli-test-bb32edd3-4eca-46ec-85e3-890adcc3666b/messages?direction=backwards&limit=50",
+      "encoding": "text",
+      "body": null,
+      "test": "Channel E2E Tests > should publish a message to a channel and verify it was published"
+    },
+    {
+      "type": "response",
+      "id": 8,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?start=1797960340&end=1798046740824&limit=50&direction=backwards&cont=true&format=msgpack&firstEnd=1798046740824&fromDate=1798046740824&mode=all>; rel=\"first\", <./messages?start=1797960340&end=1798046740824&limit=50&direction=backwards&cont=true&format=msgpack&firstEnd=1798046740824&fromDate=1798046740824&mode=all>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "sc8ojjhFynqQ:0",
+          "clientId": "cli-e2e-default",
+          "timestamp": 1798046737719,
+          "data": "E2E Test Message",
+          "action": 0,
+          "serial": "01798046737719-000@108yZ5gCgCAOpA26130210:000"
+        }
+      ],
+      "test": "Channel E2E Tests > should publish a message to a channel and verify it was published"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel E2E Tests > should retrieve message history and verify contents"
+    },
+    {
+      "type": "request",
+      "id": 9,
+      "method": "GET",
+      "path": "/channels/history-test-3d3089dc-a8f9-46f9-bc7d-3cf68794d042/messages?direction=backwards&limit=50",
+      "encoding": "text",
+      "body": null,
+      "test": "Channel E2E Tests > should retrieve message history and verify contents"
+    },
+    {
+      "type": "response",
+      "id": 9,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?start=1797960342&end=1798046742095&limit=50&direction=backwards&cont=true&format=msgpack&firstEnd=1798046742095&fromDate=1798046742095&mode=all>; rel=\"first\", <./messages?start=1797960342&end=1798046742095&limit=50&direction=backwards&cont=true&format=msgpack&firstEnd=1798046742095&fromDate=1798046742095&mode=all>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "dh41EvzlBKgw:0",
+          "clientId": "cli-e2e-test-0",
+          "timestamp": 1798046732365,
+          "encoding": "json",
+          "data": "{\"text\":\"E2E History Test\"}",
+          "action": 0,
+          "serial": "01798046732365-000@1083O_AUQCAQX146948212:000",
+          "name": "test-event"
+        }
+      ],
+      "test": "Channel E2E Tests > should retrieve message history and verify contents"
+    },
+    {
+      "type": "request",
+      "id": 10,
+      "method": "GET",
+      "path": "/channels/history-test-3d3089dc-a8f9-46f9-bc7d-3cf68794d042/messages",
+      "encoding": "text",
+      "body": null,
+      "test": "Channel E2E Tests > should retrieve message history and verify contents"
+    },
+    {
+      "type": "response",
+      "id": 10,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?start=1797960342&end=1798046742214&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046742214&fromDate=1798046742214&mode=all>; rel=\"first\", <./messages?start=1797960342&end=1798046742214&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046742214&fromDate=1798046742214&mode=all>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "dh41EvzlBKgw:0",
+          "clientId": "cli-e2e-test-0",
+          "timestamp": 1798046732365,
+          "encoding": "json",
+          "data": "{\"text\":\"E2E History Test\"}",
+          "action": 0,
+          "serial": "01798046732365-000@1083O_AUQCAQX146948212:000",
+          "name": "test-event"
+        }
+      ],
+      "test": "Channel E2E Tests > should retrieve message history and verify contents"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel E2E Tests > should retrieve message history in JSON format and verify contents"
+    },
+    {
+      "type": "request",
+      "id": 11,
+      "method": "GET",
+      "path": "/channels/json-history-test-43932b77-c315-40b7-a606-ad63a23cd53b/messages?direction=backwards&limit=50",
+      "encoding": "text",
+      "body": null,
+      "test": "Channel E2E Tests > should retrieve message history in JSON format and verify contents"
+    },
+    {
+      "type": "response",
+      "id": 11,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?start=1797960343&end=1798046743463&limit=50&direction=backwards&cont=true&format=msgpack&firstEnd=1798046743463&fromDate=1798046743463&mode=all>; rel=\"first\", <./messages?start=1797960343&end=1798046743463&limit=50&direction=backwards&cont=true&format=msgpack&firstEnd=1798046743463&fromDate=1798046743463&mode=all>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "PlcQnol7/5kG:0",
+          "clientId": "cli-e2e-test-1",
+          "timestamp": 1798046732505,
+          "encoding": "json",
+          "data": "{\"text\":\"JSON History Test\"}",
+          "action": 0,
+          "serial": "01798046732505-000@108ZdJafACAOsC22458446:000",
+          "name": "test-event"
+        }
+      ],
+      "test": "Channel E2E Tests > should retrieve message history in JSON format and verify contents"
+    },
+    {
+      "type": "request",
+      "id": 12,
+      "method": "GET",
+      "path": "/channels/json-history-test-43932b77-c315-40b7-a606-ad63a23cd53b/messages",
+      "encoding": "text",
+      "body": null,
+      "test": "Channel E2E Tests > should retrieve message history in JSON format and verify contents"
+    },
+    {
+      "type": "response",
+      "id": 12,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?start=1797960343&end=1798046743556&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046743556&fromDate=1798046743556&mode=all>; rel=\"first\", <./messages?start=1797960343&end=1798046743556&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046743556&fromDate=1798046743556&mode=all>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "PlcQnol7/5kG:0",
+          "clientId": "cli-e2e-test-1",
+          "timestamp": 1798046732505,
+          "encoding": "json",
+          "data": "{\"text\":\"JSON History Test\"}",
+          "action": 0,
+          "serial": "01798046732505-000@108ZdJafACAOsC22458446:000",
+          "name": "test-event"
+        }
+      ],
+      "test": "Channel E2E Tests > should retrieve message history in JSON format and verify contents"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel E2E Tests > should batch publish messages and verify they were published"
+    },
+    {
+      "type": "request",
+      "id": 13,
+      "method": "POST",
+      "path": "/messages",
+      "encoding": "msgpack",
+      "body": {
+        "channels": [
+          "batch-test-15d5821a-d9a5-4ad7-aa00-dc836cfbe86c"
+        ],
+        "messages": {
+          "data": "Batch Message 1"
+        }
+      },
+      "test": "Channel E2E Tests > should batch publish messages and verify they were published"
+    },
+    {
+      "type": "response",
+      "id": 13,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "channel": "batch-test-15d5821a-d9a5-4ad7-aa00-dc836cfbe86c",
+          "messageId": "A1Ac70pAJB:0"
+        }
+      ],
+      "test": "Channel E2E Tests > should batch publish messages and verify they were published"
+    },
+    {
+      "type": "request",
+      "id": 14,
+      "method": "GET",
+      "path": "/channels/batch-test-15d5821a-d9a5-4ad7-aa00-dc836cfbe86c/messages?direction=backwards&limit=50",
+      "encoding": "text",
+      "body": null,
+      "test": "Channel E2E Tests > should batch publish messages and verify they were published"
+    },
+    {
+      "type": "response",
+      "id": 14,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?start=1797960348&end=1798046748736&limit=50&direction=backwards&cont=true&format=msgpack&firstEnd=1798046748736&fromDate=1798046748736&mode=all>; rel=\"first\", <./messages?start=1797960348&end=1798046748736&limit=50&direction=backwards&cont=true&format=msgpack&firstEnd=1798046748736&fromDate=1798046748736&mode=all>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "A1Ac70pAJB:0:0",
+          "clientId": "cli-e2e-default",
+          "timestamp": 1798046745031,
+          "data": "Batch Message 1",
+          "action": 0,
+          "serial": "01798046745031-000@1087fy4jACAR6X53801421:000"
+        }
+      ],
+      "test": "Channel E2E Tests > should batch publish messages and verify they were published"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel E2E Tests > should publish multiple messages with count parameter and verify they were published"
+    },
+    {
+      "type": "open",
+      "conn": 0,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "cli-e2e-default",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Channel E2E Tests > should publish multiple messages with count parameter and verify they were published"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "rjqkii7QIy",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default",
+          "connectionKey": "108uOaNQwVplsj!rjqkii7QIyAWbdT4QabnZr-1595da",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.f64f.eu-west-1-A.i-0c75cfcf077bda465.108uOaNQwVplsj",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Channel E2E Tests > should publish multiple messages with count parameter and verify they were published"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "count-test-389362ca-ce50-4d5e-beb8-d6ca9b4b8b26",
+        "messages": [
+          {
+            "data": "Message number 1",
+            "action": 0,
+            "size": 16
+          }
+        ],
+        "msgSerial": 0
+      },
+      "test": "Channel E2E Tests > should publish multiple messages with count parameter and verify they were published"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 0,
+        "res": [
+          {
+            "serials": [
+              "01798046750151-000@108AsTy0gCAOtp67527796:000"
+            ]
+          }
+        ]
+      },
+      "test": "Channel E2E Tests > should publish multiple messages with count parameter and verify they were published"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "count-test-389362ca-ce50-4d5e-beb8-d6ca9b4b8b26",
+        "messages": [
+          {
+            "data": "Message number 2",
+            "action": 0,
+            "size": 16
+          }
+        ],
+        "msgSerial": 1
+      },
+      "test": "Channel E2E Tests > should publish multiple messages with count parameter and verify they were published"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 1,
+        "res": [
+          {
+            "serials": [
+              "01798046750234-000@108AsTy0gCAOtp67527796:000"
+            ]
+          }
+        ]
+      },
+      "test": "Channel E2E Tests > should publish multiple messages with count parameter and verify they were published"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "count-test-389362ca-ce50-4d5e-beb8-d6ca9b4b8b26",
+        "messages": [
+          {
+            "data": "Message number 3",
+            "action": 0,
+            "size": 16
+          }
+        ],
+        "msgSerial": 2
+      },
+      "test": "Channel E2E Tests > should publish multiple messages with count parameter and verify they were published"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 2,
+        "res": [
+          {
+            "serials": [
+              "01798046750732-000@108AsTy0gCAOtp67527796:000"
+            ]
+          }
+        ]
+      },
+      "test": "Channel E2E Tests > should publish multiple messages with count parameter and verify they were published"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Channel E2E Tests > should publish multiple messages with count parameter and verify they were published"
+    },
+    {
+      "type": "close",
+      "conn": 0,
+      "by": "client",
+      "code": 1005,
+      "test": "Channel E2E Tests > should publish multiple messages with count parameter and verify they were published"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 8
+      },
+      "test": "Channel E2E Tests > should publish multiple messages with count parameter and verify they were published"
+    },
+    {
+      "type": "request",
+      "id": 15,
+      "method": "GET",
+      "path": "/channels/count-test-389362ca-ce50-4d5e-beb8-d6ca9b4b8b26/messages?direction=backwards&limit=50",
+      "encoding": "text",
+      "body": null,
+      "test": "Channel E2E Tests > should publish multiple messages with count parameter and verify they were published"
+    },
+    {
+      "type": "response",
+      "id": 15,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?start=1797960354&end=1798046754492&limit=50&direction=backwards&cont=true&format=msgpack&firstEnd=1798046754492&fromDate=1798046754492&mode=all>; rel=\"first\", <./messages?start=1797960354&end=1798046754492&limit=50&direction=backwards&cont=true&format=msgpack&firstEnd=1798046754492&fromDate=1798046754492&mode=all>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "rjqkii7QIy:2:0",
+          "clientId": "cli-e2e-default",
+          "connectionId": "rjqkii7QIy",
+          "timestamp": 1798046750732,
+          "data": "Message number 3",
+          "action": 0,
+          "serial": "01798046750732-000@108AsTy0gCAOtp67527796:000"
+        },
+        {
+          "id": "rjqkii7QIy:1:0",
+          "clientId": "cli-e2e-default",
+          "connectionId": "rjqkii7QIy",
+          "timestamp": 1798046750234,
+          "data": "Message number 2",
+          "action": 0,
+          "serial": "01798046750234-000@108AsTy0gCAOtp67527796:000"
+        },
+        {
+          "id": "rjqkii7QIy:0:0",
+          "clientId": "cli-e2e-default",
+          "connectionId": "rjqkii7QIy",
+          "timestamp": 1798046750151,
+          "data": "Message number 1",
+          "action": 0,
+          "serial": "01798046750151-000@108AsTy0gCAOtp67527796:000"
+        }
+      ],
+      "test": "Channel E2E Tests > should publish multiple messages with count parameter and verify they were published"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

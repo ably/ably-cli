@@ -1,0 +1,598 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "request",
+      "id": 0,
+      "method": "POST",
+      "path": "/channels/e2e-mutable%3Amsg-ops-dd23f287/messages",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "data": "test-msg",
+          "id": "MZCplVcHlbLC:0",
+          "action": 0,
+          "size": 8
+        }
+      ],
+      "test": "(hooks)"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "channel": "e2e-mutable:msg-ops-dd23f287",
+        "messageId": "MZCplVcHlbLC",
+        "serials": [
+          "01798046900011-000@108ZdJafACAOsC14944585:000"
+        ]
+      },
+      "test": "(hooks)"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "method": "GET",
+      "path": "/channels/e2e-mutable%3Amsg-ops-dd23f287/messages?direction=backwards&limit=1",
+      "encoding": "text",
+      "body": null,
+      "test": "(hooks)"
+    },
+    {
+      "type": "response",
+      "id": 1,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?direction=backwards&limit=1>; rel=\"first\", <./messages?direction=backwards&limit=1>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "MZCplVcHlbLC:0",
+          "timestamp": 1798046900011,
+          "clientId": "cli-e2e-default",
+          "action": 0,
+          "serial": "01798046900011-000@108ZdJafACAOsC14944585:000",
+          "data": "test-msg"
+        }
+      ],
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel Message Operations E2E Tests > should update a message via channels update"
+    },
+    {
+      "type": "request",
+      "id": 2,
+      "method": "PATCH",
+      "path": "/channels/e2e-mutable%3Amsg-ops-dd23f287/messages/01798046900011-000%40108ZdJafACAOsC14944585%3A000",
+      "encoding": "msgpack",
+      "body": {
+        "serial": "01798046900011-000@108ZdJafACAOsC14944585:000",
+        "data": "updated-text",
+        "action": 1
+      },
+      "test": "Channel Message Operations E2E Tests > should update a message via channels update"
+    },
+    {
+      "type": "response",
+      "id": 2,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "versionSerial": "01798046901075-000@108ZdJafACAOsC14944585:000"
+      },
+      "test": "Channel Message Operations E2E Tests > should update a message via channels update"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel Message Operations E2E Tests > should append to a message via channels append"
+    },
+    {
+      "type": "request",
+      "id": 3,
+      "method": "PATCH",
+      "path": "/channels/e2e-mutable%3Amsg-ops-dd23f287/messages/01798046900011-000%40108ZdJafACAOsC14944585%3A000",
+      "encoding": "msgpack",
+      "body": {
+        "serial": "01798046900011-000@108ZdJafACAOsC14944585:000",
+        "data": "appended-text",
+        "action": 5
+      },
+      "test": "Channel Message Operations E2E Tests > should append to a message via channels append"
+    },
+    {
+      "type": "response",
+      "id": 3,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "versionSerial": "01798046901597-000@108ZdJafACAOsC14944585:000"
+      },
+      "test": "Channel Message Operations E2E Tests > should append to a message via channels append"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel Message Operations E2E Tests > should retrieve a message via channels get-message"
+    },
+    {
+      "type": "request",
+      "id": 4,
+      "method": "POST",
+      "path": "/channels/e2e-mutable%3Amsg-get-8d464c6c/messages",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "data": "fresh-message",
+          "id": "b9C6uiRoGPFQ:0",
+          "action": 0,
+          "size": 13
+        }
+      ],
+      "test": "Channel Message Operations E2E Tests > should retrieve a message via channels get-message"
+    },
+    {
+      "type": "response",
+      "id": 4,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "channel": "e2e-mutable:msg-get-8d464c6c",
+        "messageId": "b9C6uiRoGPFQ",
+        "serials": [
+          "01798046902401-000@1086lpw8gCAQiR75129874:000"
+        ]
+      },
+      "test": "Channel Message Operations E2E Tests > should retrieve a message via channels get-message"
+    },
+    {
+      "type": "request",
+      "id": 5,
+      "method": "GET",
+      "path": "/channels/e2e-mutable%3Amsg-get-8d464c6c/messages?direction=backwards&limit=1",
+      "encoding": "text",
+      "body": null,
+      "test": "Channel Message Operations E2E Tests > should retrieve a message via channels get-message"
+    },
+    {
+      "type": "response",
+      "id": 5,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?direction=backwards&limit=1>; rel=\"first\", <./messages?direction=backwards&limit=1>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "b9C6uiRoGPFQ:0",
+          "timestamp": 1798046902401,
+          "clientId": "cli-e2e-default",
+          "action": 0,
+          "serial": "01798046902401-000@1086lpw8gCAQiR75129874:000",
+          "data": "fresh-message"
+        }
+      ],
+      "test": "Channel Message Operations E2E Tests > should retrieve a message via channels get-message"
+    },
+    {
+      "type": "request",
+      "id": 6,
+      "method": "GET",
+      "path": "/channels/e2e-mutable%3Amsg-get-8d464c6c/messages/01798046902401-000%401086lpw8gCAQiR75129874%3A000",
+      "encoding": "text",
+      "body": null,
+      "test": "Channel Message Operations E2E Tests > should retrieve a message via channels get-message"
+    },
+    {
+      "type": "response",
+      "id": 6,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "id": "b9C6uiRoGPFQ:0",
+        "timestamp": 1798046902401,
+        "clientId": "cli-e2e-default",
+        "action": 0,
+        "serial": "01798046902401-000@1086lpw8gCAQiR75129874:000",
+        "data": "fresh-message"
+      },
+      "test": "Channel Message Operations E2E Tests > should retrieve a message via channels get-message"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel Message Operations E2E Tests > should return the latest version after an update via channels get-message"
+    },
+    {
+      "type": "request",
+      "id": 7,
+      "method": "POST",
+      "path": "/channels/e2e-mutable%3Amsg-get-after-update-12895920/messages",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "data": "original",
+          "id": "XJfSGEKub3W7:0",
+          "action": 0,
+          "size": 8
+        }
+      ],
+      "test": "Channel Message Operations E2E Tests > should return the latest version after an update via channels get-message"
+    },
+    {
+      "type": "response",
+      "id": 7,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "channel": "e2e-mutable:msg-get-after-update-12895920",
+        "messageId": "XJfSGEKub3W7",
+        "serials": [
+          "01798046904216-000@108uQSFTgCAR6a61474668:000"
+        ]
+      },
+      "test": "Channel Message Operations E2E Tests > should return the latest version after an update via channels get-message"
+    },
+    {
+      "type": "request",
+      "id": 8,
+      "method": "GET",
+      "path": "/channels/e2e-mutable%3Amsg-get-after-update-12895920/messages?direction=backwards&limit=1",
+      "encoding": "text",
+      "body": null,
+      "test": "Channel Message Operations E2E Tests > should return the latest version after an update via channels get-message"
+    },
+    {
+      "type": "response",
+      "id": 8,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?direction=backwards&limit=1>; rel=\"first\", <./messages?direction=backwards&limit=1>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "XJfSGEKub3W7:0",
+          "timestamp": 1798046904216,
+          "clientId": "cli-e2e-default",
+          "action": 0,
+          "serial": "01798046904216-000@108uQSFTgCAR6a61474668:000",
+          "data": "original"
+        }
+      ],
+      "test": "Channel Message Operations E2E Tests > should return the latest version after an update via channels get-message"
+    },
+    {
+      "type": "request",
+      "id": 9,
+      "method": "PATCH",
+      "path": "/channels/e2e-mutable%3Amsg-get-after-update-12895920/messages/01798046904216-000%40108uQSFTgCAR6a61474668%3A000",
+      "encoding": "msgpack",
+      "body": {
+        "serial": "01798046904216-000@108uQSFTgCAR6a61474668:000",
+        "data": "edited-text",
+        "action": 1
+      },
+      "test": "Channel Message Operations E2E Tests > should return the latest version after an update via channels get-message"
+    },
+    {
+      "type": "response",
+      "id": 9,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "versionSerial": "01798046905175-000@108uQSFTgCAR6a61474668:000"
+      },
+      "test": "Channel Message Operations E2E Tests > should return the latest version after an update via channels get-message"
+    },
+    {
+      "type": "request",
+      "id": 10,
+      "method": "GET",
+      "path": "/channels/e2e-mutable%3Amsg-get-after-update-12895920/messages/01798046904216-000%40108uQSFTgCAR6a61474668%3A000",
+      "encoding": "text",
+      "body": null,
+      "test": "Channel Message Operations E2E Tests > should return the latest version after an update via channels get-message"
+    },
+    {
+      "type": "response",
+      "id": 10,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "id": "oJEPM36f-B:0:0",
+        "timestamp": 1798046904216,
+        "clientId": "cli-e2e-default",
+        "action": 1,
+        "serial": "01798046904216-000@108uQSFTgCAR6a61474668:000",
+        "version": {
+          "serial": "01798046905175-000@108uQSFTgCAR6a61474668:000",
+          "timestamp": 1798046905175,
+          "clientId": "cli-e2e-default"
+        },
+        "data": "edited-text"
+      },
+      "test": "Channel Message Operations E2E Tests > should return the latest version after an update via channels get-message"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel Message Operations E2E Tests > should render human-readable output without --json"
+    },
+    {
+      "type": "request",
+      "id": 11,
+      "method": "POST",
+      "path": "/channels/e2e-mutable%3Amsg-get-human-8ca9dc97/messages",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "data": "human-text",
+          "id": "gzeLtx9gOy9n:0",
+          "action": 0,
+          "size": 10
+        }
+      ],
+      "test": "Channel Message Operations E2E Tests > should render human-readable output without --json"
+    },
+    {
+      "type": "response",
+      "id": 11,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "channel": "e2e-mutable:msg-get-human-8ca9dc97",
+        "messageId": "gzeLtx9gOy9n",
+        "serials": [
+          "01798046906404-000@108FNo8LACAOp111906313:000"
+        ]
+      },
+      "test": "Channel Message Operations E2E Tests > should render human-readable output without --json"
+    },
+    {
+      "type": "request",
+      "id": 12,
+      "method": "GET",
+      "path": "/channels/e2e-mutable%3Amsg-get-human-8ca9dc97/messages?direction=backwards&limit=1",
+      "encoding": "text",
+      "body": null,
+      "test": "Channel Message Operations E2E Tests > should render human-readable output without --json"
+    },
+    {
+      "type": "response",
+      "id": 12,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?direction=backwards&limit=1>; rel=\"first\", <./messages?direction=backwards&limit=1>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "gzeLtx9gOy9n:0",
+          "timestamp": 1798046906404,
+          "clientId": "cli-e2e-default",
+          "action": 0,
+          "serial": "01798046906404-000@108FNo8LACAOp111906313:000",
+          "data": "human-text"
+        }
+      ],
+      "test": "Channel Message Operations E2E Tests > should render human-readable output without --json"
+    },
+    {
+      "type": "request",
+      "id": 13,
+      "method": "GET",
+      "path": "/channels/e2e-mutable%3Amsg-get-human-8ca9dc97/messages/01798046906404-000%40108FNo8LACAOp111906313%3A000",
+      "encoding": "text",
+      "body": null,
+      "test": "Channel Message Operations E2E Tests > should render human-readable output without --json"
+    },
+    {
+      "type": "response",
+      "id": 13,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "id": "gzeLtx9gOy9n:0",
+        "timestamp": 1798046906404,
+        "clientId": "cli-e2e-default",
+        "action": 0,
+        "serial": "01798046906404-000@108FNo8LACAOp111906313:000",
+        "data": "human-text"
+      },
+      "test": "Channel Message Operations E2E Tests > should render human-readable output without --json"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel Message Operations E2E Tests > should fail with a non-zero exit code for an unknown serial"
+    },
+    {
+      "type": "request",
+      "id": 14,
+      "method": "GET",
+      "path": "/channels/e2e-mutable%3Amsg-ops-dd23f287/messages/0000000000-000%40deadbeef%3A000",
+      "encoding": "text",
+      "body": null,
+      "test": "Channel Message Operations E2E Tests > should fail with a non-zero exit code for an unknown serial"
+    },
+    {
+      "type": "response",
+      "id": 14,
+      "status": 400,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "x-ably-errorcode": "40003",
+        "x-ably-errormessage": "Invalid message serial: invalid Timeserial \"0000000000-000@deadbeef:000\", missing - character"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "error": {
+          "message": "Invalid message serial: invalid Timeserial \"0000000000-000@deadbeef:000\", missing - character",
+          "href": "https://help.ably.io/error/40003",
+          "code": 40003,
+          "statusCode": 400
+        }
+      },
+      "test": "Channel Message Operations E2E Tests > should fail with a non-zero exit code for an unknown serial"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel Message Operations E2E Tests > should delete a message via channels delete"
+    },
+    {
+      "type": "request",
+      "id": 15,
+      "method": "POST",
+      "path": "/channels/e2e-mutable%3Amsg-delete-66debd17/messages",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "data": "to-delete",
+          "id": "qXShhiO+HP/H:0",
+          "action": 0,
+          "size": 9
+        }
+      ],
+      "test": "Channel Message Operations E2E Tests > should delete a message via channels delete"
+    },
+    {
+      "type": "response",
+      "id": 15,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "channel": "e2e-mutable:msg-delete-66debd17",
+        "messageId": "qXShhiO+HP/H",
+        "serials": [
+          "01798046908500-000@108sbiJLACAQLs50081587:000"
+        ]
+      },
+      "test": "Channel Message Operations E2E Tests > should delete a message via channels delete"
+    },
+    {
+      "type": "request",
+      "id": 16,
+      "method": "GET",
+      "path": "/channels/e2e-mutable%3Amsg-delete-66debd17/messages?direction=backwards&limit=1",
+      "encoding": "text",
+      "body": null,
+      "test": "Channel Message Operations E2E Tests > should delete a message via channels delete"
+    },
+    {
+      "type": "response",
+      "id": 16,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?direction=backwards&limit=1>; rel=\"first\", <./messages?direction=backwards&limit=1>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "qXShhiO+HP/H:0",
+          "timestamp": 1798046908500,
+          "clientId": "cli-e2e-default",
+          "action": 0,
+          "serial": "01798046908500-000@108sbiJLACAQLs50081587:000",
+          "data": "to-delete"
+        }
+      ],
+      "test": "Channel Message Operations E2E Tests > should delete a message via channels delete"
+    },
+    {
+      "type": "request",
+      "id": 17,
+      "method": "PATCH",
+      "path": "/channels/e2e-mutable%3Amsg-delete-66debd17/messages/01798046908500-000%40108sbiJLACAQLs50081587%3A000",
+      "encoding": "msgpack",
+      "body": {
+        "serial": "01798046908500-000@108sbiJLACAQLs50081587:000",
+        "action": 2
+      },
+      "test": "Channel Message Operations E2E Tests > should delete a message via channels delete"
+    },
+    {
+      "type": "response",
+      "id": 17,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "versionSerial": "01798046909469-000@108sbiJLACAQLs50081587:000"
+      },
+      "test": "Channel Message Operations E2E Tests > should delete a message via channels delete"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

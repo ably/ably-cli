@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Rooms Messages Subscribe E2E Tests > rooms messages subscribe > should subscribe to room messages and receive a sent message"
+    },
+    {
+      "type": "open",
+      "conn": 0,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "subscriber-0",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Rooms Messages Subscribe E2E Tests > rooms messages subscribe > should subscribe to room messages and receive a sent message"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "-jQbDsMh8N",
+        "connectionDetails": {
+          "clientId": "subscriber-0",
+          "connectionKey": "108X4qRLAKJ1E8!-jQbDsMh8NAelQXnZ6G-xO-38de0",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.acad.eu-west-1-A.i-09f1fdb52d3f509d7.108X4qRLAKJ1E8",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Rooms Messages Subscribe E2E Tests > rooms messages subscribe > should subscribe to room messages and receive a sent message"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "room-sub-test-2b9f0e4c-ef38-4f1e-9c14-59f2a9ee1a70::$chat",
+        "params": {
+          "agent": "chat-js/2.0.0"
+        },
+        "flags": 3080192
+      },
+      "test": "Rooms Messages Subscribe E2E Tests > rooms messages subscribe > should subscribe to room messages and receive a sent message"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "room-sub-test-2b9f0e4c-ef38-4f1e-9c14-59f2a9ee1a70::$chat",
+        "channelSerial": "01798047060927-000@108ZoybQgCAQXO10251849",
+        "flags": 3080257
+      },
+      "test": "Rooms Messages Subscribe E2E Tests > rooms messages subscribe > should subscribe to room messages and receive a sent message"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "room-sub-test-2b9f0e4c-ef38-4f1e-9c14-59f2a9ee1a70::$chat",
+        "channelSerial": "b1b04ab7:",
+        "presence": []
+      },
+      "test": "Rooms Messages Subscribe E2E Tests > rooms messages subscribe > should subscribe to room messages and receive a sent message"
+    },
+    {
+      "type": "request",
+      "id": 0,
+      "method": "POST",
+      "path": "/chat/v4/rooms/room-sub-test-2b9f0e4c-ef38-4f1e-9c14-59f2a9ee1a70/messages",
+      "encoding": "msgpack",
+      "body": {
+        "text": "subscribe-test-msg"
+      },
+      "test": "Rooms Messages Subscribe E2E Tests > rooms messages subscribe > should subscribe to room messages and receive a sent message"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "59qU2S7IiE:0",
+        "channel": "room-sub-test-2b9f0e4c-ef38-4f1e-9c14-59f2a9ee1a70::$chat",
+        "channelSerial": "01798047061574-000@108ZoybQgCAQXO10251849",
+        "messages": [
+          {
+            "name": "chat.message",
+            "clientId": "sender-0",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798047061574-000@108ZoybQgCAQXO10251849:000",
+            "data": "{\"text\":\"subscribe-test-msg\",\"metadata\":{}}",
+            "extras": {
+              "headers": {}
+            }
+          }
+        ],
+        "timestamp": 1798047061574
+      },
+      "test": "Rooms Messages Subscribe E2E Tests > rooms messages subscribe > should subscribe to room messages and receive a sent message"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "serial": "01798047061574-000@108ZoybQgCAQXO10251849:000",
+        "text": "subscribe-test-msg",
+        "clientId": "sender-0",
+        "action": "message.create",
+        "metadata": {},
+        "headers": {},
+        "version": {
+          "serial": "01798047061574-000@108ZoybQgCAQXO10251849:000",
+          "timestamp": 1798047061574
+        },
+        "timestamp": 1798047061574,
+        "reactions": {}
+      },
+      "test": "Rooms Messages Subscribe E2E Tests > rooms messages subscribe > should subscribe to room messages and receive a sent message"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 12,
+        "channel": "room-sub-test-2b9f0e4c-ef38-4f1e-9c14-59f2a9ee1a70::$chat"
+      },
+      "test": "Rooms Messages Subscribe E2E Tests > rooms messages subscribe > should subscribe to room messages and receive a sent message"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 13,
+        "channel": "room-sub-test-2b9f0e4c-ef38-4f1e-9c14-59f2a9ee1a70::$chat"
+      },
+      "test": "Rooms Messages Subscribe E2E Tests > rooms messages subscribe > should subscribe to room messages and receive a sent message"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Rooms Messages Subscribe E2E Tests > rooms messages subscribe > should subscribe to room messages and receive a sent message"
+    },
+    {
+      "type": "close",
+      "conn": 0,
+      "by": "client",
+      "code": 1005,
+      "test": "Rooms Messages Subscribe E2E Tests > rooms messages subscribe > should subscribe to room messages and receive a sent message"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

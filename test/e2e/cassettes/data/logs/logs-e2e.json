@@ -1,0 +1,1473 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Logs E2E Tests > logs history > should retrieve application log history"
+    },
+    {
+      "type": "request",
+      "id": 0,
+      "method": "GET",
+      "path": "/channels/%5Bmeta%5Dlog/messages?direction=backwards&limit=100",
+      "encoding": "text",
+      "body": null,
+      "test": "Logs E2E Tests > logs history > should retrieve application log history"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?start=1797960591&end=1798046991568&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046991568&fromDate=1798046991568&mode=all>; rel=\"first\", <./messages?start=1797960591&end=1798046991568&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046991568&fromDate=1798046991568&mode=all>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [],
+      "test": "Logs E2E Tests > logs history > should retrieve application log history"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Logs E2E Tests > logs subscribe > should subscribe to live application logs"
+    },
+    {
+      "type": "open",
+      "conn": 0,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "cli-e2e-default",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Logs E2E Tests > logs subscribe > should subscribe to live application logs"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "e8st2SpO3T",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default",
+          "connectionKey": "108pGvy0gkLvuc!e8st2SpO3TAYqtcj1_9ABm-15cbd8",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.7a1b.eu-west-1-A.i-097d86db3a202c964.108pGvy0gkLvuc",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Logs E2E Tests > logs subscribe > should subscribe to live application logs"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "[meta]log",
+        "params": {
+          "rewind": "1"
+        }
+      },
+      "test": "Logs E2E Tests > logs subscribe > should subscribe to live application logs"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "[meta]log",
+        "channelSerial": "01798046991578-000@108XC_X2ACAOtm56308769",
+        "flags": 262144,
+        "params": {
+          "rewind": "1"
+        }
+      },
+      "test": "Logs E2E Tests > logs subscribe > should subscribe to live application logs"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Logs E2E Tests > logs subscribe > should subscribe to live application logs"
+    },
+    {
+      "type": "close",
+      "conn": 0,
+      "by": "client",
+      "code": 1005,
+      "test": "Logs E2E Tests > logs subscribe > should subscribe to live application logs"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Logs E2E Tests > logs channel-lifecycle subscribe > should subscribe to channel lifecycle events"
+    },
+    {
+      "type": "open",
+      "conn": 1,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "cli-e2e-default",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Logs E2E Tests > logs channel-lifecycle subscribe > should subscribe to channel lifecycle events"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "g8-BzwIlw4",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default",
+          "connectionKey": "1087S2VUgx0QIV!g8-BzwIlw4AYmG69uNkyjR-141e30",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.d409.eu-west-1-A.i-02a1f56764482e633.1087S2VUgx0QIV",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Logs E2E Tests > logs channel-lifecycle subscribe > should subscribe to channel lifecycle events"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "[meta]channel.lifecycle"
+      },
+      "test": "Logs E2E Tests > logs channel-lifecycle subscribe > should subscribe to channel lifecycle events"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "[meta]channel.lifecycle",
+        "channelSerial": "01798046989777-000@108zGqh6ACAOnd21368646",
+        "flags": 262144
+      },
+      "test": "Logs E2E Tests > logs channel-lifecycle subscribe > should subscribe to channel lifecycle events"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "method": "POST",
+      "path": "/channels/lifecycle-trigger-test-3a463077-0288-499a-9d0e-2a56a99487ab/messages",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "data": "trigger",
+          "id": "iP4PmA+/JHLh:0",
+          "action": 0,
+          "size": 7
+        }
+      ],
+      "test": "Logs E2E Tests > logs channel-lifecycle subscribe > should subscribe to channel lifecycle events"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "ZA_uY0Z8Lu:0",
+        "channel": "[meta]channel.lifecycle",
+        "channelSerial": "01798046993780-000@108zGqh6ACAOnd21368646",
+        "messages": [
+          {
+            "timestamp": 1798046993776,
+            "name": "channel.region.active",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046993780-000@108zGqh6ACAOnd21368646:000",
+            "data": "{\"name\":\"lifecycle-trigger-test-3a463077-0288-499a-9d0e-2a56a99487ab\",\"channelId\":\"lifecycle-trigger-test-3a463077-0288-499a-9d0e-2a56a99487ab\",\"status\":{\"isActive\":true,\"occupancy\":{\"metrics\":{\"connections\":0,\"publishers\":0,\"subscribers\":0,\"presenceConnections\":0,\"presenceMembers\":0,\"presenceSubscribers\":0,\"objectSubscribers\":0,\"objectPublishers\":0}}},\"region\":\"eu-west-1-A\"}"
+          }
+        ],
+        "timestamp": 1798046993780
+      },
+      "test": "Logs E2E Tests > logs channel-lifecycle subscribe > should subscribe to channel lifecycle events"
+    },
+    {
+      "type": "response",
+      "id": 1,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "channel": "lifecycle-trigger-test-3a463077-0288-499a-9d0e-2a56a99487ab",
+        "messageId": "iP4PmA+/JHLh",
+        "serials": [
+          "01798046993779-000@108eaOYlQCAOkh66507539:000"
+        ]
+      },
+      "test": "Logs E2E Tests > logs channel-lifecycle subscribe > should subscribe to channel lifecycle events"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Logs E2E Tests > logs channel-lifecycle subscribe > should subscribe to channel lifecycle events"
+    },
+    {
+      "type": "close",
+      "conn": 1,
+      "by": "client",
+      "code": 1005,
+      "test": "Logs E2E Tests > logs channel-lifecycle subscribe > should subscribe to channel lifecycle events"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 8
+      },
+      "test": "Logs E2E Tests > logs channel-lifecycle subscribe > should subscribe to channel lifecycle events"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Logs E2E Tests > logs connection-lifecycle > should subscribe to connection lifecycle events"
+    },
+    {
+      "type": "open",
+      "conn": 2,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "cli-e2e-default",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Logs E2E Tests > logs connection-lifecycle > should subscribe to connection lifecycle events"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "DeAIYOD70H",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default",
+          "connectionKey": "108pGvy0gkLvuc!DeAIYOD70HAc1p8wq3DXI8-15cbf1",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.7a1b.eu-west-1-A.i-097d86db3a202c964.108pGvy0gkLvuc",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Logs E2E Tests > logs connection-lifecycle > should subscribe to connection lifecycle events"
+    },
+    {
+      "type": "client",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "[meta]connection.lifecycle"
+      },
+      "test": "Logs E2E Tests > logs connection-lifecycle > should subscribe to connection lifecycle events"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "[meta]connection.lifecycle",
+        "channelSerial": "01798046994425-001@108c4v3rQCAR6Y44723985",
+        "flags": 262144
+      },
+      "test": "Logs E2E Tests > logs connection-lifecycle > should subscribe to connection lifecycle events"
+    },
+    {
+      "type": "client",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Logs E2E Tests > logs connection-lifecycle > should subscribe to connection lifecycle events"
+    },
+    {
+      "type": "close",
+      "conn": 2,
+      "by": "client",
+      "code": 1005,
+      "test": "Logs E2E Tests > logs connection-lifecycle > should subscribe to connection lifecycle events"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 8
+      },
+      "test": "Logs E2E Tests > logs connection-lifecycle > should subscribe to connection lifecycle events"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Logs E2E Tests > logs connection-lifecycle > should retrieve connection lifecycle history"
+    },
+    {
+      "type": "request",
+      "id": 2,
+      "method": "GET",
+      "path": "/channels/%5Bmeta%5Dconnection.lifecycle/messages?direction=backwards&limit=100",
+      "encoding": "text",
+      "body": null,
+      "test": "Logs E2E Tests > logs connection-lifecycle > should retrieve connection lifecycle history"
+    },
+    {
+      "type": "response",
+      "id": 2,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?start=1797960595&end=1798046995090&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046995090&fromDate=1798046995090&mode=all>; rel=\"first\", <./messages?start=1797960595&end=1798046995090&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046995090&fromDate=1798046995090&mode=all>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "cp4CHG-l",
+          "timestamp": 1798046994582,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046994424,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"DeAIYOD70H\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046994582-000@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.closed"
+        },
+        {
+          "id": "Ua6SuNq2",
+          "timestamp": 1798046994581,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046994424,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"DeAIYOD70H\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046994581-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.closed"
+        },
+        {
+          "id": "mZvEQZU2",
+          "timestamp": 1798046994425,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046994424,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"DeAIYOD70H\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046994425-001@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.opened"
+        },
+        {
+          "id": "59A1967o",
+          "timestamp": 1798046994425,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046994424,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"DeAIYOD70H\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046994425-000@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.opened"
+        },
+        {
+          "id": "REwB-ram",
+          "timestamp": 1798046993831,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046993146,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"g8-BzwIlw4\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046993831-001@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.closed"
+        },
+        {
+          "id": "bfGi3nNT",
+          "timestamp": 1798046993831,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046993146,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"g8-BzwIlw4\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046993831-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.closed"
+        },
+        {
+          "id": "L5PTiRAK",
+          "timestamp": 1798046993158,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046993146,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"g8-BzwIlw4\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046993158-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.opened"
+        },
+        {
+          "id": "jZreGTD5",
+          "timestamp": 1798046993157,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046993146,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"g8-BzwIlw4\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046993157-000@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.opened"
+        },
+        {
+          "id": "r5Q10NeQ",
+          "timestamp": 1798046992536,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046992451,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"e8st2SpO3T\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046992536-000@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.closed"
+        },
+        {
+          "id": "GwQATqQN",
+          "timestamp": 1798046992535,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046992451,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"e8st2SpO3T\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046992535-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.closed"
+        },
+        {
+          "id": "8AAnio69",
+          "timestamp": 1798046992453,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046992451,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"e8st2SpO3T\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046992453-001@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.opened"
+        },
+        {
+          "id": "8kmIr7RR",
+          "timestamp": 1798046992453,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046992451,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"e8st2SpO3T\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046992453-000@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.opened"
+        },
+        {
+          "id": "JmLcnhLE",
+          "timestamp": 1798046989022,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"msgreact-sub-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046987777,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"F5TyQSOPEY\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046989022-001@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.closed"
+        },
+        {
+          "id": "ShtAYYvf",
+          "timestamp": 1798046989022,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"msgreact-sub-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046987777,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"F5TyQSOPEY\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046989022-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.closed"
+        },
+        {
+          "id": "t_8sJR7p",
+          "timestamp": 1798046987779,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"msgreact-sub-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046987777,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"F5TyQSOPEY\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046987779-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.opened"
+        },
+        {
+          "id": "_p6JDu7z",
+          "timestamp": 1798046987778,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"msgreact-sub-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046987777,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"F5TyQSOPEY\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046987778-000@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.opened"
+        },
+        {
+          "id": "jezMopn-",
+          "timestamp": 1798046965779,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-2\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046959257,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"TI2mfYFjOI\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046965779-001@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.closed"
+        },
+        {
+          "id": "11wqp5sS",
+          "timestamp": 1798046965779,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-2\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046959257,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"TI2mfYFjOI\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046965779-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.closed"
+        },
+        {
+          "id": "BdyyupRE",
+          "timestamp": 1798046964425,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046962610,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"TjWl0vsVTr\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046964425-001@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.closed"
+        },
+        {
+          "id": "0Cybw_Uw",
+          "timestamp": 1798046964425,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046962610,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"TjWl0vsVTr\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046964425-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.closed"
+        },
+        {
+          "id": "HfKx8ikd",
+          "timestamp": 1798046962617,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046962610,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"TjWl0vsVTr\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046962617-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.opened"
+        },
+        {
+          "id": "CA5SYGPP",
+          "timestamp": 1798046962616,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046962610,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"TjWl0vsVTr\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046962616-000@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.opened"
+        },
+        {
+          "id": "_moi9RvA",
+          "timestamp": 1798046959258,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-2\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046959257,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"TI2mfYFjOI\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046959258-001@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.opened"
+        },
+        {
+          "id": "Dha-yZrr",
+          "timestamp": 1798046959258,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-2\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046959257,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"TI2mfYFjOI\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046959258-000@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.opened"
+        },
+        {
+          "id": "zuriVzlm",
+          "timestamp": 1798046958540,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046952720,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"5l4GdYnW8L\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046958540-000@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.closed"
+        },
+        {
+          "id": "dg_WbCDr",
+          "timestamp": 1798046958539,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046952720,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"5l4GdYnW8L\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046958539-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.closed"
+        },
+        {
+          "id": "APy_Og9_",
+          "timestamp": 1798046957004,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-1-subscriber\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046949632,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"12Hy66LmTL\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046957004-001@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.closed"
+        },
+        {
+          "id": "dWoqa0ba",
+          "timestamp": 1798046957004,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-1-subscriber\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046949632,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"12Hy66LmTL\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046957004-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.closed"
+        },
+        {
+          "id": "rLLH1xrW",
+          "timestamp": 1798046956940,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046956584,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"olxICHaDQS\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046956940-000@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.closed"
+        },
+        {
+          "id": "uB5V6gu5",
+          "timestamp": 1798046956939,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046956584,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"olxICHaDQS\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046956939-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.closed"
+        },
+        {
+          "id": "Ox0D6x4j",
+          "timestamp": 1798046956586,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046956584,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"olxICHaDQS\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046956586-001@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.opened"
+        },
+        {
+          "id": "LvIftPCC",
+          "timestamp": 1798046956586,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046956584,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"olxICHaDQS\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046956586-000@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.opened"
+        },
+        {
+          "id": "P99uEbXY",
+          "timestamp": 1798046952722,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046952720,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"5l4GdYnW8L\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046952722-001@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.opened"
+        },
+        {
+          "id": "zf_fn0av",
+          "timestamp": 1798046952722,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046952720,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"5l4GdYnW8L\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046952722-000@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.opened"
+        },
+        {
+          "id": "A9kpO8Ir",
+          "timestamp": 1798046949634,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-1-subscriber\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046949632,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"12Hy66LmTL\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046949634-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.opened"
+        },
+        {
+          "id": "HIAVrQnt",
+          "timestamp": 1798046949633,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-1-subscriber\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046949632,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"12Hy66LmTL\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046949633-000@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.opened"
+        },
+        {
+          "id": "liF8PSjU",
+          "timestamp": 1798046949024,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-0\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046944349,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"mFogsreOsw\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046949024-001@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.closed"
+        },
+        {
+          "id": "9KTlDJ2V",
+          "timestamp": 1798046949024,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-0\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046944349,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"mFogsreOsw\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046949024-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.closed"
+        },
+        {
+          "id": "obtrX0-2",
+          "timestamp": 1798046947682,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046947597,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"KH7BKi0vfO\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046947682-001@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.closed"
+        },
+        {
+          "id": "pX79EdZD",
+          "timestamp": 1798046947682,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046947597,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"KH7BKi0vfO\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046947682-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.closed"
+        },
+        {
+          "id": "xp_PfhaA",
+          "timestamp": 1798046947610,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046947597,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"KH7BKi0vfO\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046947610-001@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.opened"
+        },
+        {
+          "id": "yajaKPUt",
+          "timestamp": 1798046947610,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046947597,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"KH7BKi0vfO\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046947610-000@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.opened"
+        },
+        {
+          "id": "xwQz2cad",
+          "timestamp": 1798046944350,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-0\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046944349,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"mFogsreOsw\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046944350-001@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.opened"
+        },
+        {
+          "id": "cFkQPZe1",
+          "timestamp": 1798046944350,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"loc-client-0\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046944349,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"mFogsreOsw\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046944350-000@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.opened"
+        },
+        {
+          "id": "gRTWV1ua",
+          "timestamp": 1798046939911,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046939305,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"YYif9-zDjV\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046939911-001@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.closed"
+        },
+        {
+          "id": "_WPINNFq",
+          "timestamp": 1798046939911,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046939305,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"YYif9-zDjV\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046939911-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.closed"
+        },
+        {
+          "id": "fBhCRm-B",
+          "timestamp": 1798046939307,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046939305,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"YYif9-zDjV\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046939307-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.opened"
+        },
+        {
+          "id": "1OXg8TzE",
+          "timestamp": 1798046939306,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046939305,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"YYif9-zDjV\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046939306-000@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.opened"
+        },
+        {
+          "id": "4PJqd1Ah",
+          "timestamp": 1798046937185,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046936615,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"r57GluQHmE\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046937185-001@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.closed"
+        },
+        {
+          "id": "fWe3S7zT",
+          "timestamp": 1798046937185,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046936615,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"r57GluQHmE\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046937185-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.closed"
+        },
+        {
+          "id": "REbBwmRC",
+          "timestamp": 1798046936617,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046936615,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"r57GluQHmE\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046936617-001@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.opened"
+        },
+        {
+          "id": "WY_9SgXm",
+          "timestamp": 1798046936617,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046936615,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"r57GluQHmE\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046936617-000@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.opened"
+        },
+        {
+          "id": "rGV1nacI",
+          "timestamp": 1798046936046,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046935964,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"bGo77n5zWR\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046936046-000@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.closed"
+        },
+        {
+          "id": "KfZ0DGVF",
+          "timestamp": 1798046936045,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046935964,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"bGo77n5zWR\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046936045-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.closed"
+        },
+        {
+          "id": "Tqqa1b_t",
+          "timestamp": 1798046935966,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046935964,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"bGo77n5zWR\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046935966-001@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.opened"
+        },
+        {
+          "id": "3xG_FkZ_",
+          "timestamp": 1798046935966,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046935964,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"bGo77n5zWR\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046935966-000@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.opened"
+        },
+        {
+          "id": "Rb42j6l4",
+          "timestamp": 1798046885139,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-2\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046882124,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"rh84l2pebd\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046885139-000@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.closed"
+        },
+        {
+          "id": "Up_frLTG",
+          "timestamp": 1798046885138,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-2\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046882124,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"rh84l2pebd\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046885138-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.closed"
+        },
+        {
+          "id": "7RJqUmMQ",
+          "timestamp": 1798046882126,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-2\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046882124,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"rh84l2pebd\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046882126-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.opened"
+        },
+        {
+          "id": "6jOzoa2L",
+          "timestamp": 1798046882125,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-2\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046882124,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"rh84l2pebd\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046882125-000@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.opened"
+        },
+        {
+          "id": "CijGp1pD",
+          "timestamp": 1798046880543,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046870598,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"FB3Dnw275J\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046880543-003@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.closed"
+        },
+        {
+          "id": "ieBTLuer",
+          "timestamp": 1798046880543,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046870598,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"FB3Dnw275J\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046880543-002@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.closed"
+        },
+        {
+          "id": "z9i3XBFf",
+          "timestamp": 1798046880543,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client2-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046873350,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"RNAQrN84BH\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046880543-001@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.closed"
+        },
+        {
+          "id": "1eUucuxU",
+          "timestamp": 1798046880543,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client2-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046873350,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"RNAQrN84BH\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046880543-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.closed"
+        },
+        {
+          "id": "zehZpR8Q",
+          "timestamp": 1798046873352,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client2-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046873350,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"RNAQrN84BH\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046873352-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.opened"
+        },
+        {
+          "id": "9zZ9MFtA",
+          "timestamp": 1798046873351,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client2-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046873350,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"RNAQrN84BH\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046873351-000@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.opened"
+        },
+        {
+          "id": "bJwZiQQv",
+          "timestamp": 1798046870603,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046870598,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"FB3Dnw275J\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046870603-001@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.opened"
+        },
+        {
+          "id": "Out1YMB_",
+          "timestamp": 1798046870603,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-1\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046870598,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"FB3Dnw275J\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046870603-000@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.opened"
+        },
+        {
+          "id": "GgPSvjKg",
+          "timestamp": 1798046870027,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-0\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046866219,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"GdRHb9O2or\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046870027-001@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.closed"
+        },
+        {
+          "id": "ZZYdb2bR",
+          "timestamp": 1798046870027,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-0\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046866219,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"GdRHb9O2or\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046870027-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.closed"
+        },
+        {
+          "id": "PxQEk8PH",
+          "timestamp": 1798046866233,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-0\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046866219,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"GdRHb9O2or\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046866233-000@108c4v3rQCAR6Y44723985:000",
+          "name": "transport.opened"
+        },
+        {
+          "id": "GLqhPkMV",
+          "timestamp": 1798046866232,
+          "encoding": "json",
+          "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"client1-0\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046866219,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"GdRHb9O2or\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n",
+          "action": 0,
+          "serial": "01798046866232-000@108c4v3rQCAR6Y44723985:000",
+          "name": "connection.opened"
+        }
+      ],
+      "test": "Logs E2E Tests > logs connection-lifecycle > should retrieve connection lifecycle history"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Logs E2E Tests > logs push > should retrieve push log history"
+    },
+    {
+      "type": "request",
+      "id": 3,
+      "method": "GET",
+      "path": "/channels/%5Bmeta%5Dlog%3Apush/messages?direction=backwards&limit=100",
+      "encoding": "text",
+      "body": null,
+      "test": "Logs E2E Tests > logs push > should retrieve push log history"
+    },
+    {
+      "type": "response",
+      "id": 3,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?start=1797960595&end=1798046995665&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046995665&fromDate=1798046995665&mode=all>; rel=\"first\", <./messages?start=1797960595&end=1798046995665&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046995665&fromDate=1798046995665&mode=all>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "NGZY2lJK8G:0:0",
+          "timestamp": 1798046973471,
+          "encoding": "json",
+          "data": "{\"timestamp\":1798046973471,\"severity\":\"info\",\"tag\":\"push\",\"action\":\"push.deviceRegistration.delete\",\"message\":\"registration deleted\",\"error\":null,\"meta\":{\"deviceRegistration\":{\"deviceId\":\"cli-e2e-publish-test-1798046965965\"},\"tag\":\"push\",\"appId\":\"LWFlqA\",\"site\":\"eu-west-1-A\"}}",
+          "action": 0,
+          "serial": "01798046973472-000@108xMJbngCAQss07458911:000",
+          "name": "info"
+        },
+        {
+          "id": "acPGFQJH7A:0:0",
+          "timestamp": 1798046972183,
+          "encoding": "json",
+          "data": "{\"severity\":\"warn\",\"action\":\"\",\"message\":\"failed to publish batch item for recipient\",\"error\":{\"message\":\"FcmTransport not configured\",\"code\":103006,\"statusCode\":400,\"href\":\"https://help.ably.io/error/103006\"},\"timestamp\":1798046972183,\"meta\":{\"deviceId\":\"cli-e2e-publish-test-1798046965965\",\"jobId\":\"batch\",\"msgId\":\"\"}}",
+          "action": 0,
+          "serial": "01798046972183-001@e7dJZtacgCAR0379883318:000",
+          "name": "warn"
+        },
+        {
+          "id": "j64TTY2Fcg:0:0",
+          "timestamp": 1798046972182,
+          "encoding": "json",
+          "data": "{\"severity\":\"error\",\"action\":\"\",\"message\":\"Unable to publish FCM messages\",\"error\":{\"message\":\"FcmTransport not configured\",\"code\":103006,\"statusCode\":400,\"href\":\"https://help.ably.io/error/103006\"},\"timestamp\":1798046972182,\"meta\":{\"deviceId\":\"cli-e2e-publish-test-1798046965965\",\"jobId\":\"batch\",\"msgId\":\"\",\"transport\":\"fcm\"}}",
+          "action": 0,
+          "serial": "01798046972183-000@e7dJZtacgCAR0379883318:000",
+          "name": "error"
+        },
+        {
+          "id": "sK_KjWcV4g:0:0",
+          "timestamp": 1798046971268,
+          "encoding": "json",
+          "data": "{\"severity\":\"warn\",\"action\":\"\",\"message\":\"failed to publish batch item for recipient\",\"error\":{\"message\":\"FcmTransport not configured\",\"code\":103006,\"statusCode\":400,\"href\":\"https://help.ably.io/error/103006\"},\"timestamp\":1798046971268,\"meta\":{\"deviceId\":\"cli-e2e-publish-test-1798046965965\",\"jobId\":\"batch\",\"msgId\":\"\"}}",
+          "action": 0,
+          "serial": "01798046971268-001@e7dJZtacgCAR0379883318:000",
+          "name": "warn"
+        },
+        {
+          "id": "zFG9A0HtBw:0:0",
+          "timestamp": 1798046971268,
+          "encoding": "json",
+          "data": "{\"severity\":\"error\",\"action\":\"\",\"message\":\"Unable to publish FCM messages\",\"error\":{\"message\":\"FcmTransport not configured\",\"code\":103006,\"statusCode\":400,\"href\":\"https://help.ably.io/error/103006\"},\"timestamp\":1798046971268,\"meta\":{\"deviceId\":\"cli-e2e-publish-test-1798046965965\",\"jobId\":\"batch\",\"msgId\":\"\",\"transport\":\"fcm\"}}",
+          "action": 0,
+          "serial": "01798046971268-000@e7dJZtacgCAR0379883318:000",
+          "name": "error"
+        },
+        {
+          "id": "wh8m49RPdg:0:0",
+          "timestamp": 1798046971262,
+          "encoding": "json",
+          "data": "{\"severity\":\"warn\",\"action\":\"\",\"message\":\"failed to publish batch item for recipient\",\"error\":{\"message\":\"FcmTransport not configured\",\"code\":103006,\"statusCode\":400,\"href\":\"https://help.ably.io/error/103006\"},\"timestamp\":1798046971262,\"meta\":{\"deviceId\":\"cli-e2e-publish-test-1798046965965\",\"jobId\":\"batch\",\"msgId\":\"\"}}",
+          "action": 0,
+          "serial": "01798046971263-001@e7dJZtacgCAR0379883318:000",
+          "name": "warn"
+        },
+        {
+          "id": "uIfMx64NmQ:0:0",
+          "timestamp": 1798046971262,
+          "encoding": "json",
+          "data": "{\"severity\":\"error\",\"action\":\"\",\"message\":\"Unable to publish FCM messages\",\"error\":{\"message\":\"FcmTransport not configured\",\"code\":103006,\"statusCode\":400,\"href\":\"https://help.ably.io/error/103006\"},\"timestamp\":1798046971262,\"meta\":{\"deviceId\":\"cli-e2e-publish-test-1798046965965\",\"jobId\":\"batch\",\"msgId\":\"\",\"transport\":\"fcm\"}}",
+          "action": 0,
+          "serial": "01798046971263-000@e7dJZtacgCAR0379883318:000",
+          "name": "error"
+        },
+        {
+          "id": "AbLjXE_FIQ:0:0",
+          "timestamp": 1798046969258,
+          "encoding": "json",
+          "data": "{\"severity\":\"error\",\"action\":\"\",\"message\":\"Unable to publish FCM messages\",\"error\":{\"message\":\"FcmTransport not configured\",\"code\":103006,\"statusCode\":400,\"href\":\"https://help.ably.io/error/103006\"},\"timestamp\":1798046969258,\"meta\":{\"jobId\":\"direct\",\"msgId\":\"\",\"transport\":\"fcm\"}}",
+          "action": 0,
+          "serial": "01798046969259-000@e7dJZtacgCAR0379883318:000",
+          "name": "error"
+        },
+        {
+          "id": "tnXdVKH1Zg:0:0",
+          "timestamp": 1798046968668,
+          "encoding": "json",
+          "data": "{\"severity\":\"error\",\"action\":\"\",\"message\":\"Unable to publish FCM messages\",\"error\":{\"message\":\"FcmTransport not configured\",\"code\":103006,\"statusCode\":400,\"href\":\"https://help.ably.io/error/103006\"},\"timestamp\":1798046968668,\"meta\":{\"jobId\":\"direct\",\"msgId\":\"\",\"transport\":\"fcm\"}}",
+          "action": 0,
+          "serial": "01798046968671-000@e7dJZtacgCAR0379883318:000",
+          "name": "error"
+        },
+        {
+          "id": "wHTusbxSRA:0:0",
+          "timestamp": 1798046968073,
+          "encoding": "json",
+          "data": "{\"severity\":\"error\",\"action\":\"\",\"message\":\"Unable to publish FCM messages\",\"error\":{\"message\":\"FcmTransport not configured\",\"code\":103006,\"statusCode\":400,\"href\":\"https://help.ably.io/error/103006\"},\"timestamp\":1798046968073,\"meta\":{\"jobId\":\"direct\",\"msgId\":\"\",\"transport\":\"fcm\"}}",
+          "action": 0,
+          "serial": "01798046968076-000@e7dJZtacgCAR0379883318:000",
+          "name": "error"
+        },
+        {
+          "id": "X15rtV0Yww:0:0",
+          "timestamp": 1798046967478,
+          "encoding": "json",
+          "data": "{\"severity\":\"error\",\"action\":\"\",\"message\":\"Unable to publish FCM messages\",\"error\":{\"message\":\"FcmTransport not configured\",\"code\":103006,\"statusCode\":400,\"href\":\"https://help.ably.io/error/103006\"},\"timestamp\":1798046967478,\"meta\":{\"jobId\":\"direct\",\"msgId\":\"\",\"transport\":\"fcm\"}}",
+          "action": 0,
+          "serial": "01798046967483-000@e7dJZtacgCAR0379883318:000",
+          "name": "error"
+        },
+        {
+          "id": "ssXhNUYsXw:0:0",
+          "timestamp": 1798046966959,
+          "encoding": "json",
+          "data": "{\"severity\":\"error\",\"action\":\"\",\"message\":\"Unable to publish FCM messages\",\"error\":{\"message\":\"FcmTransport not configured\",\"code\":103006,\"statusCode\":400,\"href\":\"https://help.ably.io/error/103006\"},\"timestamp\":1798046966959,\"meta\":{\"jobId\":\"direct\",\"msgId\":\"\",\"transport\":\"fcm\"}}",
+          "action": 0,
+          "serial": "01798046966976-000@e7dJZtacgCAR0379883318:000",
+          "name": "error"
+        },
+        {
+          "id": "XRm4Owd4pF:0:0",
+          "timestamp": 1798046966331,
+          "encoding": "json",
+          "data": "{\"timestamp\":1798046966331,\"severity\":\"info\",\"tag\":\"push\",\"action\":\"push.deviceRegistration.create\",\"message\":\"registration updated\",\"error\":null,\"meta\":{\"deviceRegistration\":{\"id\":\"cli-e2e-publish-test-1798046965965\",\"appId\":\"LWFlqA\",\"clientId\":\"e2e-publish-test-user\",\"platform\":\"android\",\"formFactor\":\"phone\",\"modified\":1798046966192,\"push\":{\"state\":\"ACTIVE\",\"recipient\":{\"transportType\":\"fcm\"}}},\"tag\":\"push\",\"appId\":\"LWFlqA\",\"site\":\"eu-west-1-A\"}}",
+          "action": 0,
+          "serial": "01798046966347-000@108xMJbngCAQss07458911:000",
+          "name": "info"
+        },
+        {
+          "id": "Qkl52auYUL:0:0",
+          "timestamp": 1798046779496,
+          "encoding": "json",
+          "data": "{\"timestamp\":1798046779496,\"severity\":\"info\",\"tag\":\"push\",\"action\":\"push.deviceRegistration.delete\",\"message\":\"registration deleted\",\"error\":null,\"meta\":{\"deviceRegistrationParams\":{\"clientId\":\"e2e-remove-where-1798046777476\",\"format\":\"msgpack\"},\"tag\":\"push\",\"appId\":\"LWFlqA\",\"site\":\"eu-west-1-A\"}}",
+          "action": 0,
+          "serial": "01798046779498-000@108xMJbngCAQss31108084:000",
+          "name": "info"
+        },
+        {
+          "id": "-psUjCK3et:0:0",
+          "timestamp": 1798046777985,
+          "encoding": "json",
+          "data": "{\"timestamp\":1798046777985,\"severity\":\"info\",\"tag\":\"push\",\"action\":\"push.deviceRegistration.create\",\"message\":\"registration updated\",\"error\":null,\"meta\":{\"deviceRegistration\":{\"id\":\"cli-e2e-test-1798046754942-remove-where-1\",\"appId\":\"LWFlqA\",\"clientId\":\"e2e-remove-where-1798046777476\",\"platform\":\"android\",\"formFactor\":\"phone\",\"modified\":1798046777798,\"push\":{\"state\":\"ACTIVE\",\"recipient\":{\"transportType\":\"fcm\"}}},\"tag\":\"push\",\"appId\":\"LWFlqA\",\"site\":\"eu-west-1-A\"}}",
+          "action": 0,
+          "serial": "01798046777987-000@108xMJbngCAQss31108084:000",
+          "name": "info"
+        },
+        {
+          "id": "4x4Uy27LHN:0:0",
+          "timestamp": 1798046777749,
+          "encoding": "json",
+          "data": "{\"timestamp\":1798046777749,\"severity\":\"info\",\"tag\":\"push\",\"action\":\"push.deviceRegistration.create\",\"message\":\"registration updated\",\"error\":null,\"meta\":{\"deviceRegistration\":{\"id\":\"cli-e2e-test-1798046754942-remove-where-0\",\"appId\":\"LWFlqA\",\"clientId\":\"e2e-remove-where-1798046777476\",\"platform\":\"android\",\"formFactor\":\"phone\",\"modified\":1798046777582,\"push\":{\"state\":\"ACTIVE\",\"recipient\":{\"transportType\":\"fcm\"}}},\"tag\":\"push\",\"appId\":\"LWFlqA\",\"site\":\"eu-west-1-A\"}}",
+          "action": 0,
+          "serial": "01798046777751-000@108xMJbngCAQss31108084:000",
+          "name": "info"
+        },
+        {
+          "id": "lVjUNXXrHW:0:0",
+          "timestamp": 1798046777211,
+          "encoding": "json",
+          "data": "{\"timestamp\":1798046777211,\"severity\":\"info\",\"tag\":\"push\",\"action\":\"push.deviceRegistration.delete\",\"message\":\"registration deleted\",\"error\":null,\"meta\":{\"deviceRegistration\":{\"deviceId\":\"cli-e2e-test-1798046754942-remove-json\"},\"tag\":\"push\",\"appId\":\"LWFlqA\",\"site\":\"eu-west-1-A\"}}",
+          "action": 0,
+          "serial": "01798046777212-000@108xMJbngCAQss31108084:000",
+          "name": "info"
+        },
+        {
+          "id": "8ea_iscE89:0:0",
+          "timestamp": 1798046775898,
+          "encoding": "json",
+          "data": "{\"timestamp\":1798046775898,\"severity\":\"info\",\"tag\":\"push\",\"action\":\"push.deviceRegistration.create\",\"message\":\"registration updated\",\"error\":null,\"meta\":{\"deviceRegistration\":{\"id\":\"cli-e2e-test-1798046754942-remove-json\",\"appId\":\"LWFlqA\",\"platform\":\"ios\",\"formFactor\":\"phone\",\"modified\":1798046775805,\"push\":{\"state\":\"ACTIVE\",\"recipient\":{\"transportType\":\"apns\"}}},\"tag\":\"push\",\"appId\":\"LWFlqA\",\"site\":\"eu-west-1-A\"}}",
+          "action": 0,
+          "serial": "01798046775901-000@108xMJbngCAQss31108084:000",
+          "name": "info"
+        },
+        {
+          "id": "kiH78ckKiS:0:0",
+          "timestamp": 1798046775458,
+          "encoding": "json",
+          "data": "{\"timestamp\":1798046775458,\"severity\":\"info\",\"tag\":\"push\",\"action\":\"push.deviceRegistration.delete\",\"message\":\"registration deleted\",\"error\":null,\"meta\":{\"deviceRegistration\":{\"deviceId\":\"cli-e2e-test-1798046754942-remove-test\"},\"tag\":\"push\",\"appId\":\"LWFlqA\",\"site\":\"eu-west-1-A\"}}",
+          "action": 0,
+          "serial": "01798046775459-000@108xMJbngCAQss31108084:000",
+          "name": "info"
+        },
+        {
+          "id": "Tf8gTQqa5k:0:0",
+          "timestamp": 1798046773954,
+          "encoding": "json",
+          "data": "{\"timestamp\":1798046773954,\"severity\":\"info\",\"tag\":\"push\",\"action\":\"push.deviceRegistration.create\",\"message\":\"registration updated\",\"error\":null,\"meta\":{\"deviceRegistration\":{\"id\":\"cli-e2e-test-1798046754942-remove-test\",\"appId\":\"LWFlqA\",\"platform\":\"android\",\"formFactor\":\"phone\",\"modified\":1798046773833,\"push\":{\"state\":\"ACTIVE\",\"recipient\":{\"transportType\":\"fcm\"}}},\"tag\":\"push\",\"appId\":\"LWFlqA\",\"site\":\"eu-west-1-A\"}}",
+          "action": 0,
+          "serial": "01798046773955-000@108xMJbngCAQss31108084:000",
+          "name": "info"
+        },
+        {
+          "id": "pV14hlEfSm:0:0",
+          "timestamp": 1798046773773,
+          "encoding": "json",
+          "data": "{\"timestamp\":1798046773773,\"severity\":\"info\",\"tag\":\"push\",\"action\":\"push.deviceRegistration.delete\",\"message\":\"registration deleted\",\"error\":null,\"meta\":{\"deviceRegistration\":{\"deviceId\":\"cli-e2e-test-1798046754942-list-2\"},\"tag\":\"push\",\"appId\":\"LWFlqA\",\"site\":\"eu-west-1-A\"}}",
+          "action": 0,
+          "serial": "01798046773777-000@108xMJbngCAQss31108084:000",
+          "name": "info"
+        },
+        {
+          "id": "-9RY3vMHow:0:0",
+          "timestamp": 1798046773470,
+          "encoding": "json",
+          "data": "{\"timestamp\":1798046773470,\"severity\":\"info\",\"tag\":\"push\",\"action\":\"push.deviceRegistration.delete\",\"message\":\"registration deleted\",\"error\":null,\"meta\":{\"deviceRegistration\":{\"deviceId\":\"cli-e2e-test-1798046754942-list-1\"},\"tag\":\"push\",\"appId\":\"LWFlqA\",\"site\":\"eu-west-1-A\"}}",
+          "action": 0,
+          "serial": "01798046773471-000@108xMJbngCAQss31108084:000",
+          "name": "info"
+        },
+        {
+          "id": "WNHd-Bj1bw:0:0",
+          "timestamp": 1798046773070,
+          "encoding": "json",
+          "data": "{\"timestamp\":1798046773070,\"severity\":\"info\",\"tag\":\"push\",\"action\":\"push.deviceRegistration.delete\",\"message\":\"registration deleted\",\"error\":null,\"meta\":{\"deviceRegistration\":{\"deviceId\":\"cli-e2e-test-1798046754942-list-0\"},\"tag\":\"push\",\"appId\":\"LWFlqA\",\"site\":\"eu-west-1-A\"}}",
+          "action": 0,
+          "serial": "01798046773073-000@108xMJbngCAQss31108084:000",
+          "name": "info"
+        },
+        {
+          "id": "PtulK6cje2:0:0",
+          "timestamp": 1798046766848,
+          "encoding": "json",
+          "data": "{\"timestamp\":1798046766848,\"severity\":\"info\",\"tag\":\"push\",\"action\":\"push.deviceRegistration.create\",\"message\":\"registration updated\",\"error\":null,\"meta\":{\"deviceRegistration\":{\"id\":\"cli-e2e-test-1798046754942-list-2\",\"appId\":\"LWFlqA\",\"clientId\":\"e2e-list-test-user\",\"platform\":\"android\",\"formFactor\":\"phone\",\"modified\":1798046766730,\"push\":{\"state\":\"ACTIVE\",\"recipient\":{\"transportType\":\"fcm\"}}},\"tag\":\"push\",\"appId\":\"LWFlqA\",\"site\":\"eu-west-1-A\"}}",
+          "action": 0,
+          "serial": "01798046766849-000@108xMJbngCAQss31108084:000",
+          "name": "info"
+        },
+        {
+          "id": "L22t6TTVqy:0:0",
+          "timestamp": 1798046766673,
+          "encoding": "json",
+          "data": "{\"timestamp\":1798046766673,\"severity\":\"info\",\"tag\":\"push\",\"action\":\"push.deviceRegistration.create\",\"message\":\"registration updated\",\"error\":null,\"meta\":{\"deviceRegistration\":{\"id\":\"cli-e2e-test-1798046754942-list-1\",\"appId\":\"LWFlqA\",\"clientId\":\"e2e-list-test-user\",\"platform\":\"ios\",\"formFactor\":\"phone\",\"modified\":1798046766532,\"push\":{\"state\":\"ACTIVE\",\"recipient\":{\"transportType\":\"apns\"}}},\"tag\":\"push\",\"appId\":\"LWFlqA\",\"site\":\"eu-west-1-A\"}}",
+          "action": 0,
+          "serial": "01798046766676-000@108xMJbngCAQss31108084:000",
+          "name": "info"
+        },
+        {
+          "id": "jQvlhU_4f3:0:0",
+          "timestamp": 1798046766473,
+          "encoding": "json",
+          "data": "{\"timestamp\":1798046766473,\"severity\":\"info\",\"tag\":\"push\",\"action\":\"push.deviceRegistration.create\",\"message\":\"registration updated\",\"error\":null,\"meta\":{\"deviceRegistration\":{\"id\":\"cli-e2e-test-1798046754942-list-0\",\"appId\":\"LWFlqA\",\"clientId\":\"e2e-list-test-user\",\"platform\":\"android\",\"formFactor\":\"phone\",\"modified\":1798046766367,\"push\":{\"state\":\"ACTIVE\",\"recipient\":{\"transportType\":\"fcm\"}}},\"tag\":\"push\",\"appId\":\"LWFlqA\",\"site\":\"eu-west-1-A\"}}",
+          "action": 0,
+          "serial": "01798046766474-000@108xMJbngCAQss31108084:000",
+          "name": "info"
+        },
+        {
+          "id": "VDUPtJRIxL:0:0",
+          "timestamp": 1798046766310,
+          "encoding": "json",
+          "data": "{\"timestamp\":1798046766310,\"severity\":\"info\",\"tag\":\"push\",\"action\":\"push.deviceRegistration.delete\",\"message\":\"registration deleted\",\"error\":null,\"meta\":{\"deviceRegistration\":{\"deviceId\":\"cli-e2e-test-1798046754942-get-test\"},\"tag\":\"push\",\"appId\":\"LWFlqA\",\"site\":\"eu-west-1-A\"}}",
+          "action": 0,
+          "serial": "01798046766313-000@108xMJbngCAQss31108084:000",
+          "name": "info"
+        },
+        {
+          "id": "5A8g8fFgU2:0:0",
+          "timestamp": 1798046761456,
+          "encoding": "json",
+          "data": "{\"timestamp\":1798046761456,\"severity\":\"info\",\"tag\":\"push\",\"action\":\"push.deviceRegistration.create\",\"message\":\"registration updated\",\"error\":null,\"meta\":{\"deviceRegistration\":{\"id\":\"cli-e2e-test-1798046754942-get-test\",\"appId\":\"LWFlqA\",\"clientId\":\"e2e-get-test-user\",\"platform\":\"android\",\"formFactor\":\"phone\",\"modified\":1798046761263,\"push\":{\"state\":\"ACTIVE\",\"recipient\":{\"transportType\":\"fcm\"}}},\"tag\":\"push\",\"appId\":\"LWFlqA\",\"site\":\"eu-west-1-A\"}}",
+          "action": 0,
+          "serial": "01798046761459-000@108xMJbngCAQss31108084:000",
+          "name": "info"
+        },
+        {
+          "id": "tmkUrHAgYo:0:0",
+          "timestamp": 1798046760845,
+          "encoding": "json",
+          "data": "{\"timestamp\":1798046760845,\"severity\":\"info\",\"tag\":\"push\",\"action\":\"push.deviceRegistration.delete\",\"message\":\"registration deleted\",\"error\":null,\"meta\":{\"deviceRegistration\":{\"deviceId\":\"cli-e2e-test-1798046754942-json-save\"},\"tag\":\"push\",\"appId\":\"LWFlqA\",\"site\":\"eu-west-1-A\"}}",
+          "action": 0,
+          "serial": "01798046760848-000@108xMJbngCAQss31108084:000",
+          "name": "info"
+        },
+        {
+          "id": "vYL_XWmEGM:0:0",
+          "timestamp": 1798046760470,
+          "encoding": "json",
+          "data": "{\"timestamp\":1798046760470,\"severity\":\"info\",\"tag\":\"push\",\"action\":\"push.deviceRegistration.create\",\"message\":\"registration updated\",\"error\":null,\"meta\":{\"deviceRegistration\":{\"id\":\"cli-e2e-test-1798046754942-json-save\",\"appId\":\"LWFlqA\",\"platform\":\"android\",\"formFactor\":\"phone\",\"modified\":1798046760247,\"push\":{\"state\":\"ACTIVE\",\"recipient\":{\"transportType\":\"fcm\"}}},\"tag\":\"push\",\"appId\":\"LWFlqA\",\"site\":\"eu-west-1-A\"}}",
+          "action": 0,
+          "serial": "01798046760479-000@108xMJbngCAQss31108084:000",
+          "name": "info"
+        },
+        {
+          "id": "1qwjmnSOdH:0:0",
+          "timestamp": 1798046758743,
+          "encoding": "json",
+          "data": "{\"timestamp\":1798046758743,\"severity\":\"info\",\"tag\":\"push\",\"action\":\"push.deviceRegistration.delete\",\"message\":\"registration deleted\",\"error\":null,\"meta\":{\"deviceRegistration\":{\"deviceId\":\"cli-e2e-test-1798046754942-ios-save\"},\"tag\":\"push\",\"appId\":\"LWFlqA\",\"site\":\"eu-west-1-A\"}}",
+          "action": 0,
+          "serial": "01798046758745-000@108xMJbngCAQss31108084:000",
+          "name": "info"
+        },
+        {
+          "id": "GIXLm4B4bk:0:0",
+          "timestamp": 1798046758338,
+          "encoding": "json",
+          "data": "{\"timestamp\":1798046758338,\"severity\":\"info\",\"tag\":\"push\",\"action\":\"push.deviceRegistration.create\",\"message\":\"registration updated\",\"error\":null,\"meta\":{\"deviceRegistration\":{\"id\":\"cli-e2e-test-1798046754942-ios-save\",\"appId\":\"LWFlqA\",\"platform\":\"ios\",\"formFactor\":\"tablet\",\"modified\":1798046758195,\"push\":{\"state\":\"ACTIVE\",\"recipient\":{\"transportType\":\"apns\"}}},\"tag\":\"push\",\"appId\":\"LWFlqA\",\"site\":\"eu-west-1-A\"}}",
+          "action": 0,
+          "serial": "01798046758341-000@108xMJbngCAQss31108084:000",
+          "name": "info"
+        },
+        {
+          "id": "iIB7ErxIjD:0:0",
+          "timestamp": 1798046756955,
+          "encoding": "json",
+          "data": "{\"timestamp\":1798046756955,\"severity\":\"info\",\"tag\":\"push\",\"action\":\"push.deviceRegistration.delete\",\"message\":\"registration deleted\",\"error\":null,\"meta\":{\"deviceRegistration\":{\"deviceId\":\"cli-e2e-test-1798046754942-android-save\"},\"tag\":\"push\",\"appId\":\"LWFlqA\",\"site\":\"eu-west-1-A\"}}",
+          "action": 0,
+          "serial": "01798046756958-000@108xMJbngCAQss31108084:000",
+          "name": "info"
+        },
+        {
+          "id": "xFkdbdzyt3:0:0",
+          "timestamp": 1798046756319,
+          "encoding": "json",
+          "data": "{\"timestamp\":1798046756319,\"severity\":\"info\",\"tag\":\"push\",\"action\":\"push.deviceRegistration.create\",\"message\":\"registration updated\",\"error\":null,\"meta\":{\"deviceRegistration\":{\"id\":\"cli-e2e-test-1798046754942-android-save\",\"appId\":\"LWFlqA\",\"clientId\":\"e2e-test-user\",\"platform\":\"android\",\"formFactor\":\"phone\",\"modified\":1798046756164,\"push\":{\"state\":\"ACTIVE\",\"recipient\":{\"transportType\":\"fcm\"}}},\"tag\":\"push\",\"appId\":\"LWFlqA\",\"site\":\"eu-west-1-A\"}}",
+          "action": 0,
+          "serial": "01798046756338-000@108xMJbngCAQss31108084:000",
+          "name": "info"
+        }
+      ],
+      "test": "Logs E2E Tests > logs push > should retrieve push log history"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Logs E2E Tests > logs push > should subscribe to push logs"
+    },
+    {
+      "type": "open",
+      "conn": 3,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "cli-e2e-default",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Logs E2E Tests > logs push > should subscribe to push logs"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "IHCc5mhNcy",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default",
+          "connectionKey": "108bRG4Fw6t1LS!IHCc5mhNcyAe7C6nsLSlQr-49aa3",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.f526.eu-west-1-A.i-053e4e1b8da079190.108bRG4Fw6t1LS",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Logs E2E Tests > logs push > should subscribe to push logs"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "[meta]log:push"
+      },
+      "test": "Logs E2E Tests > logs push > should subscribe to push logs"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "[meta]log:push",
+        "channelSerial": "01798046973472-000@108xMJbngCAQss07458911",
+        "flags": 262144
+      },
+      "test": "Logs E2E Tests > logs push > should subscribe to push logs"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Logs E2E Tests > logs push > should subscribe to push logs"
+    },
+    {
+      "type": "close",
+      "conn": 3,
+      "by": "client",
+      "code": 1005,
+      "test": "Logs E2E Tests > logs push > should subscribe to push logs"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 8
+      },
+      "test": "Logs E2E Tests > logs push > should subscribe to push logs"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

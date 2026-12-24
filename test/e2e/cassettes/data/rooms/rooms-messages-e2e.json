@@ -1,0 +1,363 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Rooms Messages E2E Tests > rooms messages send and history > should send a message to a room"
+    },
+    {
+      "type": "request",
+      "id": 0,
+      "method": "POST",
+      "path": "/chat/v4/rooms/room-msg-test-b5856974-7a25-4062-8c69-8b14b236349d/messages",
+      "encoding": "msgpack",
+      "body": {
+        "text": "hello-e2e-test"
+      },
+      "test": "Rooms Messages E2E Tests > rooms messages send and history > should send a message to a room"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "serial": "01798046974429-000@1083S8eiACAOmI37634165:000",
+        "text": "hello-e2e-test",
+        "clientId": "msg-client-0",
+        "action": "message.create",
+        "metadata": {},
+        "headers": {},
+        "version": {
+          "serial": "01798046974429-000@1083S8eiACAOmI37634165:000",
+          "timestamp": 1798046974429
+        },
+        "timestamp": 1798046974429,
+        "reactions": {}
+      },
+      "test": "Rooms Messages E2E Tests > rooms messages send and history > should send a message to a room"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Rooms Messages E2E Tests > rooms messages send and history > should retrieve message history for a room"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "method": "POST",
+      "path": "/chat/v4/rooms/room-msg-test-e421c5d9-c5c0-485d-9f42-0019be981e16/messages",
+      "encoding": "msgpack",
+      "body": {
+        "text": "history-test-msg"
+      },
+      "test": "Rooms Messages E2E Tests > rooms messages send and history > should retrieve message history for a room"
+    },
+    {
+      "type": "response",
+      "id": 1,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "serial": "01798046975287-000@1087fy4jACAR6X15482691:000",
+        "text": "history-test-msg",
+        "clientId": "msg-client-1",
+        "action": "message.create",
+        "metadata": {},
+        "headers": {},
+        "version": {
+          "serial": "01798046975287-000@1087fy4jACAR6X15482691:000",
+          "timestamp": 1798046975287
+        },
+        "timestamp": 1798046975287,
+        "reactions": {}
+      },
+      "test": "Rooms Messages E2E Tests > rooms messages send and history > should retrieve message history for a room"
+    },
+    {
+      "type": "request",
+      "id": 2,
+      "method": "GET",
+      "path": "/chat/v4/rooms/room-msg-test-e421c5d9-c5c0-485d-9f42-0019be981e16/messages?limit=50&orderBy=newestFirst&direction=backwards",
+      "encoding": "text",
+      "body": null,
+      "test": "Rooms Messages E2E Tests > rooms messages send and history > should retrieve message history for a room"
+    },
+    {
+      "type": "response",
+      "id": 2,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?direction=backwards&limit=50>; rel=\"first\", <./messages?direction=backwards&limit=50>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "serial": "01798046975287-000@1087fy4jACAR6X15482691:000",
+          "text": "history-test-msg",
+          "clientId": "msg-client-1",
+          "action": "message.create",
+          "metadata": {},
+          "headers": {},
+          "version": {
+            "serial": "01798046975287-000@1087fy4jACAR6X15482691:000",
+            "timestamp": 1798046975287
+          },
+          "timestamp": 1798046975287,
+          "reactions": {}
+        }
+      ],
+      "test": "Rooms Messages E2E Tests > rooms messages send and history > should retrieve message history for a room"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Rooms Messages E2E Tests > rooms messages update and delete > should update a room message"
+    },
+    {
+      "type": "request",
+      "id": 3,
+      "method": "POST",
+      "path": "/chat/v4/rooms/room-msg-test-49b51cd3-cbc8-4f67-adb2-d96b99db4d06/messages",
+      "encoding": "msgpack",
+      "body": {
+        "text": "original-msg"
+      },
+      "test": "Rooms Messages E2E Tests > rooms messages update and delete > should update a room message"
+    },
+    {
+      "type": "response",
+      "id": 3,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "serial": "01798046978613-000@108BrwWlQCAOtl60687938:000",
+        "text": "original-msg",
+        "clientId": "msg-client-2",
+        "action": "message.create",
+        "metadata": {},
+        "headers": {},
+        "version": {
+          "serial": "01798046978613-000@108BrwWlQCAOtl60687938:000",
+          "timestamp": 1798046978613
+        },
+        "timestamp": 1798046978613,
+        "reactions": {}
+      },
+      "test": "Rooms Messages E2E Tests > rooms messages update and delete > should update a room message"
+    },
+    {
+      "type": "request",
+      "id": 4,
+      "method": "PUT",
+      "path": "/chat/v4/rooms/room-msg-test-49b51cd3-cbc8-4f67-adb2-d96b99db4d06/messages/01798046978613-000%40108BrwWlQCAOtl60687938%3A000",
+      "encoding": "msgpack",
+      "body": {
+        "message": {
+          "text": "updated-msg"
+        }
+      },
+      "test": "Rooms Messages E2E Tests > rooms messages update and delete > should update a room message"
+    },
+    {
+      "type": "response",
+      "id": 4,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "serial": "01798046978613-000@108BrwWlQCAOtl60687938:000",
+        "text": "updated-msg",
+        "clientId": "msg-client-2",
+        "action": "message.update",
+        "metadata": {},
+        "headers": {},
+        "version": {
+          "serial": "01798046979139-000@108BrwWlQCAOtl60687938:000",
+          "timestamp": 1798046979139,
+          "clientId": "msg-client-2"
+        },
+        "timestamp": 1798046978613,
+        "reactions": {}
+      },
+      "test": "Rooms Messages E2E Tests > rooms messages update and delete > should update a room message"
+    },
+    {
+      "type": "request",
+      "id": 5,
+      "method": "GET",
+      "path": "/chat/v4/rooms/room-msg-test-49b51cd3-cbc8-4f67-adb2-d96b99db4d06/messages?limit=50&orderBy=newestFirst&direction=backwards",
+      "encoding": "text",
+      "body": null,
+      "test": "Rooms Messages E2E Tests > rooms messages update and delete > should update a room message"
+    },
+    {
+      "type": "response",
+      "id": 5,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?direction=backwards&limit=50>; rel=\"first\", <./messages?direction=backwards&limit=50>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "serial": "01798046978613-000@108BrwWlQCAOtl60687938:000",
+          "text": "updated-msg",
+          "clientId": "msg-client-2",
+          "action": "message.update",
+          "metadata": {},
+          "headers": {},
+          "version": {
+            "serial": "01798046979139-000@108BrwWlQCAOtl60687938:000",
+            "timestamp": 1798046979139,
+            "clientId": "msg-client-2"
+          },
+          "timestamp": 1798046978613,
+          "reactions": {}
+        }
+      ],
+      "test": "Rooms Messages E2E Tests > rooms messages update and delete > should update a room message"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Rooms Messages E2E Tests > rooms messages update and delete > should delete a room message"
+    },
+    {
+      "type": "request",
+      "id": 6,
+      "method": "POST",
+      "path": "/chat/v4/rooms/room-msg-test-6ceaf979-6d05-46b0-ad08-a87be50b6c78/messages",
+      "encoding": "msgpack",
+      "body": {
+        "text": "to-delete-msg"
+      },
+      "test": "Rooms Messages E2E Tests > rooms messages update and delete > should delete a room message"
+    },
+    {
+      "type": "response",
+      "id": 6,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "serial": "01798046982436-000@108sbiJLACAQLs06731351:000",
+        "text": "to-delete-msg",
+        "clientId": "msg-client-3",
+        "action": "message.create",
+        "metadata": {},
+        "headers": {},
+        "version": {
+          "serial": "01798046982436-000@108sbiJLACAQLs06731351:000",
+          "timestamp": 1798046982436
+        },
+        "timestamp": 1798046982436,
+        "reactions": {}
+      },
+      "test": "Rooms Messages E2E Tests > rooms messages update and delete > should delete a room message"
+    },
+    {
+      "type": "request",
+      "id": 7,
+      "method": "POST",
+      "path": "/chat/v4/rooms/room-msg-test-6ceaf979-6d05-46b0-ad08-a87be50b6c78/messages/01798046982436-000%40108sbiJLACAQLs06731351%3A000/delete",
+      "encoding": "msgpack",
+      "body": {},
+      "test": "Rooms Messages E2E Tests > rooms messages update and delete > should delete a room message"
+    },
+    {
+      "type": "response",
+      "id": 7,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "serial": "01798046982436-000@108sbiJLACAQLs06731351:000",
+        "text": "",
+        "clientId": "msg-client-3",
+        "action": "message.delete",
+        "metadata": {},
+        "headers": {},
+        "version": {
+          "serial": "01798046982981-000@108sbiJLACAQLs06731351:000",
+          "timestamp": 1798046982981,
+          "clientId": "msg-client-3"
+        },
+        "timestamp": 1798046982436,
+        "reactions": {}
+      },
+      "test": "Rooms Messages E2E Tests > rooms messages update and delete > should delete a room message"
+    },
+    {
+      "type": "request",
+      "id": 8,
+      "method": "GET",
+      "path": "/chat/v4/rooms/room-msg-test-6ceaf979-6d05-46b0-ad08-a87be50b6c78/messages?limit=50&orderBy=newestFirst&direction=backwards",
+      "encoding": "text",
+      "body": null,
+      "test": "Rooms Messages E2E Tests > rooms messages update and delete > should delete a room message"
+    },
+    {
+      "type": "response",
+      "id": 8,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?direction=backwards&limit=50>; rel=\"first\", <./messages?direction=backwards&limit=50>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "serial": "01798046982436-000@108sbiJLACAQLs06731351:000",
+          "text": "",
+          "clientId": "msg-client-3",
+          "action": "message.delete",
+          "metadata": {},
+          "headers": {},
+          "version": {
+            "serial": "01798046982981-000@108sbiJLACAQLs06731351:000",
+            "timestamp": 1798046982981,
+            "clientId": "msg-client-3"
+          },
+          "timestamp": 1798046982436,
+          "reactions": {}
+        }
+      ],
+      "test": "Rooms Messages E2E Tests > rooms messages update and delete > should delete a room message"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

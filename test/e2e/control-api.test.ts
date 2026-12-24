@@ -22,6 +22,7 @@ describe.skipIf(!process.env.E2E_ABLY_ACCESS_TOKEN)(
       controlApi = new ControlApi({
         accessToken,
         logErrors: false,
+        controlHost: process.env.ABLY_CONTROL_HOST,
       });
 
       // Initialize resource tracking
@@ -443,6 +444,7 @@ describe.skipIf(!process.env.E2E_ABLY_ACCESS_TOKEN)(
         const invalidControlApi = new ControlApi({
           accessToken: "invalid-token",
           logErrors: false,
+          controlHost: process.env.ABLY_CONTROL_HOST,
         });
 
         await expect(invalidControlApi.listApps()).rejects.toThrow(/401/);

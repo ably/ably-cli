@@ -49,6 +49,7 @@ describe("Control API E2E Workflow Tests", () => {
     controlApi = new ControlApi({
       accessToken,
       logErrors: false,
+      controlHost: process.env.ABLY_CONTROL_HOST,
     });
 
     try {
@@ -463,91 +464,95 @@ describe("Control API E2E Workflow Tests", () => {
       );
     });
 
-    it("should reject publish attempts using a revoked API key", async () => {
-      setupTestFailureHandler(
-        "should reject publish attempts using a revoked API key",
-      );
+    // Publishes over the data plane, which replay doesn't cover.
+    it.skipIf(process.env.E2E_MODE !== "record")(
+      "should reject publish attempts using a revoked API key",
+      async () => {
+        setupTestFailureHandler(
+          "should reject publish attempts using a revoked API key",
+        );
 
-      if (shouldSkip) return;
+        if (shouldSkip) return;
 
-      // 1. Create a throwaway key with publish capability
-      const keyName = `Test-Key-RevokedUsable-${Date.now()}`;
-      const createResult = await runCommand(
-        [
-          "auth",
-          "keys",
-          "create",
-          keyName,
-          "--app",
-          testAppId,
-          "--capabilities",
-          '{"*":["*"]}',
-          "--json",
-        ],
-        {
-          env: { ABLY_ACCESS_TOKEN: E2E_ACCESS_TOKEN },
-        },
-      );
+        // 1. Create a throwaway key with publish capability
+        const keyName = `Test-Key-RevokedUsable-${Date.now()}`;
+        const createResult = await runCommand(
+          [
+            "auth",
+            "keys",
+            "create",
+            keyName,
+            "--app",
+            testAppId,
+            "--capabilities",
+            '{"*":["*"]}',
+            "--json",
+          ],
+          {
+            env: { ABLY_ACCESS_TOKEN: E2E_ACCESS_TOKEN },
+          },
+        );
 
-      const created = parseNdjsonLines(createResult.stdout).find(
-        (r) => r.type === "result",
-      ) as Record<string, unknown>;
-      const createdKey = created.key as Record<string, unknown>;
-      const keyId = createdKey.id as string;
-      const fullKey = createdKey.key as string;
-      expect(keyId).toBeTruthy();
-      expect(fullKey).toBeTruthy();
+        const created = parseNdjsonLines(createResult.stdout).find(
+          (r) => r.type === "result",
+        ) as Record<string, unknown>;
+        const createdKey = created.key as Record<string, unknown>;
+        const keyId = createdKey.id as string;
+        const fullKey = createdKey.key as string;
+        expect(keyId).toBeTruthy();
+        expect(fullKey).toBeTruthy();
 
-      const channel = `revoked-key-test-${Date.now()}`;
+        const channel = `revoked-key-test-${Date.now()}`;
 
-      // 2. Sanity check: key works before revocation
-      const preRevokePublish = await runCommand(
-        ["channels", "publish", channel, "hello-before-revoke", "--json"],
-        { env: { ABLY_API_KEY: fullKey } },
-      );
-      expect(preRevokePublish.exitCode).toBe(0);
+        // 2. Sanity check: key works before revocation
+        const preRevokePublish = await runCommand(
+          ["channels", "publish", channel, "hello-before-revoke", "--json"],
+          { env: { ABLY_API_KEY: fullKey } },
+        );
+        expect(preRevokePublish.exitCode).toBe(0);
 
-      // 3. Revoke the key via the CLI
-      const revokeResult = await runCommand(
-        [
-          "auth",
-          "keys",
-          "revoke",
-          `${testAppId}.${keyId}`,
-          "--force",
-          "--json",
-        ],
-        {
-          env: { ABLY_ACCESS_TOKEN: E2E_ACCESS_TOKEN },
-        },
-      );
-      expect(revokeResult.exitCode).toBe(0);
+        // 3. Revoke the key via the CLI
+        const revokeResult = await runCommand(
+          [
+            "auth",
+            "keys",
+            "revoke",
+            `${testAppId}.${keyId}`,
+            "--force",
+            "--json",
+          ],
+          {
+            env: { ABLY_ACCESS_TOKEN: E2E_ACCESS_TOKEN },
+          },
+        );
+        expect(revokeResult.exitCode).toBe(0);
 
-      // Wait for revocation to propagate.
-      await new Promise((resolve) => setTimeout(resolve, 5000));
+        // Wait for revocation to propagate.
+        await new Promise((resolve) => setTimeout(resolve, 5000));
 
-      const postRevokePublish = await runCommand(
-        ["channels", "publish", channel, "hello-after-revoke", "--json"],
-        { env: { ABLY_API_KEY: fullKey } },
-      );
+        const postRevokePublish = await runCommand(
+          ["channels", "publish", channel, "hello-after-revoke", "--json"],
+          { env: { ABLY_API_KEY: fullKey } },
+        );
 
-      // `channels publish` reports per-message errors inline, not via fail().
-      const result = parseNdjsonLines(postRevokePublish.stdout).find(
-        (r) => r.type === "result",
-      ) as Record<string, unknown>;
-      expect(result).toBeDefined();
-      const publish = result.publish as {
-        errors: number;
-        published: number;
-        allSucceeded: boolean;
-        results: Array<{ success: boolean; error?: { message: string } }>;
-      };
-      expect(publish.errors).toBeGreaterThanOrEqual(1);
-      expect(publish.published).toBe(0);
-      expect(publish.allSucceeded).toBe(false);
-      expect(publish.results[0].success).toBe(false);
-      expect(publish.results[0].error?.message).toBeTruthy();
-    });
+        // `channels publish` reports per-message errors inline, not via fail().
+        const result = parseNdjsonLines(postRevokePublish.stdout).find(
+          (r) => r.type === "result",
+        ) as Record<string, unknown>;
+        expect(result).toBeDefined();
+        const publish = result.publish as {
+          errors: number;
+          published: number;
+          allSucceeded: boolean;
+          results: Array<{ success: boolean; error?: { message: string } }>;
+        };
+        expect(publish.errors).toBeGreaterThanOrEqual(1);
+        expect(publish.published).toBe(0);
+        expect(publish.allSucceeded).toBe(false);
+        expect(publish.results[0].success).toBe(false);
+        expect(publish.results[0].error?.message).toBeTruthy();
+      },
+    );
   });
 
   describe("Queue Management Workflow", () => {

@@ -87,9 +87,6 @@ jobs:
     timeout-minutes: 15
     env:
       NO_COLOR: 1
-      E2E_ABLY_API_KEY: ${{ secrets.E2E_ABLY_API_KEY }}
-      E2E_ABLY_ACCESS_TOKEN: ${{ secrets.E2E_ABLY_ABLY_ACCESS_TOKEN }}
-      TERMINAL_SERVER_SIGNING_SECRET: ${{ secrets.TERMINAL_SERVER_SIGNING_SECRET }}
       E2E_TESTS: true
       HEADLESS: true
       TEST_GROUP: auth
@@ -152,9 +149,6 @@ jobs:
     timeout-minutes: 20
     env:
       NO_COLOR: 1
-      E2E_ABLY_API_KEY: ${{ secrets.E2E_ABLY_API_KEY }}
-      E2E_ABLY_ACCESS_TOKEN: ${{ secrets.E2E_ABLY_ABLY_ACCESS_TOKEN }}
-      TERMINAL_SERVER_SIGNING_SECRET: ${{ secrets.TERMINAL_SERVER_SIGNING_SECRET }}
       E2E_TESTS: true
       HEADLESS: true
       TEST_GROUP: session
@@ -218,9 +212,6 @@ jobs:
     timeout-minutes: 15
     env:
       NO_COLOR: 1
-      E2E_ABLY_API_KEY: ${{ secrets.E2E_ABLY_API_KEY }}
-      E2E_ABLY_ACCESS_TOKEN: ${{ secrets.E2E_ABLY_ABLY_ACCESS_TOKEN }}
-      TERMINAL_SERVER_SIGNING_SECRET: ${{ secrets.TERMINAL_SERVER_SIGNING_SECRET }}
       E2E_TESTS: true
       HEADLESS: true
       TEST_GROUP: ui
@@ -284,8 +275,6 @@ jobs:
     timeout-minutes: 10
     env:
       NO_COLOR: 1
-      E2E_ABLY_API_KEY: ${{ secrets.E2E_ABLY_API_KEY }}
-      E2E_ABLY_ACCESS_TOKEN: ${{ secrets.E2E_ABLY_ABLY_ACCESS_TOKEN }}
       # Terminal Server Signing Secret is intentionally not set
       # Rate limit test should NOT use terminal server signing secret.
       E2E_TESTS: true

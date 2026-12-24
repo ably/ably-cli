@@ -1,0 +1,506 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "open",
+      "conn": 0,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "space-sub-client-0",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "VhuQTUwtZJ",
+        "connectionDetails": {
+          "clientId": "space-sub-client-0",
+          "connectionKey": "108DRGh2wwx4Qa!VhuQTUwtZJAc9quUyHhcdB-85392",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.cffb.eu-west-1-A.i-018a6435ca8ff5dcb.108DRGh2wwx4Qa",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "space-sub-test-8f02798b-96b9-4971-b3b9-d2ab6cfecb8f::$space",
+        "params": {
+          "agent": "spaces/0.6.0"
+        }
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "request",
+      "id": 0,
+      "method": "GET",
+      "path": "/time",
+      "encoding": "text",
+      "body": null,
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "space-sub-test-8f02798b-96b9-4971-b3b9-d2ab6cfecb8f::$space",
+        "channelSerial": "01798047067998-000@108q0pAHwCAQXL16230927",
+        "flags": 3080257
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "encoding": "json",
+      "body": [
+        1798047068069
+      ],
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "space-sub-test-8f02798b-96b9-4971-b3b9-d2ab6cfecb8f::$space",
+        "channelSerial": "3df477da:",
+        "presence": []
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "open",
+      "conn": 1,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "space-enter-client-0",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "2OnXRtwMIx",
+        "connectionDetails": {
+          "clientId": "space-enter-client-0",
+          "connectionKey": "108-PdcEAU-jYy!2OnXRtwMIxAZfUh6ugiMwZ-14e827",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.952d.eu-west-1-A.i-03eaea8f67065b1fb.108-PdcEAU-jYy",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "space-sub-test-8f02798b-96b9-4971-b3b9-d2ab6cfecb8f::$space",
+        "params": {
+          "agent": "spaces/0.6.0"
+        }
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "method": "GET",
+      "path": "/time",
+      "encoding": "text",
+      "body": null,
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "space-sub-test-8f02798b-96b9-4971-b3b9-d2ab6cfecb8f::$space",
+        "channelSerial": "01798047067998-000@108q0pAHwCAQXL16230927",
+        "flags": 3080256
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-sub-test-8f02798b-96b9-4971-b3b9-d2ab6cfecb8f::$space",
+        "presence": [
+          {
+            "data": "{\"profileUpdate\":{\"id\":\"0RmKVqTdafstQe1IRaTww\",\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}",
+            "action": 2,
+            "encoding": "json"
+          }
+        ],
+        "msgSerial": 0
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "response",
+      "id": 1,
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "encoding": "json",
+      "body": [
+        1798047071653
+      ],
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "2OnXRtwMIx:0",
+        "channel": "space-sub-test-8f02798b-96b9-4971-b3b9-d2ab6cfecb8f::$space",
+        "channelSerial": "01798047071681-000@108q0pAHwCAQXL16230927",
+        "connectionId": "2OnXRtwMIx",
+        "presence": [
+          {
+            "id": "2OnXRtwMIx:0:0",
+            "timestamp": 1798047071681,
+            "clientId": "space-enter-client-0",
+            "encoding": "json",
+            "connectionId": "2OnXRtwMIx",
+            "action": 2,
+            "data": "{\"profileUpdate\":{\"id\":\"0RmKVqTdafstQe1IRaTww\",\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+          }
+        ],
+        "timestamp": 1798047071681
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 0,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "2OnXRtwMIx:0",
+        "channel": "space-sub-test-8f02798b-96b9-4971-b3b9-d2ab6cfecb8f::$space",
+        "channelSerial": "01798047071681-000@108q0pAHwCAQXL16230927",
+        "connectionId": "2OnXRtwMIx",
+        "presence": [
+          {
+            "id": "2OnXRtwMIx:0:0",
+            "timestamp": 1798047071681,
+            "clientId": "space-enter-client-0",
+            "encoding": "json",
+            "connectionId": "2OnXRtwMIx",
+            "action": 2,
+            "data": "{\"profileUpdate\":{\"id\":\"0RmKVqTdafstQe1IRaTww\",\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+          }
+        ],
+        "timestamp": 1798047071681
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "space-sub-test-8f02798b-96b9-4971-b3b9-d2ab6cfecb8f::$cursors"
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "space-sub-test-8f02798b-96b9-4971-b3b9-d2ab6cfecb8f::$cursors"
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-sub-test-8f02798b-96b9-4971-b3b9-d2ab6cfecb8f::$space",
+        "presence": [
+          {
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}",
+            "action": 3,
+            "encoding": "json"
+          }
+        ],
+        "msgSerial": 1
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "close",
+      "conn": 0,
+      "by": "client",
+      "code": 1005,
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "2OnXRtwMIx:1",
+        "channel": "space-sub-test-8f02798b-96b9-4971-b3b9-d2ab6cfecb8f::$space",
+        "channelSerial": "01798047071770-000@108q0pAHwCAQXL16230927",
+        "connectionId": "2OnXRtwMIx",
+        "presence": [
+          {
+            "id": "2OnXRtwMIx:1:0",
+            "timestamp": 1798047071770,
+            "clientId": "space-enter-client-0",
+            "encoding": "json",
+            "connectionId": "2OnXRtwMIx",
+            "action": 3,
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+          }
+        ],
+        "timestamp": 1798047071770
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "2OnXRtwMIx:1",
+        "channel": "space-sub-test-8f02798b-96b9-4971-b3b9-d2ab6cfecb8f::$space",
+        "channelSerial": "01798047071770-000@108q0pAHwCAQXL16230927",
+        "connectionId": "2OnXRtwMIx",
+        "presence": [
+          {
+            "id": "2OnXRtwMIx:1:0",
+            "timestamp": 1798047071770,
+            "clientId": "space-enter-client-0",
+            "encoding": "json",
+            "connectionId": "2OnXRtwMIx",
+            "action": 3,
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+          }
+        ],
+        "timestamp": 1798047071770
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "space-sub-test-8f02798b-96b9-4971-b3b9-d2ab6cfecb8f::$cursors",
+        "channelSerial": "01798047071769-000@1081PJFgACAOsI39181072",
+        "flags": 3080257
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-sub-test-8f02798b-96b9-4971-b3b9-d2ab6cfecb8f::$cursors",
+        "presence": [
+          {
+            "action": 2
+          }
+        ],
+        "msgSerial": 2
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "space-sub-test-8f02798b-96b9-4971-b3b9-d2ab6cfecb8f::$cursors",
+        "channelSerial": "01798047071769-000@1081PJFgACAOsI39181072",
+        "flags": 3080257
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "2OnXRtwMIx:2",
+        "channel": "space-sub-test-8f02798b-96b9-4971-b3b9-d2ab6cfecb8f::$cursors",
+        "channelSerial": "01798047071809-000@1081PJFgACAOsI39181072",
+        "connectionId": "2OnXRtwMIx",
+        "presence": [
+          {
+            "id": "2OnXRtwMIx:2:0",
+            "timestamp": 1798047071809,
+            "clientId": "space-enter-client-0",
+            "connectionId": "2OnXRtwMIx",
+            "action": 2
+          }
+        ],
+        "timestamp": 1798047071809
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "space-sub-test-8f02798b-96b9-4971-b3b9-d2ab6cfecb8f::$cursors",
+        "channelSerial": "05a3ceea:",
+        "presence": [
+          {
+            "id": "2OnXRtwMIx:2:0",
+            "timestamp": 1798047071809,
+            "clientId": "space-enter-client-0",
+            "connectionId": "2OnXRtwMIx",
+            "action": 1
+          }
+        ]
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 2,
+        "msgSerial": 1,
+        "res": [
+          {},
+          {}
+        ]
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "close",
+      "conn": 1,
+      "by": "client",
+      "code": 1005,
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 8
+      },
+      "test": "Spaces Subscribe E2E Tests > should receive member events when a member enters a space"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

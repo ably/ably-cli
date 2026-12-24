@@ -1,0 +1,1956 @@
+{
+  "version": 1,
+  "tests": {
+    "Session Resume E2E Tests > connects to public server and can resume session after reconnection": [
+      {
+        "at": 10614,
+        "connection": 0,
+        "type": "open",
+        "url": "/"
+      },
+      {
+        "at": 10632,
+        "connection": 0,
+        "type": "client",
+        "kind": "auth",
+        "data": "{\"environmentVariables\":{\"ABLY_WEB_CLI_MODE\":\"true\",\"PS1\":\"ably> \"},\"config\":\"REDACTED\",\"signature\":\"REDACTED\",\"apiKey\":\"REDACTED\",\"ciAuthToken\":\"REDACTED\"}"
+      },
+      {
+        "at": 11460,
+        "connection": 0,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"status\",\"payload\":\"connecting\"}",
+        "binary": true
+      },
+      {
+        "at": 11788,
+        "connection": 0,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"status\",\"payload\":\"connected\"}",
+        "binary": true
+      },
+      {
+        "at": 11788,
+        "connection": 0,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"hello\",\"sessionId\":\"21c15ab8-466d-4d1a-92fa-9c262dc85c3b\"}",
+        "binary": true
+      },
+      {
+        "at": 13207,
+        "connection": 0,
+        "type": "server",
+        "data": " \u001b[38;2;255;172;147m_\u001b[39m\u001b[38;2;255;169;143m_\u001b[39m\u001b[38;2;255;165;140m_\u001b[39m\u001b[38;2;255;161;137m_\u001b[39m\u001b[38;2;255;157;133m_\u001b[39m\u001b[38;2;255;154;130m_\u001b[39m  \u001b[38;2;255;143;120m_\u001b[39m\u001b[38;2;255;139;117m_\u001b[39m       \u001b[38;2;255;109;90m_\u001b[39m\u001b[38;2;255;106;87m_\u001b[39m\u001b[38;2;255;102;83m_\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 13210,
+        "connection": 0,
+        "type": "server",
+        "data": "\u001b[38;2;255;172;147m/\u001b[39m\u001b[38;2;255;169;143m\\\u001b[39m  \u001b[38;2;255;157;133m_\u001b[39m  \u001b[38;2;255;146;123m\\\u001b[39m\u001b[38;2;255;143;120m/\u001b[39m\u001b[38;2;255;139;117m\\\u001b[39m \u001b[38;2;255;132;110m\\\u001b[39m     \u001b[38;2;255;109;90m/\u001b[39m\u001b[38;2;255;106;87m\\\u001b[39m\u001b[38;2;255;102;83m_\u001b[39m \u001b[38;2;255;95;77m\\\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 13210,
+        "connection": 0,
+        "type": "server",
+        "data": "\u001b[38;2;255;169;143m\\\u001b[39m \u001b[38;2;255;161;137m\\\u001b[39m \u001b[38;2;255;154;130m\\\u001b[39m\u001b[38;2;255;150;127mL\u001b[39m\u001b[38;2;255;146;123m\\\u001b[39m \u001b[38;2;255;139;117m\\\u001b[39m \u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m\u001b[38;2;255;120;100m_\u001b[39m\u001b[38;2;255;117;97m_\u001b[39m\u001b[38;2;255;113;93m_\u001b[39m\u001b[38;2;255;109;90m_\u001b[39m\u001b[38;2;255;106;87m\\\u001b[39m\u001b[38;2;255;102;83m/\u001b[39m\u001b[38;2;255;98;80m/\u001b[39m\u001b[38;2;255;95;77m\\\u001b[39m \u001b[38;2;255;87;70m\\\u001b[39m    \u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m_\u001b[39m  \u001b[38;2;255;54;40m_\u001b[39m\u001b[38;2;255;50;36m_\u001b[39m\r\n \u001b[38;2;255;161;137m\\\u001b[39m \u001b[38;2;255;154;130m\\\u001b[39m  \u001b[38;2;255;143;120m_\u001b[39m\u001b[38;2;255;139;117m_\u001b[39m \u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m \u001b[38;2;255;117;97m'\u001b[39m\u001b[38;2;255;113;93m_\u001b[39m\u001b[38;2;255;109;90m_\u001b[39m\u001b[38;2;255;106;87m`\u001b[39m\u001b[38;2;255;102;83m\\\u001b[39m \u001b[38;2;255;95;77m\\\u001b[39m \u001b[38;2;255;87;70m\\\u001b[39m \u001b[38;2;255;80;63m\\\u001b[39m  \u001b[38;2;255;69;53m/\u001b[39m\u001b[38;2;255;65;50m\\\u001b[39m \u001b[38;2;255;57;43m\\\u001b[39m\u001b[38;2;255;54;40m/\u001b[39m\u001b[38;2;255;50;36m\\\u001b[39m \u001b[38;2;255;43;30m\\\u001b[39m\r\n  \u001b[38;2;255;154;130m\\\u001b[39m \u001b[38;2;255;146;123m\\\u001b[39m \u001b[38;2;255;139;117m\\\u001b[39m\u001b[38;2;255;135;113m/\u001b[39m\u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m \u001b[38;2;255;117;97m\\\u001b[39m \u001b[38;2;255;109;90m\\\u001b[39m\u001b[38;2;255;106;87mL\u001b[39m\u001b[38;2;255;102;83m\\\u001b[39m \u001b[38;2;255;95;77m\\\u001b[39m \u001b[38;2;255;87;70m\\\u001b[39m\u001b[38;2;255;83;66m_\u001b[39m\u001b[38;2;255;80;63m\\\u001b[39m \u001b[38;2;255;72;56m\\\u001b[39m\u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m\\\u001b[39m \u001b[38;2;255;57;43m\\\u001b[39m \u001b[38;2;255;50;36m\\\u001b[39m\u001b[38;2;255;46;33m_\u001b[39m\u001b[38;2;255;43;30m\\\u001b[39m \u001b[38;2;255;35;23m\\\u001b[39m\r\n   \u001b[38;2;255;146;123m\\\u001b[39m \u001b[38;2;255;139;117m\\\u001b[39m\u001b[38;2;255;135;113m_\u001b[39m\u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m\u001b[38;2;255;120;100m_\u001b[39m\u001b[38;2;255;117;97m\\\u001b[39m \u001b[38;2;255;109;90m\\\u001b[39m\u001b[38;2;255;106;87m_\u001b[39m\u001b[38;2;255;102;83m,\u001b[39m\u001b[38;2;255;98;80m_\u001b[39m\u001b[38;2;255;95;77m_\u001b[39m\u001b[38;2;255;91;73m/\u001b[39m \u001b[38;2;255;83;66m/\u001b[39m\u001b[38;2;255;80;63m\\\u001b[39m\u001b[38;2;255;76;60m_\u001b[39m\u001b[38;2;255;72;56m_\u001b[39m\u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m_\u001b[39m\u001b[38;2;255;61;46m\\\u001b[39m\u001b[38;2;255;57;43m\\\u001b[39m\u001b[38;2;255;54;40m/\u001b[39m\u001b[38;2;255;50;36m`\u001b[39m\u001b[38;2;255;46;33m_\u001b[39m\u001b[38;2;255;43;30m_\u001b[39m\u001b[38;2;255;39;26m_\u001b[39m\u001b[38;2;255;35;23m_\u001b[39m \u001b[38;2;255;28;16m\\\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 13212,
+        "connection": 0,
+        "type": "server",
+        "data": "    \u001b[38;2;255;139;117m\\\u001b[39m\u001b[38;2;255;135;113m/\u001b[39m\u001b[38;2;255;132;110m_\u001b[39m\u001b[38;2;255;128;107m/\u001b[39m\u001b[38;2;255;124;103m\\\u001b[39m\u001b[38;2;255;120;100m/\u001b[39m\u001b[38;2;255;117;97m_\u001b[39m\u001b[38;2;255;113;93m/\u001b[39m\u001b[38;2;255;109;90m\\\u001b[39m\u001b[38;2;255;106;87m/\u001b[39m\u001b[38;2;255;102;83m_\u001b[39m\u001b[38;2;255;98;80m_\u001b[39m\u001b[38;2;255;95;77m_\u001b[39m\u001b[38;2;255;91;73m/\u001b[39m  \u001b[38;2;255;80;63m\\\u001b[39m\u001b[38;2;255;76;60m/\u001b[39m\u001b[38;2;255;72;56m_\u001b[39m\u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m_\u001b[39m\u001b[38;2;255;61;46m_\u001b[39m\u001b[38;2;255;57;43m/\u001b[39m \u001b[38;2;255;50;36m`\u001b[39m\u001b[38;2;255;46;33m/\u001b[39m\u001b[38;2;255;43;30m_\u001b[39m\u001b[38;2;255;39;26m_\u001b[39m\u001b[38;2;255;35;23m_\u001b[39m\u001b[38;2;255;32;20m/\u001b[39m\u001b[38;2;255;28;16m>\u001b[39m \u001b[38;2;255;20;10m\\\u001b[39m\r\n                               \u001b[38;2;255;35;23m/\u001b[39m\u001b[38;2;255;32;20m\\\u001b[39m\u001b[38;2;255;28;16m_\u001b[39m\u001b[38;2;255;24;13m_\u001b[39m\u001b[38;2;255;20;10m_\u001b[39m\u001b[38;2;255;17;6m/\u001b[39m\r\n                               \u001b[38;2;255;32;20m\\\u001b[39m\u001b[38;2;255;28;16m/\u001b[39m\u001b[38;2;255;24;13m_\u001b[39m\u001b[38;2;255;20;10m_\u001b[39m\u001b[38;2;255;17;6m/\u001b[39m\r\n   \u001b[2mVersion 2.0.1\u001b[22m\r\n\r\n",
+        "binary": true
+      },
+      {
+        "at": 13212,
+        "connection": 0,
+        "type": "server",
+        "data": "\u001b[1mably.com browser-based interactive CLI for Pub/Sub, Chat and Spaces\u001b[22m\r\n\r\n\u001b[1mCOMMON COMMANDS\u001b[22m\r\n  \u001b[36mhelp                                  \u001b[39mShow help for any command\r\n  \u001b[36mchannels publish [channel] [message]  \u001b[39mPublish a message to a channel\r\n  \u001b[36mchannels subscribe [channel]          \u001b[39mSubscribe to a channel\r\n  \u001b[36mspaces enter [space]                  \u001b[39mEnter a collaborative space\r\n  \u001b[36mrooms messages send [room] [message]  \u001b[39mSend a message to a chat room\r\n  \u001b[36mexit                                  \u001b[39mExit the interactive shell\r\n\r\nType \u001b[36mhelp\u001b[39m to see the complete list of commands.\r\n\r\n",
+        "binary": true
+      },
+      {
+        "at": 13219,
+        "connection": 0,
+        "type": "server",
+        "data": "\u001b[1G",
+        "binary": true
+      },
+      {
+        "at": 13386,
+        "connection": 0,
+        "type": "server",
+        "data": "\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 19796,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "\r"
+      },
+      {
+        "at": 19999,
+        "connection": 0,
+        "type": "server",
+        "data": "\r\r\n",
+        "binary": true
+      },
+      {
+        "at": 19999,
+        "connection": 0,
+        "type": "server",
+        "data": "\u001b[1G\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 20304,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "-"
+      },
+      {
+        "at": 20305,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "-"
+      },
+      {
+        "at": 20306,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "v"
+      },
+      {
+        "at": 20306,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "e"
+      },
+      {
+        "at": 20307,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "r"
+      },
+      {
+        "at": 20307,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "s"
+      },
+      {
+        "at": 20308,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "i"
+      },
+      {
+        "at": 20308,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "o"
+      },
+      {
+        "at": 20309,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "n"
+      },
+      {
+        "at": 20311,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "\r"
+      },
+      {
+        "at": 20358,
+        "connection": 0,
+        "type": "server",
+        "data": "-",
+        "binary": true
+      },
+      {
+        "at": 20358,
+        "connection": 0,
+        "type": "server",
+        "data": "-",
+        "binary": true
+      },
+      {
+        "at": 20358,
+        "connection": 0,
+        "type": "server",
+        "data": "v",
+        "binary": true
+      },
+      {
+        "at": 20358,
+        "connection": 0,
+        "type": "server",
+        "data": "e",
+        "binary": true
+      },
+      {
+        "at": 20358,
+        "connection": 0,
+        "type": "server",
+        "data": "r",
+        "binary": true
+      },
+      {
+        "at": 20359,
+        "connection": 0,
+        "type": "server",
+        "data": "s",
+        "binary": true
+      },
+      {
+        "at": 20359,
+        "connection": 0,
+        "type": "server",
+        "data": "i",
+        "binary": true
+      },
+      {
+        "at": 20359,
+        "connection": 0,
+        "type": "server",
+        "data": "o",
+        "binary": true
+      },
+      {
+        "at": 20436,
+        "connection": 0,
+        "type": "server",
+        "data": "n\r\r\n",
+        "binary": true
+      },
+      {
+        "at": 20436,
+        "connection": 0,
+        "type": "server",
+        "data": "Version: 2.0.1\r\n",
+        "binary": true
+      },
+      {
+        "at": 20436,
+        "connection": 0,
+        "type": "server",
+        "data": "\u001b[1G\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 22673,
+        "connection": 0,
+        "type": "close",
+        "by": "client",
+        "code": 1005,
+        "reason": ""
+      },
+      {
+        "at": 24675,
+        "connection": 1,
+        "type": "open",
+        "url": "/"
+      },
+      {
+        "at": 24676,
+        "connection": 1,
+        "type": "client",
+        "kind": "auth-resume",
+        "data": "{\"environmentVariables\":{\"ABLY_WEB_CLI_MODE\":\"true\",\"PS1\":\"ably> \"},\"config\":\"REDACTED\",\"signature\":\"REDACTED\",\"apiKey\":\"REDACTED\",\"sessionId\":\"21c15ab8-466d-4d1a-92fa-9c262dc85c3b\",\"ciAuthToken\":\"REDACTED\"}"
+      },
+      {
+        "at": 26525,
+        "connection": 1,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"status\",\"payload\":\"connecting\"}",
+        "binary": true
+      },
+      {
+        "at": 26696,
+        "connection": 1,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"status\",\"payload\":\"connected\"}",
+        "binary": true
+      },
+      {
+        "at": 26696,
+        "connection": 1,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"hello\",\"sessionId\":\"21c15ab8-466d-4d1a-92fa-9c262dc85c3b\"}",
+        "binary": true
+      },
+      {
+        "at": 26696,
+        "connection": 1,
+        "type": "server",
+        "data": " \u001b[38;2;255;172;147m_\u001b[39m\u001b[38;2;255;169;143m_\u001b[39m\u001b[38;2;255;165;140m_\u001b[39m\u001b[38;2;255;161;137m_\u001b[39m\u001b[38;2;255;157;133m_\u001b[39m\u001b[38;2;255;154;130m_\u001b[39m  \u001b[38;2;255;143;120m_\u001b[39m\u001b[38;2;255;139;117m_\u001b[39m       \u001b[38;2;255;109;90m_\u001b[39m\u001b[38;2;255;106;87m_\u001b[39m\u001b[38;2;255;102;83m_\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 26696,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[38;2;255;172;147m/\u001b[39m\u001b[38;2;255;169;143m\\\u001b[39m  \u001b[38;2;255;157;133m_\u001b[39m  \u001b[38;2;255;146;123m\\\u001b[39m\u001b[38;2;255;143;120m/\u001b[39m\u001b[38;2;255;139;117m\\\u001b[39m \u001b[38;2;255;132;110m\\\u001b[39m     \u001b[38;2;255;109;90m/\u001b[39m\u001b[38;2;255;106;87m\\\u001b[39m\u001b[38;2;255;102;83m_\u001b[39m \u001b[38;2;255;95;77m\\\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 26698,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[38;2;255;169;143m\\\u001b[39m \u001b[38;2;255;161;137m\\\u001b[39m \u001b[38;2;255;154;130m\\\u001b[39m\u001b[38;2;255;150;127mL\u001b[39m\u001b[38;2;255;146;123m\\\u001b[39m \u001b[38;2;255;139;117m\\\u001b[39m \u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m\u001b[38;2;255;120;100m_\u001b[39m\u001b[38;2;255;117;97m_\u001b[39m\u001b[38;2;255;113;93m_\u001b[39m\u001b[38;2;255;109;90m_\u001b[39m\u001b[38;2;255;106;87m\\\u001b[39m\u001b[38;2;255;102;83m/\u001b[39m\u001b[38;2;255;98;80m/\u001b[39m\u001b[38;2;255;95;77m\\\u001b[39m \u001b[38;2;255;87;70m\\\u001b[39m    \u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m_\u001b[39m  \u001b[38;2;255;54;40m_\u001b[39m\u001b[38;2;255;50;36m_\u001b[39m\r\n \u001b[38;2;255;161;137m\\\u001b[39m \u001b[38;2;255;154;130m\\\u001b[39m  \u001b[38;2;255;143;120m_\u001b[39m\u001b[38;2;255;139;117m_\u001b[39m \u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m \u001b[38;2;255;117;97m'\u001b[39m\u001b[38;2;255;113;93m_\u001b[39m\u001b[38;2;255;109;90m_\u001b[39m\u001b[38;2;255;106;87m`\u001b[39m\u001b[38;2;255;102;83m\\\u001b[39m \u001b[38;2;255;95;77m\\\u001b[39m \u001b[38;2;255;87;70m\\\u001b[39m \u001b[38;2;255;80;63m\\\u001b[39m  \u001b[38;2;255;69;53m/\u001b[39m\u001b[38;2;255;65;50m\\\u001b[39m \u001b[38;2;255;57;43m\\\u001b[39m\u001b[38;2;255;54;40m/\u001b[39m\u001b[38;2;255;50;36m\\\u001b[39m \u001b[38;2;255;43;30m\\\u001b[39m\r\n  \u001b[38;2;255;154;130m\\\u001b[39m \u001b[38;2;255;146;123m\\\u001b[39m \u001b[38;2;255;139;117m\\\u001b[39m\u001b[38;2;255;135;113m/\u001b[39m\u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m \u001b[38;2;255;117;97m\\\u001b[39m \u001b[38;2;255;109;90m\\\u001b[39m\u001b[38;2;255;106;87mL\u001b[39m\u001b[38;2;255;102;83m\\\u001b[39m \u001b[38;2;255;95;77m\\\u001b[39m \u001b[38;2;255;87;70m\\\u001b[39m\u001b[38;2;255;83;66m_\u001b[39m\u001b[38;2;255;80;63m\\\u001b[39m \u001b[38;2;255;72;56m\\\u001b[39m\u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m\\\u001b[39m \u001b[38;2;255;57;43m\\\u001b[39m \u001b[38;2;255;50;36m\\\u001b[39m\u001b[38;2;255;46;33m_\u001b[39m\u001b[38;2;255;43;30m\\\u001b[39m \u001b[38;2;255;35;23m\\\u001b[39m\r\n   \u001b[38;2;255;146;123m\\\u001b[39m \u001b[38;2;255;139;117m\\\u001b[39m\u001b[38;2;255;135;113m_\u001b[39m\u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m\u001b[38;2;255;120;100m_\u001b[39m\u001b[38;2;255;117;97m\\\u001b[39m \u001b[38;2;255;109;90m\\\u001b[39m\u001b[38;2;255;106;87m_\u001b[39m\u001b[38;2;255;102;83m,\u001b[39m\u001b[38;2;255;98;80m_\u001b[39m\u001b[38;2;255;95;77m_\u001b[39m\u001b[38;2;255;91;73m/\u001b[39m \u001b[38;2;255;83;66m/\u001b[39m\u001b[38;2;255;80;63m\\\u001b[39m\u001b[38;2;255;76;60m_\u001b[39m\u001b[38;2;255;72;56m_\u001b[39m\u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m_\u001b[39m\u001b[38;2;255;61;46m\\\u001b[39m\u001b[38;2;255;57;43m\\\u001b[39m\u001b[38;2;255;54;40m/\u001b[39m\u001b[38;2;255;50;36m`\u001b[39m\u001b[38;2;255;46;33m_\u001b[39m\u001b[38;2;255;43;30m_\u001b[39m\u001b[38;2;255;39;26m_\u001b[39m\u001b[38;2;255;35;23m_\u001b[39m \u001b[38;2;255;28;16m\\\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 26698,
+        "connection": 1,
+        "type": "server",
+        "data": "    \u001b[38;2;255;139;117m\\\u001b[39m\u001b[38;2;255;135;113m/\u001b[39m\u001b[38;2;255;132;110m_\u001b[39m\u001b[38;2;255;128;107m/\u001b[39m\u001b[38;2;255;124;103m\\\u001b[39m\u001b[38;2;255;120;100m/\u001b[39m\u001b[38;2;255;117;97m_\u001b[39m\u001b[38;2;255;113;93m/\u001b[39m\u001b[38;2;255;109;90m\\\u001b[39m\u001b[38;2;255;106;87m/\u001b[39m\u001b[38;2;255;102;83m_\u001b[39m\u001b[38;2;255;98;80m_\u001b[39m\u001b[38;2;255;95;77m_\u001b[39m\u001b[38;2;255;91;73m/\u001b[39m  \u001b[38;2;255;80;63m\\\u001b[39m\u001b[38;2;255;76;60m/\u001b[39m\u001b[38;2;255;72;56m_\u001b[39m\u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m_\u001b[39m\u001b[38;2;255;61;46m_\u001b[39m\u001b[38;2;255;57;43m/\u001b[39m \u001b[38;2;255;50;36m`\u001b[39m\u001b[38;2;255;46;33m/\u001b[39m\u001b[38;2;255;43;30m_\u001b[39m\u001b[38;2;255;39;26m_\u001b[39m\u001b[38;2;255;35;23m_\u001b[39m\u001b[38;2;255;32;20m/\u001b[39m\u001b[38;2;255;28;16m>\u001b[39m \u001b[38;2;255;20;10m\\\u001b[39m\r\n                               \u001b[38;2;255;35;23m/\u001b[39m\u001b[38;2;255;32;20m\\\u001b[39m\u001b[38;2;255;28;16m_\u001b[39m\u001b[38;2;255;24;13m_\u001b[39m\u001b[38;2;255;20;10m_\u001b[39m\u001b[38;2;255;17;6m/\u001b[39m\r\n                               \u001b[38;2;255;32;20m\\\u001b[39m\u001b[38;2;255;28;16m/\u001b[39m\u001b[38;2;255;24;13m_\u001b[39m\u001b[38;2;255;20;10m_\u001b[39m\u001b[38;2;255;17;6m/\u001b[39m\r\n   \u001b[2mVersion 2.0.1\u001b[22m\r\n\r\n",
+        "binary": true
+      },
+      {
+        "at": 26698,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[1mably.com browser-based interactive CLI for Pub/Sub, Chat and Spaces\u001b[22m\r\n\r\n\u001b[1mCOMMON COMMANDS\u001b[22m\r\n  \u001b[36mhelp                                  \u001b[39mShow help for any command\r\n  \u001b[36mchannels publish [channel] [message]  \u001b[39mPublish a message to a channel\r\n  \u001b[36mchannels subscribe [channel]          \u001b[39mSubscribe to a channel\r\n  \u001b[36mspaces enter [space]                  \u001b[39mEnter a collaborative space\r\n  \u001b[36mrooms messages send [room] [message]  \u001b[39mSend a message to a chat room\r\n  \u001b[36mexit                                  \u001b[39mExit the interactive shell\r\n\r\nType \u001b[36mhelp\u001b[39m to see the complete list of commands.\r\n\r\n",
+        "binary": true
+      },
+      {
+        "at": 26698,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[1G",
+        "binary": true
+      },
+      {
+        "at": 26698,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 26698,
+        "connection": 1,
+        "type": "server",
+        "data": "\r\r\n",
+        "binary": true
+      },
+      {
+        "at": 26698,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[1G\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 26698,
+        "connection": 1,
+        "type": "server",
+        "data": "-",
+        "binary": true
+      },
+      {
+        "at": 26698,
+        "connection": 1,
+        "type": "server",
+        "data": "-",
+        "binary": true
+      },
+      {
+        "at": 26698,
+        "connection": 1,
+        "type": "server",
+        "data": "v",
+        "binary": true
+      },
+      {
+        "at": 26698,
+        "connection": 1,
+        "type": "server",
+        "data": "e",
+        "binary": true
+      },
+      {
+        "at": 26698,
+        "connection": 1,
+        "type": "server",
+        "data": "r",
+        "binary": true
+      },
+      {
+        "at": 26698,
+        "connection": 1,
+        "type": "server",
+        "data": "s",
+        "binary": true
+      },
+      {
+        "at": 26698,
+        "connection": 1,
+        "type": "server",
+        "data": "i",
+        "binary": true
+      },
+      {
+        "at": 26698,
+        "connection": 1,
+        "type": "server",
+        "data": "o",
+        "binary": true
+      },
+      {
+        "at": 26698,
+        "connection": 1,
+        "type": "server",
+        "data": "n\r\r\n",
+        "binary": true
+      },
+      {
+        "at": 26698,
+        "connection": 1,
+        "type": "server",
+        "data": "Version: 2.0.1\r\n",
+        "binary": true
+      },
+      {
+        "at": 26698,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[1G\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 36676,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "\r"
+      },
+      {
+        "at": 36859,
+        "connection": 1,
+        "type": "server",
+        "data": "\r\r\n",
+        "binary": true
+      },
+      {
+        "at": 36859,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[1G\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 37185,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "-"
+      },
+      {
+        "at": 37185,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "-"
+      },
+      {
+        "at": 37186,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "v"
+      },
+      {
+        "at": 37186,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "e"
+      },
+      {
+        "at": 37187,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "r"
+      },
+      {
+        "at": 37187,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "s"
+      },
+      {
+        "at": 37188,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "i"
+      },
+      {
+        "at": 37188,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "o"
+      },
+      {
+        "at": 37189,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "n"
+      },
+      {
+        "at": 37191,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "\r"
+      },
+      {
+        "at": 37565,
+        "connection": 1,
+        "type": "server",
+        "data": "-",
+        "binary": true
+      },
+      {
+        "at": 37573,
+        "connection": 1,
+        "type": "server",
+        "data": "-v",
+        "binary": true
+      },
+      {
+        "at": 37573,
+        "connection": 1,
+        "type": "server",
+        "data": "e",
+        "binary": true
+      },
+      {
+        "at": 37573,
+        "connection": 1,
+        "type": "server",
+        "data": "rsion\r\r\nVersion: 2.0.1\r\n",
+        "binary": true
+      },
+      {
+        "at": 37627,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[1G",
+        "binary": true
+      },
+      {
+        "at": 37627,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 39311,
+        "connection": 1,
+        "type": "close",
+        "by": "client",
+        "code": 1001,
+        "reason": ""
+      }
+    ],
+    "Session Resume E2E Tests > handles session timeout gracefully": [
+      {
+        "at": 598,
+        "connection": 0,
+        "type": "open",
+        "url": "/"
+      },
+      {
+        "at": 614,
+        "connection": 0,
+        "type": "client",
+        "kind": "auth",
+        "data": "{\"environmentVariables\":{\"ABLY_WEB_CLI_MODE\":\"true\",\"PS1\":\"ably> \"},\"config\":\"REDACTED\",\"signature\":\"REDACTED\",\"apiKey\":\"REDACTED\",\"ciAuthToken\":\"REDACTED\"}"
+      },
+      {
+        "at": 3522,
+        "connection": 0,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"status\",\"payload\":\"connecting\"}",
+        "binary": true
+      },
+      {
+        "at": 3973,
+        "connection": 0,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"status\",\"payload\":\"connected\"}",
+        "binary": true
+      },
+      {
+        "at": 3973,
+        "connection": 0,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"hello\",\"sessionId\":\"1603e388-2e75-4f01-9d86-b4f83a413a61\"}",
+        "binary": true
+      },
+      {
+        "at": 5391,
+        "connection": 0,
+        "type": "server",
+        "data": " \u001b[38;2;255;172;147m_\u001b[39m\u001b[38;2;255;169;143m_\u001b[39m\u001b[38;2;255;165;140m_\u001b[39m\u001b[38;2;255;161;137m_\u001b[39m\u001b[38;2;255;157;133m_\u001b[39m\u001b[38;2;255;154;130m_\u001b[39m  \u001b[38;2;255;143;120m_\u001b[39m\u001b[38;2;255;139;117m_\u001b[39m       \u001b[38;2;255;109;90m_\u001b[39m\u001b[38;2;255;106;87m_\u001b[39m\u001b[38;2;255;102;83m_\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 5393,
+        "connection": 0,
+        "type": "server",
+        "data": "\u001b[38;2;255;172;147m/\u001b[39m\u001b[38;2;255;169;143m\\\u001b[39m  \u001b[38;2;255;157;133m_\u001b[39m  \u001b[38;2;255;146;123m\\\u001b[39m\u001b[38;2;255;143;120m/\u001b[39m\u001b[38;2;255;139;117m\\\u001b[39m \u001b[38;2;255;132;110m\\\u001b[39m     \u001b[38;2;255;109;90m/\u001b[39m\u001b[38;2;255;106;87m\\\u001b[39m\u001b[38;2;255;102;83m_\u001b[39m \u001b[38;2;255;95;77m\\\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 5393,
+        "connection": 0,
+        "type": "server",
+        "data": "\u001b[38;2;255;169;143m\\\u001b[39m \u001b[38;2;255;161;137m\\\u001b[39m \u001b[38;2;255;154;130m\\\u001b[39m\u001b[38;2;255;150;127mL\u001b[39m\u001b[38;2;255;146;123m\\\u001b[39m \u001b[38;2;255;139;117m\\\u001b[39m \u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m\u001b[38;2;255;120;100m_\u001b[39m\u001b[38;2;255;117;97m_\u001b[39m\u001b[38;2;255;113;93m_\u001b[39m\u001b[38;2;255;109;90m_\u001b[39m\u001b[38;2;255;106;87m\\\u001b[39m\u001b[38;2;255;102;83m/\u001b[39m\u001b[38;2;255;98;80m/\u001b[39m\u001b[38;2;255;95;77m\\\u001b[39m \u001b[38;2;255;87;70m\\\u001b[39m    \u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m_\u001b[39m  \u001b[38;2;255;54;40m_\u001b[39m\u001b[38;2;255;50;36m_\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 5395,
+        "connection": 0,
+        "type": "server",
+        "data": " \u001b[38;2;255;161;137m\\\u001b[39m \u001b[38;2;255;154;130m\\\u001b[39m  \u001b[38;2;255;143;120m_\u001b[39m\u001b[38;2;255;139;117m_\u001b[39m \u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m \u001b[38;2;255;117;97m'\u001b[39m\u001b[38;2;255;113;93m_\u001b[39m\u001b[38;2;255;109;90m_\u001b[39m\u001b[38;2;255;106;87m`\u001b[39m\u001b[38;2;255;102;83m\\\u001b[39m \u001b[38;2;255;95;77m\\\u001b[39m \u001b[38;2;255;87;70m\\\u001b[39m \u001b[38;2;255;80;63m\\\u001b[39m  \u001b[38;2;255;69;53m/\u001b[39m\u001b[38;2;255;65;50m\\\u001b[39m \u001b[38;2;255;57;43m\\\u001b[39m\u001b[38;2;255;54;40m/\u001b[39m\u001b[38;2;255;50;36m\\\u001b[39m \u001b[38;2;255;43;30m\\\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 5395,
+        "connection": 0,
+        "type": "server",
+        "data": "  \u001b[38;2;255;154;130m\\\u001b[39m \u001b[38;2;255;146;123m\\\u001b[39m \u001b[38;2;255;139;117m\\\u001b[39m\u001b[38;2;255;135;113m/\u001b[39m\u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m \u001b[38;2;255;117;97m\\\u001b[39m \u001b[38;2;255;109;90m\\\u001b[39m\u001b[38;2;255;106;87mL\u001b[39m\u001b[38;2;255;102;83m\\\u001b[39m \u001b[38;2;255;95;77m\\\u001b[39m \u001b[38;2;255;87;70m\\\u001b[39m\u001b[38;2;255;83;66m_\u001b[39m\u001b[38;2;255;80;63m\\\u001b[39m \u001b[38;2;255;72;56m\\\u001b[39m\u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m\\\u001b[39m \u001b[38;2;255;57;43m\\\u001b[39m \u001b[38;2;255;50;36m\\\u001b[39m\u001b[38;2;255;46;33m_\u001b[39m\u001b[38;2;255;43;30m\\\u001b[39m \u001b[38;2;255;35;23m\\\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 5447,
+        "connection": 0,
+        "type": "server",
+        "data": "   \u001b[38;2;255;146;123m\\\u001b[39m \u001b[38;2;255;139;117m\\\u001b[39m\u001b[38;2;255;135;113m_\u001b[39m\u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m\u001b[38;2;255;120;100m_\u001b[39m\u001b[38;2;255;117;97m\\\u001b[39m \u001b[38;2;255;109;90m\\\u001b[39m\u001b[38;2;255;106;87m_\u001b[39m\u001b[38;2;255;102;83m,\u001b[39m\u001b[38;2;255;98;80m_\u001b[39m\u001b[38;2;255;95;77m_\u001b[39m\u001b[38;2;255;91;73m/\u001b[39m \u001b[38;2;255;83;66m/\u001b[39m\u001b[38;2;255;80;63m\\\u001b[39m\u001b[38;2;255;76;60m_\u001b[39m\u001b[38;2;255;72;56m_\u001b[39m\u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m_\u001b[39m\u001b[38;2;255;61;46m\\\u001b[39m\u001b[38;2;255;57;43m\\\u001b[39m\u001b[38;2;255;54;40m/\u001b[39m\u001b[38;2;255;50;36m`\u001b[39m\u001b[38;2;255;46;33m_\u001b[39m\u001b[38;2;255;43;30m_\u001b[39m\u001b[38;2;255;39;26m_\u001b[39m\u001b[38;2;255;35;23m_\u001b[39m \u001b[38;2;255;28;16m\\\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 5455,
+        "connection": 0,
+        "type": "server",
+        "data": "    \u001b[38;2;255;139;117m\\\u001b[39m\u001b[38;2;255;135;113m/\u001b[39m\u001b[38;2;255;132;110m_\u001b[39m\u001b[38;2;255;128;107m/\u001b[39m\u001b[38;2;255;124;103m\\\u001b[39m\u001b[38;2;255;120;100m/\u001b[39m\u001b[38;2;255;117;97m_\u001b[39m\u001b[38;2;255;113;93m/\u001b[39m\u001b[38;2;255;109;90m\\\u001b[39m\u001b[38;2;255;106;87m/\u001b[39m\u001b[38;2;255;102;83m_\u001b[39m\u001b[38;2;255;98;80m_\u001b[39m\u001b[38;2;255;95;77m_\u001b[39m\u001b[38;2;255;91;73m/\u001b[39m  \u001b[38;2;255;80;63m\\\u001b[39m\u001b[38;2;255;76;60m/\u001b[39m\u001b[38;2;255;72;56m_\u001b[39m\u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m_\u001b[39m\u001b[38;2;255;61;46m_\u001b[39m\u001b[38;2;255;57;43m/\u001b[39m \u001b[38;2;255;50;36m`\u001b[39m\u001b[38;2;255;46;33m/\u001b[39m\u001b[38;2;255;43;30m_\u001b[39m\u001b[38;2;255;39;26m_\u001b[39m\u001b[38;2;255;35;23m_\u001b[39m\u001b[38;2;255;32;20m/\u001b[39m\u001b[38;2;255;28;16m>\u001b[39m \u001b[38;2;255;20;10m\\\u001b[39m\r\n                               \u001b[38;2;255;35;23m/\u001b[39m\u001b[38;2;255;32;20m\\\u001b[39m\u001b[38;2;255;28;16m_\u001b[39m\u001b[38;2;255;24;13m_\u001b[39m\u001b[38;2;255;20;10m_\u001b[39m\u001b[38;2;255;17;6m/\u001b[39m\r\n                               \u001b[38;2;255;32;20m\\\u001b[39m\u001b[38;2;255;28;16m/\u001b[39m\u001b[38;2;255;24;13m_\u001b[39m\u001b[38;2;255;20;10m_\u001b[39m\u001b[38;2;255;17;6m/\u001b[39m\r\n   \u001b[2mVersion 2.0.1\u001b[22m\r\n\r\n\u001b[1mably.com browser-based interactive CLI for Pub/Sub, Chat and Spaces\u001b[22m\r\n",
+        "binary": true
+      },
+      {
+        "at": 5455,
+        "connection": 0,
+        "type": "server",
+        "data": "\r\n\u001b[1mCOMMON COMMANDS\u001b[22m\r\n",
+        "binary": true
+      },
+      {
+        "at": 5458,
+        "connection": 0,
+        "type": "server",
+        "data": "  \u001b[36mhelp                                  \u001b[39mShow help for any command\r\n",
+        "binary": true
+      },
+      {
+        "at": 5540,
+        "connection": 0,
+        "type": "server",
+        "data": "  \u001b[36mchannels publish [channel] [message]  \u001b[39mPublish a message to a channel\r\n  \u001b[36mchannels subscribe [channel]          \u001b[39mSubscribe to a channel\r\n  \u001b[36mspaces enter [space]                  \u001b[39mEnter a collaborative space\r\n  \u001b[36mrooms messages send [room] [message]  \u001b[39mSend a message to a chat room\r\n",
+        "binary": true
+      },
+      {
+        "at": 5540,
+        "connection": 0,
+        "type": "server",
+        "data": "  \u001b[36mexit                                  \u001b[39mExit the interactive shell\r\n\r\nType \u001b[36mhelp\u001b[39m to see the complete list of commands.\r\n\r\n",
+        "binary": true
+      },
+      {
+        "at": 5540,
+        "connection": 0,
+        "type": "server",
+        "data": "\u001b[1G\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 11954,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "\r"
+      },
+      {
+        "at": 12131,
+        "connection": 0,
+        "type": "server",
+        "data": "\r\r\n",
+        "binary": true
+      },
+      {
+        "at": 12131,
+        "connection": 0,
+        "type": "server",
+        "data": "\u001b[1G\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 12460,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "-"
+      },
+      {
+        "at": 12461,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "-"
+      },
+      {
+        "at": 12461,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "v"
+      },
+      {
+        "at": 12462,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "e"
+      },
+      {
+        "at": 12462,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "r"
+      },
+      {
+        "at": 12463,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "s"
+      },
+      {
+        "at": 12463,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "i"
+      },
+      {
+        "at": 12463,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "o"
+      },
+      {
+        "at": 12464,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "n"
+      },
+      {
+        "at": 12465,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "\r"
+      },
+      {
+        "at": 12624,
+        "connection": 0,
+        "type": "server",
+        "data": "-",
+        "binary": true
+      },
+      {
+        "at": 12627,
+        "connection": 0,
+        "type": "server",
+        "data": "-",
+        "binary": true
+      },
+      {
+        "at": 15831,
+        "connection": 0,
+        "type": "server",
+        "data": "versio",
+        "binary": true
+      },
+      {
+        "at": 15831,
+        "connection": 0,
+        "type": "server",
+        "data": "n",
+        "binary": true
+      },
+      {
+        "at": 15831,
+        "connection": 0,
+        "type": "server",
+        "data": "\r\r\n",
+        "binary": true
+      },
+      {
+        "at": 15831,
+        "connection": 0,
+        "type": "server",
+        "data": "Version: 2.0.1\r\n",
+        "binary": true
+      },
+      {
+        "at": 15832,
+        "connection": 0,
+        "type": "server",
+        "data": "\u001b[1G",
+        "binary": true
+      },
+      {
+        "at": 15832,
+        "connection": 0,
+        "type": "server",
+        "data": "\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 15845,
+        "connection": 0,
+        "type": "close",
+        "by": "client",
+        "code": 1005,
+        "reason": ""
+      },
+      {
+        "at": 17850,
+        "connection": 1,
+        "type": "open",
+        "url": "/"
+      },
+      {
+        "at": 17851,
+        "connection": 1,
+        "type": "client",
+        "kind": "auth-resume",
+        "data": "{\"environmentVariables\":{\"ABLY_WEB_CLI_MODE\":\"true\",\"PS1\":\"ably> \"},\"config\":\"REDACTED\",\"signature\":\"REDACTED\",\"apiKey\":\"REDACTED\",\"sessionId\":\"1603e388-2e75-4f01-9d86-b4f83a413a61\",\"ciAuthToken\":\"REDACTED\"}"
+      },
+      {
+        "at": 18476,
+        "connection": 1,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"status\",\"payload\":\"connecting\"}",
+        "binary": true
+      },
+      {
+        "at": 18836,
+        "connection": 1,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"status\",\"payload\":\"connected\"}",
+        "binary": true
+      },
+      {
+        "at": 18836,
+        "connection": 1,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"hello\",\"sessionId\":\"1603e388-2e75-4f01-9d86-b4f83a413a61\"}",
+        "binary": true
+      },
+      {
+        "at": 18836,
+        "connection": 1,
+        "type": "server",
+        "data": " \u001b[38;2;255;172;147m_\u001b[39m\u001b[38;2;255;169;143m_\u001b[39m\u001b[38;2;255;165;140m_\u001b[39m\u001b[38;2;255;161;137m_\u001b[39m\u001b[38;2;255;157;133m_\u001b[39m\u001b[38;2;255;154;130m_\u001b[39m  \u001b[38;2;255;143;120m_\u001b[39m\u001b[38;2;255;139;117m_\u001b[39m       \u001b[38;2;255;109;90m_\u001b[39m\u001b[38;2;255;106;87m_\u001b[39m\u001b[38;2;255;102;83m_\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 18836,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[38;2;255;172;147m/\u001b[39m\u001b[38;2;255;169;143m\\\u001b[39m  \u001b[38;2;255;157;133m_\u001b[39m  \u001b[38;2;255;146;123m\\\u001b[39m\u001b[38;2;255;143;120m/\u001b[39m\u001b[38;2;255;139;117m\\\u001b[39m \u001b[38;2;255;132;110m\\\u001b[39m     \u001b[38;2;255;109;90m/\u001b[39m\u001b[38;2;255;106;87m\\\u001b[39m\u001b[38;2;255;102;83m_\u001b[39m \u001b[38;2;255;95;77m\\\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 18836,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[38;2;255;169;143m\\\u001b[39m \u001b[38;2;255;161;137m\\\u001b[39m \u001b[38;2;255;154;130m\\\u001b[39m\u001b[38;2;255;150;127mL\u001b[39m\u001b[38;2;255;146;123m\\\u001b[39m \u001b[38;2;255;139;117m\\\u001b[39m \u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m\u001b[38;2;255;120;100m_\u001b[39m\u001b[38;2;255;117;97m_\u001b[39m\u001b[38;2;255;113;93m_\u001b[39m\u001b[38;2;255;109;90m_\u001b[39m\u001b[38;2;255;106;87m\\\u001b[39m\u001b[38;2;255;102;83m/\u001b[39m\u001b[38;2;255;98;80m/\u001b[39m\u001b[38;2;255;95;77m\\\u001b[39m \u001b[38;2;255;87;70m\\\u001b[39m    \u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m_\u001b[39m  \u001b[38;2;255;54;40m_\u001b[39m\u001b[38;2;255;50;36m_\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 18836,
+        "connection": 1,
+        "type": "server",
+        "data": " \u001b[38;2;255;161;137m\\\u001b[39m \u001b[38;2;255;154;130m\\\u001b[39m  \u001b[38;2;255;143;120m_\u001b[39m\u001b[38;2;255;139;117m_\u001b[39m \u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m \u001b[38;2;255;117;97m'\u001b[39m\u001b[38;2;255;113;93m_\u001b[39m\u001b[38;2;255;109;90m_\u001b[39m\u001b[38;2;255;106;87m`\u001b[39m\u001b[38;2;255;102;83m\\\u001b[39m \u001b[38;2;255;95;77m\\\u001b[39m \u001b[38;2;255;87;70m\\\u001b[39m \u001b[38;2;255;80;63m\\\u001b[39m  \u001b[38;2;255;69;53m/\u001b[39m\u001b[38;2;255;65;50m\\\u001b[39m \u001b[38;2;255;57;43m\\\u001b[39m\u001b[38;2;255;54;40m/\u001b[39m\u001b[38;2;255;50;36m\\\u001b[39m \u001b[38;2;255;43;30m\\\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 18836,
+        "connection": 1,
+        "type": "server",
+        "data": "  \u001b[38;2;255;154;130m\\\u001b[39m \u001b[38;2;255;146;123m\\\u001b[39m \u001b[38;2;255;139;117m\\\u001b[39m\u001b[38;2;255;135;113m/\u001b[39m\u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m \u001b[38;2;255;117;97m\\\u001b[39m \u001b[38;2;255;109;90m\\\u001b[39m\u001b[38;2;255;106;87mL\u001b[39m\u001b[38;2;255;102;83m\\\u001b[39m \u001b[38;2;255;95;77m\\\u001b[39m \u001b[38;2;255;87;70m\\\u001b[39m\u001b[38;2;255;83;66m_\u001b[39m\u001b[38;2;255;80;63m\\\u001b[39m \u001b[38;2;255;72;56m\\\u001b[39m\u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m\\\u001b[39m \u001b[38;2;255;57;43m\\\u001b[39m \u001b[38;2;255;50;36m\\\u001b[39m\u001b[38;2;255;46;33m_\u001b[39m\u001b[38;2;255;43;30m\\\u001b[39m \u001b[38;2;255;35;23m\\\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 18836,
+        "connection": 1,
+        "type": "server",
+        "data": "   \u001b[38;2;255;146;123m\\\u001b[39m \u001b[38;2;255;139;117m\\\u001b[39m\u001b[38;2;255;135;113m_\u001b[39m\u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m\u001b[38;2;255;120;100m_\u001b[39m\u001b[38;2;255;117;97m\\\u001b[39m \u001b[38;2;255;109;90m\\\u001b[39m\u001b[38;2;255;106;87m_\u001b[39m\u001b[38;2;255;102;83m,\u001b[39m\u001b[38;2;255;98;80m_\u001b[39m\u001b[38;2;255;95;77m_\u001b[39m\u001b[38;2;255;91;73m/\u001b[39m \u001b[38;2;255;83;66m/\u001b[39m\u001b[38;2;255;80;63m\\\u001b[39m\u001b[38;2;255;76;60m_\u001b[39m\u001b[38;2;255;72;56m_\u001b[39m\u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m_\u001b[39m\u001b[38;2;255;61;46m\\\u001b[39m\u001b[38;2;255;57;43m\\\u001b[39m\u001b[38;2;255;54;40m/\u001b[39m\u001b[38;2;255;50;36m`\u001b[39m\u001b[38;2;255;46;33m_\u001b[39m\u001b[38;2;255;43;30m_\u001b[39m\u001b[38;2;255;39;26m_\u001b[39m\u001b[38;2;255;35;23m_\u001b[39m \u001b[38;2;255;28;16m\\\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 18837,
+        "connection": 1,
+        "type": "server",
+        "data": "    \u001b[38;2;255;139;117m\\\u001b[39m\u001b[38;2;255;135;113m/\u001b[39m\u001b[38;2;255;132;110m_\u001b[39m\u001b[38;2;255;128;107m/\u001b[39m\u001b[38;2;255;124;103m\\\u001b[39m\u001b[38;2;255;120;100m/\u001b[39m\u001b[38;2;255;117;97m_\u001b[39m\u001b[38;2;255;113;93m/\u001b[39m\u001b[38;2;255;109;90m\\\u001b[39m\u001b[38;2;255;106;87m/\u001b[39m\u001b[38;2;255;102;83m_\u001b[39m\u001b[38;2;255;98;80m_\u001b[39m\u001b[38;2;255;95;77m_\u001b[39m\u001b[38;2;255;91;73m/\u001b[39m  \u001b[38;2;255;80;63m\\\u001b[39m\u001b[38;2;255;76;60m/\u001b[39m\u001b[38;2;255;72;56m_\u001b[39m\u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m_\u001b[39m\u001b[38;2;255;61;46m_\u001b[39m\u001b[38;2;255;57;43m/\u001b[39m \u001b[38;2;255;50;36m`\u001b[39m\u001b[38;2;255;46;33m/\u001b[39m\u001b[38;2;255;43;30m_\u001b[39m\u001b[38;2;255;39;26m_\u001b[39m\u001b[38;2;255;35;23m_\u001b[39m\u001b[38;2;255;32;20m/\u001b[39m\u001b[38;2;255;28;16m>\u001b[39m \u001b[38;2;255;20;10m\\\u001b[39m\r\n                               \u001b[38;2;255;35;23m/\u001b[39m\u001b[38;2;255;32;20m\\\u001b[39m\u001b[38;2;255;28;16m_\u001b[39m\u001b[38;2;255;24;13m_\u001b[39m\u001b[38;2;255;20;10m_\u001b[39m\u001b[38;2;255;17;6m/\u001b[39m\r\n                               \u001b[38;2;255;32;20m\\\u001b[39m\u001b[38;2;255;28;16m/\u001b[39m\u001b[38;2;255;24;13m_\u001b[39m\u001b[38;2;255;20;10m_\u001b[39m\u001b[38;2;255;17;6m/\u001b[39m\r\n   \u001b[2mVersion 2.0.1\u001b[22m\r\n\r\n\u001b[1mably.com browser-based interactive CLI for Pub/Sub, Chat and Spaces\u001b[22m\r\n",
+        "binary": true
+      },
+      {
+        "at": 18837,
+        "connection": 1,
+        "type": "server",
+        "data": "\r\n\u001b[1mCOMMON COMMANDS\u001b[22m\r\n",
+        "binary": true
+      },
+      {
+        "at": 18837,
+        "connection": 1,
+        "type": "server",
+        "data": "  \u001b[36mhelp                                  \u001b[39mShow help for any command\r\n",
+        "binary": true
+      },
+      {
+        "at": 18837,
+        "connection": 1,
+        "type": "server",
+        "data": "  \u001b[36mchannels publish [channel] [message]  \u001b[39mPublish a message to a channel\r\n  \u001b[36mchannels subscribe [channel]          \u001b[39mSubscribe to a channel\r\n  \u001b[36mspaces enter [space]                  \u001b[39mEnter a collaborative space\r\n  \u001b[36mrooms messages send [room] [message]  \u001b[39mSend a message to a chat room\r\n",
+        "binary": true
+      },
+      {
+        "at": 18837,
+        "connection": 1,
+        "type": "server",
+        "data": "  \u001b[36mexit                                  \u001b[39mExit the interactive shell\r\n\r\nType \u001b[36mhelp\u001b[39m to see the complete list of commands.\r\n\r\n",
+        "binary": true
+      },
+      {
+        "at": 18837,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[1G\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 18837,
+        "connection": 1,
+        "type": "server",
+        "data": "\r\r\n",
+        "binary": true
+      },
+      {
+        "at": 18837,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[1G\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 18837,
+        "connection": 1,
+        "type": "server",
+        "data": "-",
+        "binary": true
+      },
+      {
+        "at": 18837,
+        "connection": 1,
+        "type": "server",
+        "data": "-",
+        "binary": true
+      },
+      {
+        "at": 18837,
+        "connection": 1,
+        "type": "server",
+        "data": "versio",
+        "binary": true
+      },
+      {
+        "at": 18837,
+        "connection": 1,
+        "type": "server",
+        "data": "n",
+        "binary": true
+      },
+      {
+        "at": 18837,
+        "connection": 1,
+        "type": "server",
+        "data": "\r\r\n",
+        "binary": true
+      },
+      {
+        "at": 18837,
+        "connection": 1,
+        "type": "server",
+        "data": "Version: 2.0.1\r\n",
+        "binary": true
+      },
+      {
+        "at": 18837,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[1G",
+        "binary": true
+      },
+      {
+        "at": 18837,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 28270,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "\r"
+      },
+      {
+        "at": 28776,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "h"
+      },
+      {
+        "at": 28776,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "e"
+      },
+      {
+        "at": 28776,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "l"
+      },
+      {
+        "at": 28776,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "p"
+      },
+      {
+        "at": 28777,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": " "
+      },
+      {
+        "at": 28778,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "c"
+      },
+      {
+        "at": 28778,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "h"
+      },
+      {
+        "at": 28778,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "a"
+      },
+      {
+        "at": 28778,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "n"
+      },
+      {
+        "at": 28778,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "n"
+      },
+      {
+        "at": 28779,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "e"
+      },
+      {
+        "at": 28779,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "l"
+      },
+      {
+        "at": 28779,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "s"
+      },
+      {
+        "at": 28781,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "\r"
+      },
+      {
+        "at": 28922,
+        "connection": 1,
+        "type": "server",
+        "data": "\r\r\n",
+        "binary": true
+      },
+      {
+        "at": 28922,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[1G",
+        "binary": true
+      },
+      {
+        "at": 28925,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 30654,
+        "connection": 1,
+        "type": "server",
+        "data": "h",
+        "binary": true
+      },
+      {
+        "at": 30655,
+        "connection": 1,
+        "type": "server",
+        "data": "e",
+        "binary": true
+      },
+      {
+        "at": 30655,
+        "connection": 1,
+        "type": "server",
+        "data": "lp",
+        "binary": true
+      },
+      {
+        "at": 30655,
+        "connection": 1,
+        "type": "server",
+        "data": " ch",
+        "binary": true
+      },
+      {
+        "at": 30657,
+        "connection": 1,
+        "type": "server",
+        "data": "annels\r\r\n",
+        "binary": true
+      },
+      {
+        "at": 30683,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[1m\u001b[1mUSAGE\u001b[1m\u001b[22m\r\n  \u001b[32m$\u001b[39m \u001b[36mably\u001b[39m \u001b[36mchannels\u001b[39m\r\n\r\n\u001b[1m\u001b[1mDESCRIPTION\u001b[1m\u001b[22m\r\n  Interact with Ably Pub/Sub channels\r\n\r\n\u001b[1m\u001b[1mEXAMPLES\u001b[1m\u001b[22m\r\n  \u001b[32m$\u001b[39m ably channels publish my-channel '{\"name\":\"message\",\"data\":\"Hello, World\"}'\r\n\r\n  \u001b[32m$\u001b[39m ably channels subscribe my-channel\r\n\r\n  \u001b[32m$\u001b[39m ably channels list\r\n\r\n\u001b[1mCOMMANDS\u001b[22m\r\n  \u001b[36mchannels annotations    \u001b[39m\u001b[97mManage annotations on Ably Pub/Sub channel messages\u001b[39m\r\n  \u001b[36mchannels append         \u001b[39m\u001b[97mAppend data to a message on an Ably channel\u001b[39m\r\n  \u001b[36mchannels batch-publish  \u001b[39m\u001b[97mPublish messages to multiple Ably channels with a single request\u001b[39m\r\n  \u001b[36mchannels delete         \u001b[39m\u001b[97mDelete a message on an Ably channel\u001b[39m\r\n  \u001b[36mchannels get-message    \u001b[39m\u001b[97mGet the latest version of a message on an Ably channel. Requires `mutableMessages` enabled on the channel rule.\u001b[39m\r\n  \u001b[36mchannels history        \u001b[39m\u001b[97mRetrieve message history for a channel\u001b[39m\r\n  \u001b[36mchannels inspect        \u001b[39m\u001b[97mOpen the Ably dashboard to inspect a specific channel\u001b[39m\r\n  \u001b[36mchannels list           \u001b[39m\u001b[97mList active channels using the channel enumeration API\u001b[39m\r\n  \u001b[36mchannels occupancy      \u001b[39m\u001b[97mGet occupancy metrics for a channel\u001b[39m\r\n  \u001b[36mchannels presence       \u001b[39m\u001b[97mManage presence on Ably channels\u001b[39m\r\n  \u001b[36mchannels publish        \u001b[39m\u001b[97mPublish a message to an Ably channel\u001b[39m\r\n  \u001b[36mchannels subscribe      \u001b[39m\u001b[97mSubscribe to messages published on one or more Ably channels\u001b[39m\r\n  \u001b[36mchannels update         \u001b[39m\u001b[97mUpdate a message on an Ably channel\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 30833,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[1G\u001b[0Jably> \u001b[7G",
+        "binary": true
+      }
+    ],
+    "Session Resume E2E Tests > preserves session across page reload when resumeOnReload is enabled": [
+      {
+        "at": 604,
+        "connection": 0,
+        "type": "open",
+        "url": "/"
+      },
+      {
+        "at": 623,
+        "connection": 0,
+        "type": "client",
+        "kind": "auth",
+        "data": "{\"environmentVariables\":{\"ABLY_WEB_CLI_MODE\":\"true\",\"PS1\":\"ably> \"},\"config\":\"REDACTED\",\"signature\":\"REDACTED\",\"apiKey\":\"REDACTED\",\"ciAuthToken\":\"REDACTED\"}"
+      },
+      {
+        "at": 4896,
+        "connection": 0,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"status\",\"payload\":\"connecting\"}",
+        "binary": true
+      },
+      {
+        "at": 5348,
+        "connection": 0,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"status\",\"payload\":\"connected\"}",
+        "binary": true
+      },
+      {
+        "at": 5348,
+        "connection": 0,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"hello\",\"sessionId\":\"86eacfb6-d6c2-49b6-a25c-4f1af491a143\"}",
+        "binary": true
+      },
+      {
+        "at": 6803,
+        "connection": 0,
+        "type": "server",
+        "data": " \u001b[38;2;255;172;147m_\u001b[39m\u001b[38;2;255;169;143m_\u001b[39m\u001b[38;2;255;165;140m_\u001b[39m\u001b[38;2;255;161;137m_\u001b[39m\u001b[38;2;255;157;133m_\u001b[39m\u001b[38;2;255;154;130m_\u001b[39m  \u001b[38;2;255;143;120m_\u001b[39m\u001b[38;2;255;139;117m_\u001b[39m       \u001b[38;2;255;109;90m_\u001b[39m\u001b[38;2;255;106;87m_\u001b[39m\u001b[38;2;255;102;83m_\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 6804,
+        "connection": 0,
+        "type": "server",
+        "data": "\u001b[38;2;255;172;147m/\u001b[39m\u001b[38;2;255;169;143m\\\u001b[39m  \u001b[38;2;255;157;133m_\u001b[39m  \u001b[38;2;255;146;123m\\\u001b[39m\u001b[38;2;255;143;120m/\u001b[39m\u001b[38;2;255;139;117m\\\u001b[39m \u001b[38;2;255;132;110m\\\u001b[39m     \u001b[38;2;255;109;90m/\u001b[39m\u001b[38;2;255;106;87m\\\u001b[39m\u001b[38;2;255;102;83m_\u001b[39m \u001b[38;2;255;95;77m\\\u001b[39m\r\n\u001b[38;2;255;169;143m\\\u001b[39m \u001b[38;2;255;161;137m\\\u001b[39m \u001b[38;2;255;154;130m\\\u001b[39m\u001b[38;2;255;150;127mL\u001b[39m\u001b[38;2;255;146;123m\\\u001b[39m \u001b[38;2;255;139;117m\\\u001b[39m \u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m\u001b[38;2;255;120;100m_\u001b[39m\u001b[38;2;255;117;97m_\u001b[39m\u001b[38;2;255;113;93m_\u001b[39m\u001b[38;2;255;109;90m_\u001b[39m\u001b[38;2;255;106;87m\\\u001b[39m\u001b[38;2;255;102;83m/\u001b[39m\u001b[38;2;255;98;80m/\u001b[39m\u001b[38;2;255;95;77m\\\u001b[39m \u001b[38;2;255;87;70m\\\u001b[39m    \u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m_\u001b[39m  \u001b[38;2;255;54;40m_\u001b[39m\u001b[38;2;255;50;36m_\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 6805,
+        "connection": 0,
+        "type": "server",
+        "data": " \u001b[38;2;255;161;137m\\\u001b[39m \u001b[38;2;255;154;130m\\\u001b[39m  \u001b[38;2;255;143;120m_\u001b[39m\u001b[38;2;255;139;117m_\u001b[39m \u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m \u001b[38;2;255;117;97m'\u001b[39m\u001b[38;2;255;113;93m_\u001b[39m\u001b[38;2;255;109;90m_\u001b[39m\u001b[38;2;255;106;87m`\u001b[39m\u001b[38;2;255;102;83m\\\u001b[39m \u001b[38;2;255;95;77m\\\u001b[39m \u001b[38;2;255;87;70m\\\u001b[39m \u001b[38;2;255;80;63m\\\u001b[39m  \u001b[38;2;255;69;53m/\u001b[39m\u001b[38;2;255;65;50m\\\u001b[39m \u001b[38;2;255;57;43m\\\u001b[39m\u001b[38;2;255;54;40m/\u001b[39m\u001b[38;2;255;50;36m\\\u001b[39m \u001b[38;2;255;43;30m\\\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 6805,
+        "connection": 0,
+        "type": "server",
+        "data": "  \u001b[38;2;255;154;130m\\\u001b[39m \u001b[38;2;255;146;123m\\\u001b[39m \u001b[38;2;255;139;117m\\\u001b[39m\u001b[38;2;255;135;113m/\u001b[39m\u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m \u001b[38;2;255;117;97m\\\u001b[39m \u001b[38;2;255;109;90m\\\u001b[39m\u001b[38;2;255;106;87mL\u001b[39m\u001b[38;2;255;102;83m\\\u001b[39m \u001b[38;2;255;95;77m\\\u001b[39m \u001b[38;2;255;87;70m\\\u001b[39m\u001b[38;2;255;83;66m_\u001b[39m\u001b[38;2;255;80;63m\\\u001b[39m \u001b[38;2;255;72;56m\\\u001b[39m\u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m\\\u001b[39m \u001b[38;2;255;57;43m\\\u001b[39m \u001b[38;2;255;50;36m\\\u001b[39m\u001b[38;2;255;46;33m_\u001b[39m\u001b[38;2;255;43;30m\\\u001b[39m \u001b[38;2;255;35;23m\\\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 6805,
+        "connection": 0,
+        "type": "server",
+        "data": "   \u001b[38;2;255;146;123m\\\u001b[39m \u001b[38;2;255;139;117m\\\u001b[39m\u001b[38;2;255;135;113m_\u001b[39m\u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m\u001b[38;2;255;120;100m_\u001b[39m\u001b[38;2;255;117;97m\\\u001b[39m \u001b[38;2;255;109;90m\\\u001b[39m\u001b[38;2;255;106;87m_\u001b[39m\u001b[38;2;255;102;83m,\u001b[39m\u001b[38;2;255;98;80m_\u001b[39m\u001b[38;2;255;95;77m_\u001b[39m\u001b[38;2;255;91;73m/\u001b[39m \u001b[38;2;255;83;66m/\u001b[39m\u001b[38;2;255;80;63m\\\u001b[39m\u001b[38;2;255;76;60m_\u001b[39m\u001b[38;2;255;72;56m_\u001b[39m\u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m_\u001b[39m\u001b[38;2;255;61;46m\\\u001b[39m\u001b[38;2;255;57;43m\\\u001b[39m\u001b[38;2;255;54;40m/\u001b[39m\u001b[38;2;255;50;36m`\u001b[39m\u001b[38;2;255;46;33m_\u001b[39m\u001b[38;2;255;43;30m_\u001b[39m\u001b[38;2;255;39;26m_\u001b[39m\u001b[38;2;255;35;23m_\u001b[39m \u001b[38;2;255;28;16m\\\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 6809,
+        "connection": 0,
+        "type": "server",
+        "data": "    \u001b[38;2;255;139;117m\\\u001b[39m\u001b[38;2;255;135;113m/\u001b[39m\u001b[38;2;255;132;110m_\u001b[39m\u001b[38;2;255;128;107m/\u001b[39m\u001b[38;2;255;124;103m\\\u001b[39m\u001b[38;2;255;120;100m/\u001b[39m\u001b[38;2;255;117;97m_\u001b[39m\u001b[38;2;255;113;93m/\u001b[39m\u001b[38;2;255;109;90m\\\u001b[39m\u001b[38;2;255;106;87m/\u001b[39m\u001b[38;2;255;102;83m_\u001b[39m\u001b[38;2;255;98;80m_\u001b[39m\u001b[38;2;255;95;77m_\u001b[39m\u001b[38;2;255;91;73m/\u001b[39m  \u001b[38;2;255;80;63m\\\u001b[39m\u001b[38;2;255;76;60m/\u001b[39m\u001b[38;2;255;72;56m_\u001b[39m\u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m_\u001b[39m\u001b[38;2;255;61;46m_\u001b[39m\u001b[38;2;255;57;43m/\u001b[39m \u001b[38;2;255;50;36m`\u001b[39m\u001b[38;2;255;46;33m/\u001b[39m\u001b[38;2;255;43;30m_\u001b[39m\u001b[38;2;255;39;26m_\u001b[39m\u001b[38;2;255;35;23m_\u001b[39m\u001b[38;2;255;32;20m/\u001b[39m\u001b[38;2;255;28;16m>\u001b[39m \u001b[38;2;255;20;10m\\\u001b[39m\r\n                               \u001b[38;2;255;35;23m/\u001b[39m\u001b[38;2;255;32;20m\\\u001b[39m\u001b[38;2;255;28;16m_\u001b[39m\u001b[38;2;255;24;13m_\u001b[39m\u001b[38;2;255;20;10m_\u001b[39m\u001b[38;2;255;17;6m/\u001b[39m\r\n                               \u001b[38;2;255;32;20m\\\u001b[39m\u001b[38;2;255;28;16m/\u001b[39m\u001b[38;2;255;24;13m_\u001b[39m\u001b[38;2;255;20;10m_\u001b[39m\u001b[38;2;255;17;6m/\u001b[39m\r\n   \u001b[2mVersion 2.0.1\u001b[22m\r\n\r\n",
+        "binary": true
+      },
+      {
+        "at": 6809,
+        "connection": 0,
+        "type": "server",
+        "data": "\u001b[1mably.com browser-based interactive CLI for Pub/Sub, Chat and Spaces\u001b[22m\r\n\r\n\u001b[1mCOMMON COMMANDS\u001b[22m\r\n  \u001b[36mhelp                                  \u001b[39mShow help for any command\r\n  \u001b[36mchannels publish [channel] [message]  \u001b[39mPublish a message to a channel\r\n  \u001b[36mchannels subscribe [channel]          \u001b[39mSubscribe to a channel\r\n  \u001b[36mspaces enter [space]                  \u001b[39mEnter a collaborative space\r\n  \u001b[36mrooms messages send [room] [message]  \u001b[39mSend a message to a chat room\r\n  \u001b[36mexit                                  \u001b[39mExit the interactive shell\r\n\r\nType \u001b[36mhelp\u001b[39m to see the complete list of commands.\r\n\r\n",
+        "binary": true
+      },
+      {
+        "at": 6824,
+        "connection": 0,
+        "type": "server",
+        "data": "\u001b[1G\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 13240,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "\r"
+      },
+      {
+        "at": 13744,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "-"
+      },
+      {
+        "at": 13744,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "-"
+      },
+      {
+        "at": 13744,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "v"
+      },
+      {
+        "at": 13744,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "e"
+      },
+      {
+        "at": 13745,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "r"
+      },
+      {
+        "at": 13745,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "s"
+      },
+      {
+        "at": 13745,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "i"
+      },
+      {
+        "at": 13745,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "o"
+      },
+      {
+        "at": 13746,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "n"
+      },
+      {
+        "at": 13747,
+        "connection": 0,
+        "type": "client",
+        "kind": "input",
+        "data": "\r"
+      },
+      {
+        "at": 14073,
+        "connection": 0,
+        "type": "server",
+        "data": "\r\r\n",
+        "binary": true
+      },
+      {
+        "at": 14074,
+        "connection": 0,
+        "type": "server",
+        "data": "\u001b[1G",
+        "binary": true
+      },
+      {
+        "at": 14075,
+        "connection": 0,
+        "type": "server",
+        "data": "\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 14075,
+        "connection": 0,
+        "type": "server",
+        "data": "-",
+        "binary": true
+      },
+      {
+        "at": 14077,
+        "connection": 0,
+        "type": "server",
+        "data": "-versio",
+        "binary": true
+      },
+      {
+        "at": 14077,
+        "connection": 0,
+        "type": "server",
+        "data": "n",
+        "binary": true
+      },
+      {
+        "at": 14080,
+        "connection": 0,
+        "type": "server",
+        "data": "\r\r\n",
+        "binary": true
+      },
+      {
+        "at": 14080,
+        "connection": 0,
+        "type": "server",
+        "data": "Version: 2.0.1\r\n",
+        "binary": true
+      },
+      {
+        "at": 14103,
+        "connection": 0,
+        "type": "close",
+        "by": "client",
+        "code": 1001,
+        "reason": ""
+      },
+      {
+        "at": 14125,
+        "connection": 1,
+        "type": "open",
+        "url": "/"
+      },
+      {
+        "at": 14126,
+        "connection": 1,
+        "type": "client",
+        "kind": "auth-resume",
+        "data": "{\"environmentVariables\":{\"ABLY_WEB_CLI_MODE\":\"true\",\"PS1\":\"ably> \"},\"config\":\"REDACTED\",\"signature\":\"REDACTED\",\"apiKey\":\"REDACTED\",\"sessionId\":\"86eacfb6-d6c2-49b6-a25c-4f1af491a143\",\"ciAuthToken\":\"REDACTED\"}"
+      },
+      {
+        "at": 14131,
+        "connection": 0,
+        "type": "server",
+        "data": "\u001b[1G\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 18298,
+        "connection": 1,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"status\",\"payload\":\"connecting\"}",
+        "binary": true
+      },
+      {
+        "at": 18474,
+        "connection": 1,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"status\",\"payload\":\"connected\"}",
+        "binary": true
+      },
+      {
+        "at": 18474,
+        "connection": 1,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"hello\",\"sessionId\":\"86eacfb6-d6c2-49b6-a25c-4f1af491a143\"}",
+        "binary": true
+      },
+      {
+        "at": 18474,
+        "connection": 1,
+        "type": "server",
+        "data": " \u001b[38;2;255;172;147m_\u001b[39m\u001b[38;2;255;169;143m_\u001b[39m\u001b[38;2;255;165;140m_\u001b[39m\u001b[38;2;255;161;137m_\u001b[39m\u001b[38;2;255;157;133m_\u001b[39m\u001b[38;2;255;154;130m_\u001b[39m  \u001b[38;2;255;143;120m_\u001b[39m\u001b[38;2;255;139;117m_\u001b[39m       \u001b[38;2;255;109;90m_\u001b[39m\u001b[38;2;255;106;87m_\u001b[39m\u001b[38;2;255;102;83m_\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 18474,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[38;2;255;172;147m/\u001b[39m\u001b[38;2;255;169;143m\\\u001b[39m  \u001b[38;2;255;157;133m_\u001b[39m  \u001b[38;2;255;146;123m\\\u001b[39m\u001b[38;2;255;143;120m/\u001b[39m\u001b[38;2;255;139;117m\\\u001b[39m \u001b[38;2;255;132;110m\\\u001b[39m     \u001b[38;2;255;109;90m/\u001b[39m\u001b[38;2;255;106;87m\\\u001b[39m\u001b[38;2;255;102;83m_\u001b[39m \u001b[38;2;255;95;77m\\\u001b[39m\r\n\u001b[38;2;255;169;143m\\\u001b[39m \u001b[38;2;255;161;137m\\\u001b[39m \u001b[38;2;255;154;130m\\\u001b[39m\u001b[38;2;255;150;127mL\u001b[39m\u001b[38;2;255;146;123m\\\u001b[39m \u001b[38;2;255;139;117m\\\u001b[39m \u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m\u001b[38;2;255;120;100m_\u001b[39m\u001b[38;2;255;117;97m_\u001b[39m\u001b[38;2;255;113;93m_\u001b[39m\u001b[38;2;255;109;90m_\u001b[39m\u001b[38;2;255;106;87m\\\u001b[39m\u001b[38;2;255;102;83m/\u001b[39m\u001b[38;2;255;98;80m/\u001b[39m\u001b[38;2;255;95;77m\\\u001b[39m \u001b[38;2;255;87;70m\\\u001b[39m    \u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m_\u001b[39m  \u001b[38;2;255;54;40m_\u001b[39m\u001b[38;2;255;50;36m_\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 18474,
+        "connection": 1,
+        "type": "server",
+        "data": " \u001b[38;2;255;161;137m\\\u001b[39m \u001b[38;2;255;154;130m\\\u001b[39m  \u001b[38;2;255;143;120m_\u001b[39m\u001b[38;2;255;139;117m_\u001b[39m \u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m \u001b[38;2;255;117;97m'\u001b[39m\u001b[38;2;255;113;93m_\u001b[39m\u001b[38;2;255;109;90m_\u001b[39m\u001b[38;2;255;106;87m`\u001b[39m\u001b[38;2;255;102;83m\\\u001b[39m \u001b[38;2;255;95;77m\\\u001b[39m \u001b[38;2;255;87;70m\\\u001b[39m \u001b[38;2;255;80;63m\\\u001b[39m  \u001b[38;2;255;69;53m/\u001b[39m\u001b[38;2;255;65;50m\\\u001b[39m \u001b[38;2;255;57;43m\\\u001b[39m\u001b[38;2;255;54;40m/\u001b[39m\u001b[38;2;255;50;36m\\\u001b[39m \u001b[38;2;255;43;30m\\\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 18474,
+        "connection": 1,
+        "type": "server",
+        "data": "  \u001b[38;2;255;154;130m\\\u001b[39m \u001b[38;2;255;146;123m\\\u001b[39m \u001b[38;2;255;139;117m\\\u001b[39m\u001b[38;2;255;135;113m/\u001b[39m\u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m \u001b[38;2;255;117;97m\\\u001b[39m \u001b[38;2;255;109;90m\\\u001b[39m\u001b[38;2;255;106;87mL\u001b[39m\u001b[38;2;255;102;83m\\\u001b[39m \u001b[38;2;255;95;77m\\\u001b[39m \u001b[38;2;255;87;70m\\\u001b[39m\u001b[38;2;255;83;66m_\u001b[39m\u001b[38;2;255;80;63m\\\u001b[39m \u001b[38;2;255;72;56m\\\u001b[39m\u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m\\\u001b[39m \u001b[38;2;255;57;43m\\\u001b[39m \u001b[38;2;255;50;36m\\\u001b[39m\u001b[38;2;255;46;33m_\u001b[39m\u001b[38;2;255;43;30m\\\u001b[39m \u001b[38;2;255;35;23m\\\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 18477,
+        "connection": 1,
+        "type": "server",
+        "data": "   \u001b[38;2;255;146;123m\\\u001b[39m \u001b[38;2;255;139;117m\\\u001b[39m\u001b[38;2;255;135;113m_\u001b[39m\u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m\u001b[38;2;255;120;100m_\u001b[39m\u001b[38;2;255;117;97m\\\u001b[39m \u001b[38;2;255;109;90m\\\u001b[39m\u001b[38;2;255;106;87m_\u001b[39m\u001b[38;2;255;102;83m,\u001b[39m\u001b[38;2;255;98;80m_\u001b[39m\u001b[38;2;255;95;77m_\u001b[39m\u001b[38;2;255;91;73m/\u001b[39m \u001b[38;2;255;83;66m/\u001b[39m\u001b[38;2;255;80;63m\\\u001b[39m\u001b[38;2;255;76;60m_\u001b[39m\u001b[38;2;255;72;56m_\u001b[39m\u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m_\u001b[39m\u001b[38;2;255;61;46m\\\u001b[39m\u001b[38;2;255;57;43m\\\u001b[39m\u001b[38;2;255;54;40m/\u001b[39m\u001b[38;2;255;50;36m`\u001b[39m\u001b[38;2;255;46;33m_\u001b[39m\u001b[38;2;255;43;30m_\u001b[39m\u001b[38;2;255;39;26m_\u001b[39m\u001b[38;2;255;35;23m_\u001b[39m \u001b[38;2;255;28;16m\\\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 18477,
+        "connection": 1,
+        "type": "server",
+        "data": "    \u001b[38;2;255;139;117m\\\u001b[39m\u001b[38;2;255;135;113m/\u001b[39m\u001b[38;2;255;132;110m_\u001b[39m\u001b[38;2;255;128;107m/\u001b[39m\u001b[38;2;255;124;103m\\\u001b[39m\u001b[38;2;255;120;100m/\u001b[39m\u001b[38;2;255;117;97m_\u001b[39m\u001b[38;2;255;113;93m/\u001b[39m\u001b[38;2;255;109;90m\\\u001b[39m\u001b[38;2;255;106;87m/\u001b[39m\u001b[38;2;255;102;83m_\u001b[39m\u001b[38;2;255;98;80m_\u001b[39m\u001b[38;2;255;95;77m_\u001b[39m\u001b[38;2;255;91;73m/\u001b[39m  \u001b[38;2;255;80;63m\\\u001b[39m\u001b[38;2;255;76;60m/\u001b[39m\u001b[38;2;255;72;56m_\u001b[39m\u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m_\u001b[39m\u001b[38;2;255;61;46m_\u001b[39m\u001b[38;2;255;57;43m/\u001b[39m \u001b[38;2;255;50;36m`\u001b[39m\u001b[38;2;255;46;33m/\u001b[39m\u001b[38;2;255;43;30m_\u001b[39m\u001b[38;2;255;39;26m_\u001b[39m\u001b[38;2;255;35;23m_\u001b[39m\u001b[38;2;255;32;20m/\u001b[39m\u001b[38;2;255;28;16m>\u001b[39m \u001b[38;2;255;20;10m\\\u001b[39m\r\n                               \u001b[38;2;255;35;23m/\u001b[39m\u001b[38;2;255;32;20m\\\u001b[39m\u001b[38;2;255;28;16m_\u001b[39m\u001b[38;2;255;24;13m_\u001b[39m\u001b[38;2;255;20;10m_\u001b[39m\u001b[38;2;255;17;6m/\u001b[39m\r\n                               \u001b[38;2;255;32;20m\\\u001b[39m\u001b[38;2;255;28;16m/\u001b[39m\u001b[38;2;255;24;13m_\u001b[39m\u001b[38;2;255;20;10m_\u001b[39m\u001b[38;2;255;17;6m/\u001b[39m\r\n   \u001b[2mVersion 2.0.1\u001b[22m\r\n\r\n",
+        "binary": true
+      },
+      {
+        "at": 18477,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[1mably.com browser-based interactive CLI for Pub/Sub, Chat and Spaces\u001b[22m\r\n\r\n\u001b[1mCOMMON COMMANDS\u001b[22m\r\n  \u001b[36mhelp                                  \u001b[39mShow help for any command\r\n  \u001b[36mchannels publish [channel] [message]  \u001b[39mPublish a message to a channel\r\n  \u001b[36mchannels subscribe [channel]          \u001b[39mSubscribe to a channel\r\n  \u001b[36mspaces enter [space]                  \u001b[39mEnter a collaborative space\r\n  \u001b[36mrooms messages send [room] [message]  \u001b[39mSend a message to a chat room\r\n  \u001b[36mexit                                  \u001b[39mExit the interactive shell\r\n\r\nType \u001b[36mhelp\u001b[39m to see the complete list of commands.\r\n\r\n",
+        "binary": true
+      },
+      {
+        "at": 18477,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[1G\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 18477,
+        "connection": 1,
+        "type": "server",
+        "data": "\r\r\n",
+        "binary": true
+      },
+      {
+        "at": 18477,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[1G",
+        "binary": true
+      },
+      {
+        "at": 18477,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 18477,
+        "connection": 1,
+        "type": "server",
+        "data": "-",
+        "binary": true
+      },
+      {
+        "at": 18477,
+        "connection": 1,
+        "type": "server",
+        "data": "-versio",
+        "binary": true
+      },
+      {
+        "at": 18477,
+        "connection": 1,
+        "type": "server",
+        "data": "n",
+        "binary": true
+      },
+      {
+        "at": 18477,
+        "connection": 1,
+        "type": "server",
+        "data": "\r\r\n",
+        "binary": true
+      },
+      {
+        "at": 18477,
+        "connection": 1,
+        "type": "server",
+        "data": "Version: 2.0.1\r\n",
+        "binary": true
+      },
+      {
+        "at": 18477,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[1G\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 26333,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "\r"
+      },
+      {
+        "at": 26506,
+        "connection": 1,
+        "type": "server",
+        "data": "\r\r\n",
+        "binary": true
+      },
+      {
+        "at": 26508,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[1G",
+        "binary": true
+      },
+      {
+        "at": 26508,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 26839,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "\u0003"
+      },
+      {
+        "at": 27445,
+        "connection": 1,
+        "type": "server",
+        "data": "^C\r\n",
+        "binary": true
+      },
+      {
+        "at": 27445,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[33mSignal received. To exit this shell, type 'exit' and press Enter.\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 27445,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[1G\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 27601,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "\r"
+      },
+      {
+        "at": 27744,
+        "connection": 1,
+        "type": "server",
+        "data": "\r\r\n\u001b[1G\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 28108,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "-"
+      },
+      {
+        "at": 28109,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "-"
+      },
+      {
+        "at": 28109,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "v"
+      },
+      {
+        "at": 28109,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "e"
+      },
+      {
+        "at": 28110,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "r"
+      },
+      {
+        "at": 28110,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "s"
+      },
+      {
+        "at": 28111,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "i"
+      },
+      {
+        "at": 28111,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "o"
+      },
+      {
+        "at": 28111,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "n"
+      },
+      {
+        "at": 28114,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "\r"
+      },
+      {
+        "at": 28367,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "\r"
+      },
+      {
+        "at": 28462,
+        "connection": 1,
+        "type": "server",
+        "data": "-",
+        "binary": true
+      },
+      {
+        "at": 28462,
+        "connection": 1,
+        "type": "server",
+        "data": "-",
+        "binary": true
+      },
+      {
+        "at": 28462,
+        "connection": 1,
+        "type": "server",
+        "data": "v",
+        "binary": true
+      },
+      {
+        "at": 28463,
+        "connection": 1,
+        "type": "server",
+        "data": "ersi",
+        "binary": true
+      },
+      {
+        "at": 28625,
+        "connection": 1,
+        "type": "server",
+        "data": "o",
+        "binary": true
+      },
+      {
+        "at": 28625,
+        "connection": 1,
+        "type": "server",
+        "data": "n",
+        "binary": true
+      },
+      {
+        "at": 28625,
+        "connection": 1,
+        "type": "server",
+        "data": "\r\r\n",
+        "binary": true
+      },
+      {
+        "at": 28627,
+        "connection": 1,
+        "type": "server",
+        "data": "\r\r\n",
+        "binary": true
+      },
+      {
+        "at": 28627,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[1G\u001b[0Jably> \u001b[7GVersion: 2.0.1\r\n",
+        "binary": true
+      },
+      {
+        "at": 28678,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[1G",
+        "binary": true
+      },
+      {
+        "at": 28680,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[0Jably> \u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 28872,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "h"
+      },
+      {
+        "at": 28872,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "e"
+      },
+      {
+        "at": 28872,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "l"
+      },
+      {
+        "at": 28873,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "p"
+      },
+      {
+        "at": 28874,
+        "connection": 1,
+        "type": "client",
+        "kind": "input",
+        "data": "\r"
+      },
+      {
+        "at": 29215,
+        "connection": 1,
+        "type": "server",
+        "data": "h",
+        "binary": true
+      },
+      {
+        "at": 29215,
+        "connection": 1,
+        "type": "server",
+        "data": "e",
+        "binary": true
+      },
+      {
+        "at": 29215,
+        "connection": 1,
+        "type": "server",
+        "data": "l",
+        "binary": true
+      },
+      {
+        "at": 29215,
+        "connection": 1,
+        "type": "server",
+        "data": "p",
+        "binary": true
+      },
+      {
+        "at": 29215,
+        "connection": 1,
+        "type": "server",
+        "data": "\r\r\n",
+        "binary": true
+      },
+      {
+        "at": 29215,
+        "connection": 1,
+        "type": "server",
+        "data": " \u001b[38;2;255;172;147m_\u001b[39m\u001b[38;2;255;169;143m_\u001b[39m\u001b[38;2;255;165;140m_\u001b[39m\u001b[38;2;255;161;137m_\u001b[39m\u001b[38;2;255;157;133m_\u001b[39m\u001b[38;2;255;154;130m_\u001b[39m  \u001b[38;2;255;143;120m_\u001b[39m\u001b[38;2;255;139;117m_\u001b[39m       \u001b[38;2;255;109;90m_\u001b[39m\u001b[38;2;255;106;87m_\u001b[39m\u001b[38;2;255;102;83m_\u001b[39m\r\n\u001b[38;2;255;172;147m/\u001b[39m\u001b[38;2;255;169;143m\\\u001b[39m  \u001b[38;2;255;157;133m_\u001b[39m  \u001b[38;2;255;146;123m\\\u001b[39m\u001b[38;2;255;143;120m/\u001b[39m\u001b[38;2;255;139;117m\\\u001b[39m \u001b[38;2;255;132;110m\\\u001b[39m     \u001b[38;2;255;109;90m/\u001b[39m\u001b[38;2;255;106;87m\\\u001b[39m\u001b[38;2;255;102;83m_\u001b[39m \u001b[38;2;255;95;77m\\\u001b[39m\r\n\u001b[38;2;255;169;143m\\\u001b[39m \u001b[38;2;255;161;137m\\\u001b[39m \u001b[38;2;255;154;130m\\\u001b[39m\u001b[38;2;255;150;127mL\u001b[39m\u001b[38;2;255;146;123m\\\u001b[39m \u001b[38;2;255;139;117m\\\u001b[39m \u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m\u001b[38;2;255;120;100m_\u001b[39m\u001b[38;2;255;117;97m_\u001b[39m\u001b[38;2;255;113;93m_\u001b[39m\u001b[38;2;255;109;90m_\u001b[39m\u001b[38;2;255;106;87m\\\u001b[39m\u001b[38;2;255;102;83m/\u001b[39m\u001b[38;2;255;98;80m/\u001b[39m\u001b[38;2;255;95;77m\\\u001b[39m \u001b[38;2;255;87;70m\\\u001b[39m    \u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m_\u001b[39m  \u001b[38;2;255;54;40m_\u001b[39m\u001b[38;2;255;50;36m_\u001b[39m\r\n \u001b[38;2;255;161;137m\\\u001b[39m \u001b[38;2;255;154;130m\\\u001b[39m  \u001b[38;2;255;143;120m_\u001b[39m\u001b[38;2;255;139;117m_\u001b[39m \u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m \u001b[38;2;255;117;97m'\u001b[39m\u001b[38;2;255;113;93m_\u001b[39m\u001b[38;2;255;109;90m_\u001b[39m\u001b[38;2;255;106;87m`\u001b[39m\u001b[38;2;255;102;83m\\\u001b[39m \u001b[38;2;255;95;77m\\\u001b[39m \u001b[38;2;255;87;70m\\\u001b[39m \u001b[38;2;255;80;63m\\\u001b[39m  \u001b[38;2;255;69;53m/\u001b[39m\u001b[38;2;255;65;50m\\\u001b[39m \u001b[38;2;255;57;43m\\\u001b[39m\u001b[38;2;255;54;40m/\u001b[39m\u001b[38;2;255;50;36m\\\u001b[39m \u001b[38;2;255;43;30m\\\u001b[39m\r\n  \u001b[38;2;255;154;130m\\\u001b[39m \u001b[38;2;255;146;123m\\\u001b[39m \u001b[38;2;255;139;117m\\\u001b[39m\u001b[38;2;255;135;113m/\u001b[39m\u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m \u001b[38;2;255;117;97m\\\u001b[39m \u001b[38;2;255;109;90m\\\u001b[39m\u001b[38;2;255;106;87mL\u001b[39m\u001b[38;2;255;102;83m\\\u001b[39m \u001b[38;2;255;95;77m\\\u001b[39m \u001b[38;2;255;87;70m\\\u001b[39m\u001b[38;2;255;83;66m_\u001b[39m\u001b[38;2;255;80;63m\\\u001b[39m \u001b[38;2;255;72;56m\\\u001b[39m\u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m\\\u001b[39m \u001b[38;2;255;57;43m\\\u001b[39m \u001b[38;2;255;50;36m\\\u001b[39m\u001b[38;2;255;46;33m_\u001b[39m\u001b[38;2;255;43;30m\\\u001b[39m \u001b[38;2;255;35;23m\\\u001b[39m\r\n   \u001b[38;2;255;146;123m\\\u001b[39m \u001b[38;2;255;139;117m\\\u001b[39m\u001b[38;2;255;135;113m_\u001b[39m\u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m\u001b[38;2;255;120;100m_\u001b[39m\u001b[38;2;255;117;97m\\\u001b[39m \u001b[38;2;255;109;90m\\\u001b[39m\u001b[38;2;255;106;87m_\u001b[39m\u001b[38;2;255;102;83m,\u001b[39m\u001b[38;2;255;98;80m_\u001b[39m\u001b[38;2;255;95;77m_\u001b[39m\u001b[38;2;255;91;73m/\u001b[39m \u001b[38;2;255;83;66m/\u001b[39m\u001b[38;2;255;80;63m\\\u001b[39m\u001b[38;2;255;76;60m_\u001b[39m\u001b[38;2;255;72;56m_\u001b[39m\u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m_\u001b[39m\u001b[38;2;255;61;46m\\\u001b[39m\u001b[38;2;255;57;43m\\\u001b[39m\u001b[38;2;255;54;40m/\u001b[39m\u001b[38;2;255;50;36m`\u001b[39m\u001b[38;2;255;46;33m_\u001b[39m\u001b[38;2;255;43;30m_\u001b[39m\u001b[38;2;255;39;26m_\u001b[39m\u001b[38;2;255;35;23m_\u001b[39m \u001b[38;2;255;28;16m\\\u001b[39m\r\n    \u001b[38;2;255;139;117m\\\u001b[39m\u001b[38;2;255;135;113m/\u001b[39m\u001b[38;2;255;132;110m_\u001b[39m\u001b[38;2;255;128;107m/\u001b[39m\u001b[38;2;255;124;103m\\\u001b[39m\u001b[38;2;255;120;100m/\u001b[39m\u001b[38;2;255;117;97m_\u001b[39m\u001b[38;2;255;113;93m/\u001b[39m\u001b[38;2;255;109;90m\\\u001b[39m\u001b[38;2;255;106;87m/\u001b[39m\u001b[38;2;255;102;83m_\u001b[39m\u001b[38;2;255;98;80m_\u001b[39m\u001b[38;2;255;95;77m_\u001b[39m\u001b[38;2;255;91;73m/\u001b[39m  \u001b[38;2;255;80;63m\\\u001b[39m\u001b[38;2;255;76;60m/\u001b[39m\u001b[38;2;255;72;56m_\u001b[39m\u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m_\u001b[39m\u001b[38;2;255;61;46m_\u001b[39m\u001b[38;2;255;57;43m/\u001b[39m \u001b[38;2;255;50;36m`\u001b[39m\u001b[38;2;255;46;33m/\u001b[39m\u001b[38;2;255;43;30m_\u001b[39m\u001b[38;2;255;39;26m_\u001b[39m\u001b[38;2;255;35;23m_\u001b[39m\u001b[38;2;255;32;20m/\u001b[39m\u001b[38;2;255;28;16m>\u001b[39m \u001b[38;2;255;20;10m\\\u001b[39m\r\n                               \u001b[38;2;255;35;23m/\u001b[39m\u001b[38;2;255;32;20m\\\u001b[39m\u001b[38;2;255;28;16m_\u001b[39m\u001b[38;2;255;24;13m_\u001b[39m\u001b[38;2;255;20;10m_\u001b[39m\u001b[38;2;255;17;6m/\u001b[39m\r\n                               \u001b[38;2;255;32;20m\\\u001b[39m\u001b[38;2;255;28;16m/\u001b[39m\u001b[38;2;255;24;13m_\u001b[39m\u001b[38;2;255;20;10m_\u001b[39m\u001b[38;2;255;17;6m/\u001b[39m\r\n\u001b[1mably.com browser-based interactive CLI for Pub/Sub, Chat and Spaces\u001b[22m\r\n\r\n\u001b[2mVersion 2.0.1\u001b[22m\r\n\r\n\u001b[1mUSAGE\u001b[22m\r\n  ably> [COMMAND]\r\n\r\n\u001b[1mCOMMANDS\u001b[22m\r\n\u001b[36mauth\u001b[39m         \u001b[97mManage authentication, keys and tokens\u001b[39m\r\n\u001b[36mchannels\u001b[39m     \u001b[97mInteract with Ably Pub/Sub channel",
+        "binary": true
+      },
+      {
+        "at": 29215,
+        "connection": 1,
+        "type": "server",
+        "data": "s\u001b[39m\r\n\u001b[36mconnections\u001b[39m  \u001b[97mInteract with Ably Pub/Sub connections\u001b[39m\r\n\u001b[36mhelp\u001b[39m         \u001b[97mDisplay help for ably\u001b[39m\r\n\u001b[36mrooms\u001b[39m        \u001b[97mInteract with Ably Chat rooms\u001b[39m\r\n\u001b[36mspaces\u001b[39m       \u001b[97mInteract with Ably Spaces\u001b[39m\r\n\u001b[36mstatus\u001b[39m       \u001b[97mCheck the status of the Ably service\u001b[39m\r\n\u001b[36msupport\u001b[39m      \u001b[97mGet support and help from Ably\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 29215,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[1G",
+        "binary": true
+      },
+      {
+        "at": 29216,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[0J",
+        "binary": true
+      },
+      {
+        "at": 29216,
+        "connection": 1,
+        "type": "server",
+        "data": "ably> ",
+        "binary": true
+      },
+      {
+        "at": 29216,
+        "connection": 1,
+        "type": "server",
+        "data": "\u001b[7G",
+        "binary": true
+      },
+      {
+        "at": 31028,
+        "connection": 1,
+        "type": "close",
+        "by": "client",
+        "code": 1001,
+        "reason": ""
+      }
+    ]
+  }
+}

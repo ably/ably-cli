@@ -1,0 +1,2113 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "open",
+      "conn": 0,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "cli-e2e-default-ed6f9731",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "fx7prgnmbn",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default-ed6f9731",
+          "connectionKey": "108oRXxCQJntNH!fx7prgnmbnAaC9TY-yksn9-156c28",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.d2b4.eu-west-1-A.i-031d4b3f5cec5b757.108oRXxCQJntNH",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "cli-e2e-bench-1798046781510",
+        "params": {
+          "rewind": "1"
+        }
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046782736-000@1087jSUGwCAOpB73901183",
+        "flags": 3080256,
+        "params": {
+          "rewind": "1"
+        }
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "cli-e2e-bench-1798046781510",
+        "presence": [
+          {
+            "data": "{\"role\":\"subscriber\"}",
+            "action": 2,
+            "encoding": "json"
+          }
+        ],
+        "msgSerial": 0
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "fx7prgnmbn:0",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046783033-000@1087jSUGwCAOpB73901183",
+        "connectionId": "fx7prgnmbn",
+        "presence": [
+          {
+            "id": "fx7prgnmbn:0:0",
+            "timestamp": 1798046783033,
+            "clientId": "cli-e2e-default-ed6f9731",
+            "encoding": "json",
+            "connectionId": "fx7prgnmbn",
+            "action": 2,
+            "data": "{\"role\":\"subscriber\"}"
+          }
+        ],
+        "timestamp": 1798046783033
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 0,
+        "res": [
+          {}
+        ]
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "open",
+      "conn": 1,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "cli-e2e-default-815773fc",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "XIqradHu_l",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default-815773fc",
+          "connectionKey": "108ftkpCQlDsyt!XIqradHu_lAXDGpsGABpUY-5eb4a",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.d1f3.eu-west-1-A.i-0d3008c7f3b71bac4.108ftkpCQlDsyt",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "cli-e2e-bench-1798046781510",
+        "params": {
+          "rewind": "1"
+        }
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046782736-000@1087jSUGwCAOpB73901183",
+        "flags": 3080259,
+        "params": {
+          "rewind": "1"
+        }
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "7fcda829:",
+        "presence": [
+          {
+            "id": "fx7prgnmbn:0:0",
+            "timestamp": 1798046783033,
+            "clientId": "cli-e2e-default-ed6f9731",
+            "encoding": "json",
+            "connectionId": "fx7prgnmbn",
+            "action": 1,
+            "data": "{\"role\":\"subscriber\"}"
+          }
+        ]
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "cli-e2e-bench-1798046781510",
+        "presence": [
+          {
+            "data": "{\"role\":\"publisher\",\"testDetails\":{\"messageCount\":20,\"messageRate\":10,\"messageSize\":100,\"startTime\":1798046784346,\"transport\":\"realtime\"},\"testId\":\"test-1798046784305\"}",
+            "action": 2,
+            "encoding": "json"
+          }
+        ],
+        "msgSerial": 0
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "XIqradHu_l:0",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046784409-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "presence": [
+          {
+            "id": "XIqradHu_l:0:0",
+            "timestamp": 1798046784409,
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "connectionId": "XIqradHu_l",
+            "action": 2,
+            "data": "{\"role\":\"publisher\",\"testDetails\":{\"messageCount\":20,\"messageRate\":10,\"messageSize\":100,\"startTime\":1798046784346,\"transport\":\"realtime\"},\"testId\":\"test-1798046784305\"}"
+          }
+        ],
+        "timestamp": 1798046784409
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "XIqradHu_l:0",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046784409-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "presence": [
+          {
+            "id": "XIqradHu_l:0:0",
+            "timestamp": 1798046784409,
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "connectionId": "XIqradHu_l",
+            "action": 2,
+            "data": "{\"role\":\"publisher\",\"testDetails\":{\"messageCount\":20,\"messageRate\":10,\"messageSize\":100,\"startTime\":1798046784346,\"transport\":\"realtime\"},\"testId\":\"test-1798046784305\"}"
+          }
+        ],
+        "timestamp": 1798046784409
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 0,
+        "res": [
+          {}
+        ]
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "cli-e2e-bench-1798046781510",
+        "messages": [
+          {
+            "name": "benchmark",
+            "data": "{\"type\":\"start\",\"testId\":\"test-1798046784305\",\"startTime\":1798046784395,\"messageCount\":20,\"messageRate\":10,\"transport\":\"realtime\"}",
+            "action": 0,
+            "encoding": "json",
+            "size": 139
+          }
+        ],
+        "msgSerial": 1
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:1",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046784453-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046784453-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"start\",\"testId\":\"test-1798046784305\",\"startTime\":1798046784395,\"messageCount\":20,\"messageRate\":10,\"transport\":\"realtime\"}"
+          }
+        ],
+        "timestamp": 1798046784453
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:1",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046784453-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046784453-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"start\",\"testId\":\"test-1798046784305\",\"startTime\":1798046784395,\"messageCount\":20,\"messageRate\":10,\"transport\":\"realtime\"}"
+          }
+        ],
+        "timestamp": 1798046784453
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 1,
+        "res": [
+          {
+            "serials": [
+              "01798046784453-000@1087jSUGwCAOpB73901183:000"
+            ]
+          }
+        ]
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "cli-e2e-bench-1798046781510",
+        "messages": [
+          {
+            "name": "benchmark",
+            "data": "{\"type\":\"message\",\"index\":0,\"msgId\":\"test-1798046784305-0\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785087,\"padding\":\"\"}",
+            "action": 0,
+            "encoding": "json",
+            "size": 137
+          }
+        ],
+        "msgSerial": 2
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:2",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046785142-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046785142-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":0,\"msgId\":\"test-1798046784305-0\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785087,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046785142
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:2",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046785142-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046785142-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":0,\"msgId\":\"test-1798046784305-0\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785087,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046785142
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "cli-e2e-bench-1798046781510",
+        "messages": [
+          {
+            "name": "benchmark",
+            "data": "{\"type\":\"message\",\"index\":1,\"msgId\":\"test-1798046784305-1\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785188,\"padding\":\"\"}",
+            "action": 0,
+            "encoding": "json",
+            "size": 137
+          }
+        ],
+        "msgSerial": 3
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:3",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046785249-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046785249-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":1,\"msgId\":\"test-1798046784305-1\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785188,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046785249
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:3",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046785249-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046785249-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":1,\"msgId\":\"test-1798046784305-1\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785188,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046785249
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "cli-e2e-bench-1798046781510",
+        "messages": [
+          {
+            "name": "benchmark",
+            "data": "{\"type\":\"message\",\"index\":2,\"msgId\":\"test-1798046784305-2\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785288,\"padding\":\"\"}",
+            "action": 0,
+            "encoding": "json",
+            "size": 137
+          }
+        ],
+        "msgSerial": 4
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:4",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046785342-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046785342-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":2,\"msgId\":\"test-1798046784305-2\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785288,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046785342
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:4",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046785342-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046785342-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":2,\"msgId\":\"test-1798046784305-2\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785288,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046785342
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "cli-e2e-bench-1798046781510",
+        "messages": [
+          {
+            "name": "benchmark",
+            "data": "{\"type\":\"message\",\"index\":3,\"msgId\":\"test-1798046784305-3\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785388,\"padding\":\"\"}",
+            "action": 0,
+            "encoding": "json",
+            "size": 137
+          }
+        ],
+        "msgSerial": 5
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 3,
+        "msgSerial": 2,
+        "res": [
+          {
+            "serials": [
+              "01798046785142-000@1087jSUGwCAOpB73901183:000"
+            ]
+          },
+          {
+            "serials": [
+              "01798046785249-000@1087jSUGwCAOpB73901183:000"
+            ]
+          },
+          {
+            "serials": [
+              "01798046785342-000@1087jSUGwCAOpB73901183:000"
+            ]
+          }
+        ]
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:5",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046785443-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046785443-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":3,\"msgId\":\"test-1798046784305-3\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785388,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046785443
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:5",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046785443-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046785443-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":3,\"msgId\":\"test-1798046784305-3\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785388,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046785443
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "cli-e2e-bench-1798046781510",
+        "messages": [
+          {
+            "name": "benchmark",
+            "data": "{\"type\":\"message\",\"index\":4,\"msgId\":\"test-1798046784305-4\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785489,\"padding\":\"\"}",
+            "action": 0,
+            "encoding": "json",
+            "size": 137
+          }
+        ],
+        "msgSerial": 6
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:6",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046785545-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046785545-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":4,\"msgId\":\"test-1798046784305-4\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785489,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046785545
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:6",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046785545-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046785545-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":4,\"msgId\":\"test-1798046784305-4\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785489,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046785545
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "cli-e2e-bench-1798046781510",
+        "messages": [
+          {
+            "name": "benchmark",
+            "data": "{\"type\":\"message\",\"index\":5,\"msgId\":\"test-1798046784305-5\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785590,\"padding\":\"\"}",
+            "action": 0,
+            "encoding": "json",
+            "size": 137
+          }
+        ],
+        "msgSerial": 7
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:7",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046785643-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046785643-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":5,\"msgId\":\"test-1798046784305-5\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785590,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046785643
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:7",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046785643-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046785643-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":5,\"msgId\":\"test-1798046784305-5\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785590,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046785643
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "cli-e2e-bench-1798046781510",
+        "messages": [
+          {
+            "name": "benchmark",
+            "data": "{\"type\":\"message\",\"index\":6,\"msgId\":\"test-1798046784305-6\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785691,\"padding\":\"\"}",
+            "action": 0,
+            "encoding": "json",
+            "size": 137
+          }
+        ],
+        "msgSerial": 8
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:8",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046785745-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046785745-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":6,\"msgId\":\"test-1798046784305-6\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785691,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046785745
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:8",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046785745-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046785745-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":6,\"msgId\":\"test-1798046784305-6\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785691,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046785745
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "cli-e2e-bench-1798046781510",
+        "messages": [
+          {
+            "name": "benchmark",
+            "data": "{\"type\":\"message\",\"index\":7,\"msgId\":\"test-1798046784305-7\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785791,\"padding\":\"\"}",
+            "action": 0,
+            "encoding": "json",
+            "size": 137
+          }
+        ],
+        "msgSerial": 9
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:9",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046785849-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046785849-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":7,\"msgId\":\"test-1798046784305-7\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785791,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046785849
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:9",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046785849-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046785849-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":7,\"msgId\":\"test-1798046784305-7\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785791,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046785849
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "cli-e2e-bench-1798046781510",
+        "messages": [
+          {
+            "name": "benchmark",
+            "data": "{\"type\":\"message\",\"index\":8,\"msgId\":\"test-1798046784305-8\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785892,\"padding\":\"\"}",
+            "action": 0,
+            "encoding": "json",
+            "size": 137
+          }
+        ],
+        "msgSerial": 10
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 5,
+        "msgSerial": 5,
+        "res": [
+          {
+            "serials": [
+              "01798046785443-000@1087jSUGwCAOpB73901183:000"
+            ]
+          },
+          {
+            "serials": [
+              "01798046785545-000@1087jSUGwCAOpB73901183:000"
+            ]
+          },
+          {
+            "serials": [
+              "01798046785643-000@1087jSUGwCAOpB73901183:000"
+            ]
+          },
+          {
+            "serials": [
+              "01798046785745-000@1087jSUGwCAOpB73901183:000"
+            ]
+          },
+          {
+            "serials": [
+              "01798046785849-000@1087jSUGwCAOpB73901183:000"
+            ]
+          }
+        ]
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:10",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046785948-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046785948-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":8,\"msgId\":\"test-1798046784305-8\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785892,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046785948
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:10",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046785948-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046785948-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":8,\"msgId\":\"test-1798046784305-8\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785892,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046785948
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "cli-e2e-bench-1798046781510",
+        "messages": [
+          {
+            "name": "benchmark",
+            "data": "{\"type\":\"message\",\"index\":9,\"msgId\":\"test-1798046784305-9\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785994,\"padding\":\"\"}",
+            "action": 0,
+            "encoding": "json",
+            "size": 137
+          }
+        ],
+        "msgSerial": 11
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:11",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046786055-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046786055-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":9,\"msgId\":\"test-1798046784305-9\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785994,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046786055
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:11",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046786055-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046786055-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":9,\"msgId\":\"test-1798046784305-9\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046785994,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046786055
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "cli-e2e-bench-1798046781510",
+        "messages": [
+          {
+            "name": "benchmark",
+            "data": "{\"type\":\"message\",\"index\":10,\"msgId\":\"test-1798046784305-10\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786096,\"padding\":\"\"}",
+            "action": 0,
+            "encoding": "json",
+            "size": 139
+          }
+        ],
+        "msgSerial": 12
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:12",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046786151-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046786151-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":10,\"msgId\":\"test-1798046784305-10\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786096,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046786151
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:12",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046786151-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046786151-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":10,\"msgId\":\"test-1798046784305-10\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786096,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046786151
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "cli-e2e-bench-1798046781510",
+        "messages": [
+          {
+            "name": "benchmark",
+            "data": "{\"type\":\"message\",\"index\":11,\"msgId\":\"test-1798046784305-11\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786197,\"padding\":\"\"}",
+            "action": 0,
+            "encoding": "json",
+            "size": 139
+          }
+        ],
+        "msgSerial": 13
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:13",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046786253-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046786253-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":11,\"msgId\":\"test-1798046784305-11\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786197,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046786253
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:13",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046786253-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046786253-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":11,\"msgId\":\"test-1798046784305-11\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786197,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046786253
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "cli-e2e-bench-1798046781510",
+        "messages": [
+          {
+            "name": "benchmark",
+            "data": "{\"type\":\"message\",\"index\":12,\"msgId\":\"test-1798046784305-12\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786296,\"padding\":\"\"}",
+            "action": 0,
+            "encoding": "json",
+            "size": 139
+          }
+        ],
+        "msgSerial": 14
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:14",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046786348-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046786348-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":12,\"msgId\":\"test-1798046784305-12\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786296,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046786348
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:14",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046786348-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046786348-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":12,\"msgId\":\"test-1798046784305-12\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786296,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046786348
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 5,
+        "msgSerial": 10,
+        "res": [
+          {
+            "serials": [
+              "01798046785948-000@1087jSUGwCAOpB73901183:000"
+            ]
+          },
+          {
+            "serials": [
+              "01798046786055-000@1087jSUGwCAOpB73901183:000"
+            ]
+          },
+          {
+            "serials": [
+              "01798046786151-000@1087jSUGwCAOpB73901183:000"
+            ]
+          },
+          {
+            "serials": [
+              "01798046786253-000@1087jSUGwCAOpB73901183:000"
+            ]
+          },
+          {
+            "serials": [
+              "01798046786348-000@1087jSUGwCAOpB73901183:000"
+            ]
+          }
+        ]
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "cli-e2e-bench-1798046781510",
+        "messages": [
+          {
+            "name": "benchmark",
+            "data": "{\"type\":\"message\",\"index\":13,\"msgId\":\"test-1798046784305-13\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786396,\"padding\":\"\"}",
+            "action": 0,
+            "encoding": "json",
+            "size": 139
+          }
+        ],
+        "msgSerial": 15
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:15",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046786456-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046786456-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":13,\"msgId\":\"test-1798046784305-13\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786396,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046786456
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:15",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046786456-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046786456-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":13,\"msgId\":\"test-1798046784305-13\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786396,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046786456
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "cli-e2e-bench-1798046781510",
+        "messages": [
+          {
+            "name": "benchmark",
+            "data": "{\"type\":\"message\",\"index\":14,\"msgId\":\"test-1798046784305-14\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786497,\"padding\":\"\"}",
+            "action": 0,
+            "encoding": "json",
+            "size": 139
+          }
+        ],
+        "msgSerial": 16
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:16",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046786549-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046786549-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":14,\"msgId\":\"test-1798046784305-14\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786497,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046786549
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:16",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046786549-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046786549-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":14,\"msgId\":\"test-1798046784305-14\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786497,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046786549
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "cli-e2e-bench-1798046781510",
+        "messages": [
+          {
+            "name": "benchmark",
+            "data": "{\"type\":\"message\",\"index\":15,\"msgId\":\"test-1798046784305-15\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786598,\"padding\":\"\"}",
+            "action": 0,
+            "encoding": "json",
+            "size": 139
+          }
+        ],
+        "msgSerial": 17
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:17",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046786658-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046786658-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":15,\"msgId\":\"test-1798046784305-15\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786598,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046786658
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:17",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046786658-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046786658-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":15,\"msgId\":\"test-1798046784305-15\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786598,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046786658
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "cli-e2e-bench-1798046781510",
+        "messages": [
+          {
+            "name": "benchmark",
+            "data": "{\"type\":\"message\",\"index\":16,\"msgId\":\"test-1798046784305-16\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786699,\"padding\":\"\"}",
+            "action": 0,
+            "encoding": "json",
+            "size": 139
+          }
+        ],
+        "msgSerial": 18
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:18",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046786754-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046786754-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":16,\"msgId\":\"test-1798046784305-16\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786699,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046786754
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:18",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046786754-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046786754-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":16,\"msgId\":\"test-1798046784305-16\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786699,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046786754
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "cli-e2e-bench-1798046781510",
+        "messages": [
+          {
+            "name": "benchmark",
+            "data": "{\"type\":\"message\",\"index\":17,\"msgId\":\"test-1798046784305-17\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786800,\"padding\":\"\"}",
+            "action": 0,
+            "encoding": "json",
+            "size": 139
+          }
+        ],
+        "msgSerial": 19
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:19",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046786855-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046786855-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":17,\"msgId\":\"test-1798046784305-17\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786800,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046786855
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:19",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046786855-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046786855-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":17,\"msgId\":\"test-1798046784305-17\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786800,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046786855
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 5,
+        "msgSerial": 15,
+        "res": [
+          {
+            "serials": [
+              "01798046786456-000@1087jSUGwCAOpB73901183:000"
+            ]
+          },
+          {
+            "serials": [
+              "01798046786549-000@1087jSUGwCAOpB73901183:000"
+            ]
+          },
+          {
+            "serials": [
+              "01798046786658-000@1087jSUGwCAOpB73901183:000"
+            ]
+          },
+          {
+            "serials": [
+              "01798046786754-000@1087jSUGwCAOpB73901183:000"
+            ]
+          },
+          {
+            "serials": [
+              "01798046786855-000@1087jSUGwCAOpB73901183:000"
+            ]
+          }
+        ]
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "cli-e2e-bench-1798046781510",
+        "messages": [
+          {
+            "name": "benchmark",
+            "data": "{\"type\":\"message\",\"index\":18,\"msgId\":\"test-1798046784305-18\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786901,\"padding\":\"\"}",
+            "action": 0,
+            "encoding": "json",
+            "size": 139
+          }
+        ],
+        "msgSerial": 20
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:20",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046786958-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046786958-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":18,\"msgId\":\"test-1798046784305-18\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786901,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046786958
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:20",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046786958-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046786958-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":18,\"msgId\":\"test-1798046784305-18\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046786901,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046786958
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "cli-e2e-bench-1798046781510",
+        "messages": [
+          {
+            "name": "benchmark",
+            "data": "{\"type\":\"message\",\"index\":19,\"msgId\":\"test-1798046784305-19\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046787002,\"padding\":\"\"}",
+            "action": 0,
+            "encoding": "json",
+            "size": 139
+          }
+        ],
+        "msgSerial": 21
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:21",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046787057-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046787057-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":19,\"msgId\":\"test-1798046784305-19\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046787002,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046787057
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:21",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046787057-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046787057-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"message\",\"index\":19,\"msgId\":\"test-1798046784305-19\",\"testId\":\"test-1798046784305\",\"timestamp\":1798046787002,\"padding\":\"\"}"
+          }
+        ],
+        "timestamp": 1798046787057
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "cli-e2e-bench-1798046781510",
+        "messages": [
+          {
+            "name": "benchmark",
+            "data": "{\"type\":\"end\",\"testId\":\"test-1798046784305\"}",
+            "action": 0,
+            "encoding": "json",
+            "size": 53
+          }
+        ],
+        "msgSerial": 22
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:22",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046787160-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046787160-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"end\",\"testId\":\"test-1798046784305\"}"
+          }
+        ],
+        "timestamp": 1798046787160
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "XIqradHu_l:22",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046787160-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "messages": [
+          {
+            "name": "benchmark",
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046787160-000@1087jSUGwCAOpB73901183:000",
+            "data": "{\"type\":\"end\",\"testId\":\"test-1798046784305\"}"
+          }
+        ],
+        "timestamp": 1798046787160
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 3,
+        "msgSerial": 20,
+        "res": [
+          {
+            "serials": [
+              "01798046786958-000@1087jSUGwCAOpB73901183:000"
+            ]
+          },
+          {
+            "serials": [
+              "01798046787057-000@1087jSUGwCAOpB73901183:000"
+            ]
+          },
+          {
+            "serials": [
+              "01798046787160-000@1087jSUGwCAOpB73901183:000"
+            ]
+          }
+        ]
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "cli-e2e-bench-1798046781510",
+        "presence": [
+          {
+            "action": 3
+          }
+        ],
+        "msgSerial": 23
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "XIqradHu_l:23",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046790469-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "presence": [
+          {
+            "id": "XIqradHu_l:23:0",
+            "timestamp": 1798046790469,
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "connectionId": "XIqradHu_l",
+            "action": 3,
+            "data": "{\"role\":\"publisher\",\"testDetails\":{\"messageCount\":20,\"messageRate\":10,\"messageSize\":100,\"startTime\":1798046784346,\"transport\":\"realtime\"},\"testId\":\"test-1798046784305\"}"
+          }
+        ],
+        "timestamp": 1798046790469
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "XIqradHu_l:23",
+        "channel": "cli-e2e-bench-1798046781510",
+        "channelSerial": "01798046790469-000@1087jSUGwCAOpB73901183",
+        "connectionId": "XIqradHu_l",
+        "presence": [
+          {
+            "id": "XIqradHu_l:23:0",
+            "timestamp": 1798046790469,
+            "clientId": "cli-e2e-default-815773fc",
+            "encoding": "json",
+            "connectionId": "XIqradHu_l",
+            "action": 3,
+            "data": "{\"role\":\"publisher\",\"testDetails\":{\"messageCount\":20,\"messageRate\":10,\"messageSize\":100,\"startTime\":1798046784346,\"transport\":\"realtime\"},\"testId\":\"test-1798046784305\"}"
+          }
+        ],
+        "timestamp": 1798046790469
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 23,
+        "res": [
+          {}
+        ]
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "close",
+      "conn": 1,
+      "by": "client",
+      "code": 1005,
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 8
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "close",
+      "conn": 0,
+      "by": "client",
+      "code": 1005,
+      "test": "E2E: ably bench publisher and subscriber > should run publisher and subscriber, and report correct message counts"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

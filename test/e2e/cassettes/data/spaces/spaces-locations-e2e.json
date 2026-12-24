@@ -1,0 +1,4508 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "open",
+      "conn": 0,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "loc-client-0",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "mFogsreOsw",
+        "connectionDetails": {
+          "clientId": "loc-client-0",
+          "connectionKey": "108sbRgfQZm8gH!mFogsreOswAXNl1JKDadpJ-14770e",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.4dde.eu-west-1-A.i-07f71e72202076c14.108sbRgfQZm8gH",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "space-loc-test-71dd9c91-1135-468a-916c-09142cd0acda::$space",
+        "params": {
+          "agent": "spaces/0.6.0"
+        }
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "request",
+      "id": 0,
+      "method": "GET",
+      "path": "/time",
+      "encoding": "text",
+      "body": null,
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "space-loc-test-71dd9c91-1135-468a-916c-09142cd0acda::$space",
+        "channelSerial": "01798046944424-000@108vzBZnwCAOqr16810166",
+        "flags": 3080257
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-loc-test-71dd9c91-1135-468a-916c-09142cd0acda::$space",
+        "presence": [
+          {
+            "data": "{\"profileUpdate\":{\"id\":\"gKOvU72bq-0wY9ou3cGy-\",\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}",
+            "action": 2,
+            "encoding": "json"
+          }
+        ],
+        "msgSerial": 0
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "mFogsreOsw:0",
+        "channel": "space-loc-test-71dd9c91-1135-468a-916c-09142cd0acda::$space",
+        "channelSerial": "01798046944464-000@108vzBZnwCAOqr16810166",
+        "connectionId": "mFogsreOsw",
+        "presence": [
+          {
+            "id": "mFogsreOsw:0:0",
+            "timestamp": 1798046944464,
+            "clientId": "loc-client-0",
+            "encoding": "json",
+            "connectionId": "mFogsreOsw",
+            "action": 2,
+            "data": "{\"profileUpdate\":{\"id\":\"gKOvU72bq-0wY9ou3cGy-\",\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+          }
+        ],
+        "timestamp": 1798046944464
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 0,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "encoding": "json",
+      "body": [
+        1798046944515
+      ],
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "space-loc-test-71dd9c91-1135-468a-916c-09142cd0acda::$space",
+        "channelSerial": "9392df41:",
+        "presence": [
+          {
+            "id": "mFogsreOsw:0:0",
+            "timestamp": 1798046944464,
+            "clientId": "loc-client-0",
+            "encoding": "json",
+            "connectionId": "mFogsreOsw",
+            "action": 1,
+            "data": "{\"profileUpdate\":{\"id\":\"gKOvU72bq-0wY9ou3cGy-\",\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+          }
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-loc-test-71dd9c91-1135-468a-916c-09142cd0acda::$space",
+        "presence": [
+          {
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":\"w4u6xcYvXhrhvd8ziZHyu\",\"current\":{\"slide\":1},\"previous\":null}}",
+            "action": 4,
+            "encoding": "json"
+          }
+        ],
+        "msgSerial": 1
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "mFogsreOsw:1",
+        "channel": "space-loc-test-71dd9c91-1135-468a-916c-09142cd0acda::$space",
+        "channelSerial": "01798046944713-000@108vzBZnwCAOqr16810166",
+        "connectionId": "mFogsreOsw",
+        "presence": [
+          {
+            "id": "mFogsreOsw:1:0",
+            "timestamp": 1798046944713,
+            "clientId": "loc-client-0",
+            "encoding": "json",
+            "connectionId": "mFogsreOsw",
+            "action": 4,
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":\"w4u6xcYvXhrhvd8ziZHyu\",\"current\":{\"slide\":1},\"previous\":null}}"
+          }
+        ],
+        "timestamp": 1798046944713
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 1,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "open",
+      "conn": 1,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "cli-e2e-default",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "KH7BKi0vfO",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default",
+          "connectionKey": "108RXPpQQwGa06!KH7BKi0vfOAd6kHWuStvlI-68261",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.258b.eu-west-1-A.i-08525787b798146cc.108RXPpQQwGa06",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "space-loc-test-71dd9c91-1135-468a-916c-09142cd0acda::$space",
+        "params": {
+          "agent": "spaces/0.6.0"
+        }
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "method": "GET",
+      "path": "/time",
+      "encoding": "text",
+      "body": null,
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "space-loc-test-71dd9c91-1135-468a-916c-09142cd0acda::$space",
+        "channelSerial": "01798046944713-000@108vzBZnwCAOqr16810166",
+        "flags": 3080257
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "space-loc-test-71dd9c91-1135-468a-916c-09142cd0acda::$space",
+        "channelSerial": "4083f23e:",
+        "presence": [
+          {
+            "id": "mFogsreOsw:1:0",
+            "timestamp": 1798046944713,
+            "clientId": "loc-client-0",
+            "encoding": "json",
+            "connectionId": "mFogsreOsw",
+            "action": 1,
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":\"w4u6xcYvXhrhvd8ziZHyu\",\"current\":{\"slide\":1},\"previous\":null}}"
+          }
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "space-loc-test-71dd9c91-1135-468a-916c-09142cd0acda::$cursors"
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "close",
+      "conn": 1,
+      "by": "client",
+      "code": 1005,
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "response",
+      "id": 1,
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "encoding": "json",
+      "body": [
+        1798046947655
+      ],
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "space-loc-test-71dd9c91-1135-468a-916c-09142cd0acda::$cursors"
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-loc-test-71dd9c91-1135-468a-916c-09142cd0acda::$space",
+        "presence": [
+          {
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":{\"slide\":1},\"previous\":null}}",
+            "action": 3,
+            "encoding": "json"
+          }
+        ],
+        "msgSerial": 2
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "space-loc-test-71dd9c91-1135-468a-916c-09142cd0acda::$cursors",
+        "channelSerial": "01798046947691-000@108eQd_kgCAQXh83585257",
+        "flags": 3080257
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-loc-test-71dd9c91-1135-468a-916c-09142cd0acda::$cursors",
+        "presence": [
+          {
+            "action": 2
+          }
+        ],
+        "msgSerial": 3
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "mFogsreOsw:2",
+        "channel": "space-loc-test-71dd9c91-1135-468a-916c-09142cd0acda::$space",
+        "channelSerial": "01798046947756-000@108vzBZnwCAOqr16810166",
+        "connectionId": "mFogsreOsw",
+        "presence": [
+          {
+            "id": "mFogsreOsw:2:0",
+            "timestamp": 1798046947756,
+            "clientId": "loc-client-0",
+            "encoding": "json",
+            "connectionId": "mFogsreOsw",
+            "action": 3,
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":{\"slide\":1},\"previous\":null}}"
+          }
+        ],
+        "timestamp": 1798046947756
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 2,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "mFogsreOsw:3",
+        "channel": "space-loc-test-71dd9c91-1135-468a-916c-09142cd0acda::$cursors",
+        "channelSerial": "01798046947788-000@108eQd_kgCAQXh83585257",
+        "connectionId": "mFogsreOsw",
+        "presence": [
+          {
+            "id": "mFogsreOsw:3:0",
+            "timestamp": 1798046947788,
+            "clientId": "loc-client-0",
+            "connectionId": "mFogsreOsw",
+            "action": 2
+          }
+        ],
+        "timestamp": 1798046947788
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "space-loc-test-71dd9c91-1135-468a-916c-09142cd0acda::$cursors",
+        "channelSerial": "8f86d808:",
+        "presence": [
+          {
+            "id": "mFogsreOsw:3:0",
+            "timestamp": 1798046947788,
+            "clientId": "loc-client-0",
+            "connectionId": "mFogsreOsw",
+            "action": 1
+          }
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 3,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "close",
+      "conn": 0,
+      "by": "client",
+      "code": 1005,
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locations > should set location and get locations"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "open",
+      "conn": 2,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "loc-client-1-subscriber",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "12Hy66LmTL",
+        "connectionDetails": {
+          "clientId": "loc-client-1-subscriber",
+          "connectionKey": "108-5ROhA2zNs3!12Hy66LmTLASsJGaITzDkj-598d8",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.c75b.eu-west-1-A.i-0c7877b90a81b3c1d.108-5ROhA2zNs3",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$space",
+        "params": {
+          "agent": "spaces/0.6.0"
+        }
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors"
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "request",
+      "id": 2,
+      "method": "GET",
+      "path": "/time",
+      "encoding": "text",
+      "body": null,
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046949674-000@108Gxc2eACAOow12914226",
+        "flags": 3080257
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$space",
+        "channelSerial": "01798046949675-000@10808QfhgCAOwK59303505",
+        "flags": 3080257
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "response",
+      "id": 2,
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "encoding": "json",
+      "body": [
+        1798046949677
+      ],
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "presence": [
+          {
+            "action": 2
+          }
+        ],
+        "msgSerial": 0
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "12Hy66LmTL:0",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046949711-000@108Gxc2eACAOow12914226",
+        "connectionId": "12Hy66LmTL",
+        "presence": [
+          {
+            "id": "12Hy66LmTL:0:0",
+            "timestamp": 1798046949711,
+            "clientId": "loc-client-1-subscriber",
+            "connectionId": "12Hy66LmTL",
+            "action": 2
+          }
+        ],
+        "timestamp": 1798046949711
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 0,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "3825215b:",
+        "presence": [
+          {
+            "id": "12Hy66LmTL:0:0",
+            "timestamp": 1798046949711,
+            "clientId": "loc-client-1-subscriber",
+            "connectionId": "12Hy66LmTL",
+            "action": 1
+          }
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "request",
+      "id": 3,
+      "method": "GET",
+      "path": "/channels/space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2%3A%3A%24cursors/messages",
+      "encoding": "text",
+      "body": null,
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "response",
+      "id": 3,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?start=1797960549&end=1798046949979&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046949979&fromDate=1798046949979&mode=all>; rel=\"first\", <./messages?start=1797960549&end=1798046949979&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046949979&fromDate=1798046949979&mode=all>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [],
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "request",
+      "id": 4,
+      "method": "GET",
+      "path": "/channels/space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2%3A%3A%24cursors/messages?start=1797960549&end=1798046949979&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046949979&fromDate=1798046949979&mode=all",
+      "encoding": "text",
+      "body": null,
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$space",
+        "channelSerial": "71dae016:",
+        "presence": []
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "response",
+      "id": 4,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?start=1797960550&end=1798046949979&limit=100&direction=backwards&cont=true&format=msgpack>; rel=\"first\", <./messages?start=1797960550&end=1798046949979&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046949979&fromDate=1798046949979&mode=all>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [],
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "open",
+      "conn": 3,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "loc-client-1",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "5l4GdYnW8L",
+        "connectionDetails": {
+          "clientId": "loc-client-1",
+          "connectionKey": "108sbRgfQZm8gH!5l4GdYnW8LAXZcIovq8xgu-147769",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.4dde.eu-west-1-A.i-07f71e72202076c14.108sbRgfQZm8gH",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$space",
+        "params": {
+          "agent": "spaces/0.6.0"
+        }
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "request",
+      "id": 5,
+      "method": "GET",
+      "path": "/time",
+      "encoding": "text",
+      "body": null,
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$space",
+        "channelSerial": "01798046949675-000@10808QfhgCAOwK59303505",
+        "flags": 3080256
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$space",
+        "presence": [
+          {
+            "data": "{\"profileUpdate\":{\"id\":\"Nl5I9JCrQPI54tJ8H5nLq\",\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}",
+            "action": 2,
+            "encoding": "json"
+          }
+        ],
+        "msgSerial": 0
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "response",
+      "id": 5,
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "encoding": "json",
+      "body": [
+        1798046952768
+      ],
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "5l4GdYnW8L:0",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$space",
+        "channelSerial": "01798046952788-000@10808QfhgCAOwK59303505",
+        "connectionId": "5l4GdYnW8L",
+        "presence": [
+          {
+            "id": "5l4GdYnW8L:0:0",
+            "timestamp": 1798046952788,
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "connectionId": "5l4GdYnW8L",
+            "action": 2,
+            "data": "{\"profileUpdate\":{\"id\":\"Nl5I9JCrQPI54tJ8H5nLq\",\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+          }
+        ],
+        "timestamp": 1798046952788
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors"
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 0,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "5l4GdYnW8L:0",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$space",
+        "channelSerial": "01798046952788-000@10808QfhgCAOwK59303505",
+        "connectionId": "5l4GdYnW8L",
+        "presence": [
+          {
+            "id": "5l4GdYnW8L:0:0",
+            "timestamp": 1798046952788,
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "connectionId": "5l4GdYnW8L",
+            "action": 2,
+            "data": "{\"profileUpdate\":{\"id\":\"Nl5I9JCrQPI54tJ8H5nLq\",\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+          }
+        ],
+        "timestamp": 1798046952788
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046949711-000@108Gxc2eACAOow12914226",
+        "flags": 3080257
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "presence": [
+          {
+            "action": 2
+          }
+        ],
+        "msgSerial": 1
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "6a99f15f:",
+        "presence": [
+          {
+            "id": "12Hy66LmTL:0:0",
+            "timestamp": 1798046949711,
+            "clientId": "loc-client-1-subscriber",
+            "connectionId": "12Hy66LmTL",
+            "action": 1
+          }
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "request",
+      "id": 6,
+      "method": "GET",
+      "path": "/channels/space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2%3A%3A%24cursors/messages",
+      "encoding": "text",
+      "body": null,
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "5l4GdYnW8L:1",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046952861-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "presence": [
+          {
+            "id": "5l4GdYnW8L:1:0",
+            "timestamp": 1798046952861,
+            "clientId": "loc-client-1",
+            "connectionId": "5l4GdYnW8L",
+            "action": 2
+          }
+        ],
+        "timestamp": 1798046952861
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "5l4GdYnW8L:1",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046952861-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "presence": [
+          {
+            "id": "5l4GdYnW8L:1:0",
+            "timestamp": 1798046952861,
+            "clientId": "loc-client-1",
+            "connectionId": "5l4GdYnW8L",
+            "action": 2
+          }
+        ],
+        "timestamp": 1798046952861
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "response",
+      "id": 6,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?start=1797960552&end=1798046952887&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046952887&fromDate=1798046952887&mode=all>; rel=\"first\", <./messages?start=1797960552&end=1798046952887&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046952887&fromDate=1798046952887&mode=all>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [],
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "request",
+      "id": 7,
+      "method": "GET",
+      "path": "/channels/space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2%3A%3A%24cursors/messages?start=1797960552&end=1798046952887&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046952887&fromDate=1798046952887&mode=all",
+      "encoding": "text",
+      "body": null,
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "response",
+      "id": 7,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?start=1797960552&end=1798046952887&limit=100&direction=backwards&cont=true&format=msgpack>; rel=\"first\", <./messages?start=1797960552&end=1798046952887&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046952887&fromDate=1798046952887&mode=all>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [],
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "data": "[{\"cursor\":{\"position\":{\"x\":10,\"y\":20}},\"offset\":0}]",
+            "action": 0,
+            "encoding": "json",
+            "size": 64
+          }
+        ],
+        "msgSerial": 2
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:2",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046953014-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046953014-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":10,\"y\":20}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046953014
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:2",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046953014-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046953014-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":10,\"y\":20}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046953014
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "data": "[{\"cursor\":{\"position\":{\"x\":729,\"y\":279}},\"offset\":0}]",
+            "action": 0,
+            "encoding": "json",
+            "size": 66
+          }
+        ],
+        "msgSerial": 3
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:3",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046953259-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046953259-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":729,\"y\":279}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046953259
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:3",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046953259-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046953259-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":729,\"y\":279}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046953259
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 3,
+        "msgSerial": 1,
+        "res": [
+          {},
+          {
+            "serials": [
+              "01798046953014-000@108Gxc2eACAOow12914226:000"
+            ]
+          },
+          {
+            "serials": [
+              "01798046953259-000@108Gxc2eACAOow12914226:000"
+            ]
+          }
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "data": "[{\"cursor\":{\"position\":{\"x\":15,\"y\":689}},\"offset\":0}]",
+            "action": 0,
+            "encoding": "json",
+            "size": 65
+          }
+        ],
+        "msgSerial": 4
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:4",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046953513-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046953513-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":15,\"y\":689}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046953513
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:4",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046953513-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046953513-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":15,\"y\":689}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046953513
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "data": "[{\"cursor\":{\"position\":{\"x\":952,\"y\":341}},\"offset\":0}]",
+            "action": 0,
+            "encoding": "json",
+            "size": 66
+          }
+        ],
+        "msgSerial": 5
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:5",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046953762-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046953762-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":952,\"y\":341}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046953762
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:5",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046953762-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046953762-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":952,\"y\":341}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046953762
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 2,
+        "msgSerial": 4,
+        "res": [
+          {
+            "serials": [
+              "01798046953513-000@108Gxc2eACAOow12914226:000"
+            ]
+          },
+          {
+            "serials": [
+              "01798046953762-000@108Gxc2eACAOow12914226:000"
+            ]
+          }
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "data": "[{\"cursor\":{\"position\":{\"x\":547,\"y\":327}},\"offset\":0}]",
+            "action": 0,
+            "encoding": "json",
+            "size": 66
+          }
+        ],
+        "msgSerial": 6
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:6",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046954015-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046954015-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":547,\"y\":327}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046954015
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:6",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046954015-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046954015-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":547,\"y\":327}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046954015
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "data": "[{\"cursor\":{\"position\":{\"x\":523,\"y\":88}},\"offset\":0}]",
+            "action": 0,
+            "encoding": "json",
+            "size": 65
+          }
+        ],
+        "msgSerial": 7
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:7",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046954262-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046954262-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":523,\"y\":88}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046954262
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:7",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046954262-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046954262-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":523,\"y\":88}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046954262
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 2,
+        "msgSerial": 6,
+        "res": [
+          {
+            "serials": [
+              "01798046954015-000@108Gxc2eACAOow12914226:000"
+            ]
+          },
+          {
+            "serials": [
+              "01798046954262-000@108Gxc2eACAOow12914226:000"
+            ]
+          }
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "data": "[{\"cursor\":{\"position\":{\"x\":949,\"y\":739}},\"offset\":0}]",
+            "action": 0,
+            "encoding": "json",
+            "size": 66
+          }
+        ],
+        "msgSerial": 8
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:8",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046954520-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046954520-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":949,\"y\":739}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046954520
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:8",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046954520-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046954520-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":949,\"y\":739}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046954520
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "data": "[{\"cursor\":{\"position\":{\"x\":784,\"y\":64}},\"offset\":0}]",
+            "action": 0,
+            "encoding": "json",
+            "size": 65
+          }
+        ],
+        "msgSerial": 9
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:9",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046954768-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046954768-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":784,\"y\":64}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046954768
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:9",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046954768-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046954768-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":784,\"y\":64}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046954768
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 2,
+        "msgSerial": 8,
+        "res": [
+          {
+            "serials": [
+              "01798046954520-000@108Gxc2eACAOow12914226:000"
+            ]
+          },
+          {
+            "serials": [
+              "01798046954768-000@108Gxc2eACAOow12914226:000"
+            ]
+          }
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "data": "[{\"cursor\":{\"position\":{\"x\":714,\"y\":366}},\"offset\":0}]",
+            "action": 0,
+            "encoding": "json",
+            "size": 66
+          }
+        ],
+        "msgSerial": 10
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:10",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046955018-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046955018-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":714,\"y\":366}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046955018
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:10",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046955018-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046955018-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":714,\"y\":366}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046955018
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "data": "[{\"cursor\":{\"position\":{\"x\":798,\"y\":434}},\"offset\":0}]",
+            "action": 0,
+            "encoding": "json",
+            "size": 66
+          }
+        ],
+        "msgSerial": 11
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:11",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046955271-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046955271-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":798,\"y\":434}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046955271
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:11",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046955271-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046955271-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":798,\"y\":434}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046955271
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 2,
+        "msgSerial": 10,
+        "res": [
+          {
+            "serials": [
+              "01798046955018-000@108Gxc2eACAOow12914226:000"
+            ]
+          },
+          {
+            "serials": [
+              "01798046955271-000@108Gxc2eACAOow12914226:000"
+            ]
+          }
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "data": "[{\"cursor\":{\"position\":{\"x\":889,\"y\":19}},\"offset\":0}]",
+            "action": 0,
+            "encoding": "json",
+            "size": 65
+          }
+        ],
+        "msgSerial": 12
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:12",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046955523-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046955523-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":889,\"y\":19}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046955523
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:12",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046955523-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046955523-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":889,\"y\":19}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046955523
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "data": "[{\"cursor\":{\"position\":{\"x\":269,\"y\":318}},\"offset\":0}]",
+            "action": 0,
+            "encoding": "json",
+            "size": 66
+          }
+        ],
+        "msgSerial": 13
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:13",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046955775-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046955775-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":269,\"y\":318}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046955775
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:13",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046955775-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046955775-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":269,\"y\":318}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046955775
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 2,
+        "msgSerial": 12,
+        "res": [
+          {
+            "serials": [
+              "01798046955523-000@108Gxc2eACAOow12914226:000"
+            ]
+          },
+          {
+            "serials": [
+              "01798046955775-000@108Gxc2eACAOow12914226:000"
+            ]
+          }
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "data": "[{\"cursor\":{\"position\":{\"x\":42,\"y\":679}},\"offset\":0}]",
+            "action": 0,
+            "encoding": "json",
+            "size": 65
+          }
+        ],
+        "msgSerial": 14
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:14",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046956027-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046956027-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":42,\"y\":679}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046956027
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:14",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046956027-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046956027-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":42,\"y\":679}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046956027
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "data": "[{\"cursor\":{\"position\":{\"x\":341,\"y\":66}},\"offset\":0}]",
+            "action": 0,
+            "encoding": "json",
+            "size": 65
+          }
+        ],
+        "msgSerial": 15
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:15",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046956274-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046956274-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":341,\"y\":66}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046956274
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:15",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046956274-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046956274-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":341,\"y\":66}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046956274
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 2,
+        "msgSerial": 14,
+        "res": [
+          {
+            "serials": [
+              "01798046956027-000@108Gxc2eACAOow12914226:000"
+            ]
+          },
+          {
+            "serials": [
+              "01798046956274-000@108Gxc2eACAOow12914226:000"
+            ]
+          }
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "open",
+      "conn": 4,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "cli-e2e-default",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "data": "[{\"cursor\":{\"position\":{\"x\":716,\"y\":171}},\"offset\":0}]",
+            "action": 0,
+            "encoding": "json",
+            "size": 66
+          }
+        ],
+        "msgSerial": 16
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:16",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046956523-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046956523-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":716,\"y\":171}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046956523
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:16",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046956523-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046956523-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":716,\"y\":171}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046956523
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 4,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "olxICHaDQS",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default",
+          "connectionKey": "108-PdcEAU-jYy!olxICHaDQSAYEQfMjCdFjh-14e2c7",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.952d.eu-west-1-A.i-03eaea8f67065b1fb.108-PdcEAU-jYy",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 4,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$space",
+        "params": {
+          "agent": "spaces/0.6.0"
+        }
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 4,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors"
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "request",
+      "id": 8,
+      "method": "GET",
+      "path": "/time",
+      "encoding": "text",
+      "body": null,
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 4,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$space",
+        "channelSerial": "01798046952788-000@10808QfhgCAOwK59303505",
+        "flags": 3080257
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 4,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046956523-000@108Gxc2eACAOow12914226",
+        "flags": 3080257
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 4,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$space",
+        "channelSerial": "1b16b851:",
+        "presence": [
+          {
+            "id": "5l4GdYnW8L:0:0",
+            "timestamp": 1798046952788,
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "connectionId": "5l4GdYnW8L",
+            "action": 1,
+            "data": "{\"profileUpdate\":{\"id\":\"Nl5I9JCrQPI54tJ8H5nLq\",\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+          }
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 4,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "768d531d:",
+        "presence": [
+          {
+            "id": "12Hy66LmTL:0:0",
+            "timestamp": 1798046949711,
+            "clientId": "loc-client-1-subscriber",
+            "connectionId": "12Hy66LmTL",
+            "action": 1
+          },
+          {
+            "id": "5l4GdYnW8L:1:0",
+            "timestamp": 1798046952861,
+            "clientId": "loc-client-1",
+            "connectionId": "5l4GdYnW8L",
+            "action": 1
+          }
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 4,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "presence": [
+          {
+            "action": 2
+          }
+        ],
+        "msgSerial": 0
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "request",
+      "id": 9,
+      "method": "GET",
+      "path": "/channels/space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2%3A%3A%24cursors/messages",
+      "encoding": "text",
+      "body": null,
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "response",
+      "id": 8,
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "encoding": "json",
+      "body": [
+        1798046956630
+      ],
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "olxICHaDQS:0",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046956662-000@108Gxc2eACAOow12914226",
+        "connectionId": "olxICHaDQS",
+        "presence": [
+          {
+            "id": "olxICHaDQS:0:0",
+            "timestamp": 1798046956662,
+            "clientId": "cli-e2e-default",
+            "connectionId": "olxICHaDQS",
+            "action": 2
+          }
+        ],
+        "timestamp": 1798046956662
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 4,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "olxICHaDQS:0",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046956662-000@108Gxc2eACAOow12914226",
+        "connectionId": "olxICHaDQS",
+        "presence": [
+          {
+            "id": "olxICHaDQS:0:0",
+            "timestamp": 1798046956662,
+            "clientId": "cli-e2e-default",
+            "connectionId": "olxICHaDQS",
+            "action": 2
+          }
+        ],
+        "timestamp": 1798046956662
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "olxICHaDQS:0",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046956662-000@108Gxc2eACAOow12914226",
+        "connectionId": "olxICHaDQS",
+        "presence": [
+          {
+            "id": "olxICHaDQS:0:0",
+            "timestamp": 1798046956662,
+            "clientId": "cli-e2e-default",
+            "connectionId": "olxICHaDQS",
+            "action": 2
+          }
+        ],
+        "timestamp": 1798046956662
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 4,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 0,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "data": "[{\"cursor\":{\"position\":{\"x\":149,\"y\":308}},\"offset\":0}]",
+            "action": 0,
+            "encoding": "json",
+            "size": 66
+          }
+        ],
+        "msgSerial": 17
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "response",
+      "id": 9,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?start=1797960556&end=1798046956742&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046956742&fromDate=1798046956742&mode=all>; rel=\"first\", <./messages?start=1797960556&end=1798046956742&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046956742&fromDate=1798046956742&mode=all>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "5l4GdYnW8L:16:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046956523,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":716,\"y\":171}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046956523-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:15:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046956274,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":341,\"y\":66}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046956274-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:14:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046956027,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":42,\"y\":679}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046956027-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:13:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046955775,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":269,\"y\":318}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046955775-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:12:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046955523,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":889,\"y\":19}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046955523-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:11:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046955271,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":798,\"y\":434}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046955271-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:10:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046955018,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":714,\"y\":366}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046955018-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:9:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046954768,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":784,\"y\":64}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046954768-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:8:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046954520,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":949,\"y\":739}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046954520-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:7:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046954262,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":523,\"y\":88}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046954262-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:6:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046954015,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":547,\"y\":327}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046954015-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:5:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046953762,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":952,\"y\":341}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046953762-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:4:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046953513,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":15,\"y\":689}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046953513-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:3:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046953259,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":729,\"y\":279}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046953259-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:2:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046953014,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":10,\"y\":20}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046953014-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        }
+      ],
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "request",
+      "id": 10,
+      "method": "GET",
+      "path": "/channels/space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2%3A%3A%24cursors/messages?start=1797960556&end=1798046956742&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046956742&fromDate=1798046956742&mode=all",
+      "encoding": "text",
+      "body": null,
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:17",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046956778-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046956778-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":149,\"y\":308}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046956778
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 4,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:17",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046956778-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046956778-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":149,\"y\":308}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046956778
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "5l4GdYnW8L:17",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046956778-000@108Gxc2eACAOow12914226",
+        "connectionId": "5l4GdYnW8L",
+        "messages": [
+          {
+            "name": "cursorUpdate",
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046956778-000@108Gxc2eACAOow12914226:000",
+            "data": "[{\"cursor\":{\"position\":{\"x\":149,\"y\":308}},\"offset\":0}]"
+          }
+        ],
+        "timestamp": 1798046956778
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 2,
+        "msgSerial": 16,
+        "res": [
+          {
+            "serials": [
+              "01798046956523-000@108Gxc2eACAOow12914226:000"
+            ]
+          },
+          {
+            "serials": [
+              "01798046956778-000@108Gxc2eACAOow12914226:000"
+            ]
+          }
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "response",
+      "id": 10,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?start=1797960556&end=1798046956742&limit=100&direction=backwards&cont=true&format=msgpack>; rel=\"first\", <./messages?start=1797960556&end=1798046956742&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046956742&fromDate=1798046956742&mode=all>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "5l4GdYnW8L:16:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046956523,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":716,\"y\":171}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046956523-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:15:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046956274,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":341,\"y\":66}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046956274-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:14:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046956027,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":42,\"y\":679}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046956027-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:13:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046955775,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":269,\"y\":318}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046955775-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:12:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046955523,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":889,\"y\":19}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046955523-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:11:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046955271,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":798,\"y\":434}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046955271-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:10:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046955018,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":714,\"y\":366}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046955018-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:9:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046954768,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":784,\"y\":64}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046954768-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:8:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046954520,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":949,\"y\":739}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046954520-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:7:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046954262,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":523,\"y\":88}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046954262-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:6:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046954015,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":547,\"y\":327}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046954015-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:5:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046953762,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":952,\"y\":341}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046953762-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:4:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046953513,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":15,\"y\":689}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046953513-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:3:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046953259,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":729,\"y\":279}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046953259-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:2:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046953014,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":10,\"y\":20}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046953014-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        }
+      ],
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "request",
+      "id": 11,
+      "method": "GET",
+      "path": "/channels/space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2%3A%3A%24cursors/messages",
+      "encoding": "text",
+      "body": null,
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "response",
+      "id": 11,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?start=1797960556&end=1798046956742&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046956742&fromDate=1798046956742&mode=all>; rel=\"first\", <./messages?start=1797960556&end=1798046956742&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046956742&fromDate=1798046956742&mode=all>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "5l4GdYnW8L:16:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046956523,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":716,\"y\":171}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046956523-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:15:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046956274,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":341,\"y\":66}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046956274-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:14:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046956027,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":42,\"y\":679}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046956027-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:13:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046955775,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":269,\"y\":318}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046955775-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:12:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046955523,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":889,\"y\":19}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046955523-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:11:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046955271,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":798,\"y\":434}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046955271-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:10:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046955018,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":714,\"y\":366}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046955018-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:9:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046954768,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":784,\"y\":64}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046954768-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:8:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046954520,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":949,\"y\":739}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046954520-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:7:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046954262,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":523,\"y\":88}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046954262-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:6:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046954015,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":547,\"y\":327}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046954015-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:5:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046953762,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":952,\"y\":341}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046953762-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:4:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046953513,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":15,\"y\":689}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046953513-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:3:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046953259,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":729,\"y\":279}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046953259-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:2:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046953014,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":10,\"y\":20}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046953014-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        }
+      ],
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "request",
+      "id": 12,
+      "method": "GET",
+      "path": "/channels/space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2%3A%3A%24cursors/messages?start=1797960556&end=1798046956742&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046956742&fromDate=1798046956742&mode=all",
+      "encoding": "text",
+      "body": null,
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "response",
+      "id": 12,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?start=1797960556&end=1798046956742&limit=100&direction=backwards&cont=true&format=msgpack>; rel=\"first\", <./messages?start=1797960556&end=1798046956742&limit=100&direction=backwards&cont=true&format=msgpack&firstEnd=1798046956742&fromDate=1798046956742&mode=all>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "5l4GdYnW8L:16:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046956523,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":716,\"y\":171}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046956523-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:15:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046956274,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":341,\"y\":66}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046956274-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:14:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046956027,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":42,\"y\":679}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046956027-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:13:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046955775,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":269,\"y\":318}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046955775-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:12:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046955523,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":889,\"y\":19}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046955523-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:11:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046955271,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":798,\"y\":434}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046955271-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:10:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046955018,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":714,\"y\":366}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046955018-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:9:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046954768,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":784,\"y\":64}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046954768-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:8:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046954520,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":949,\"y\":739}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046954520-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:7:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046954262,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":523,\"y\":88}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046954262-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:6:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046954015,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":547,\"y\":327}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046954015-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:5:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046953762,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":952,\"y\":341}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046953762-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:4:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046953513,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":15,\"y\":689}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046953513-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:3:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046953259,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":729,\"y\":279}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046953259-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        },
+        {
+          "id": "5l4GdYnW8L:2:0",
+          "clientId": "loc-client-1",
+          "connectionId": "5l4GdYnW8L",
+          "timestamp": 1798046953014,
+          "encoding": "json",
+          "data": "[{\"cursor\":{\"position\":{\"x\":10,\"y\":20}},\"offset\":0}]",
+          "action": 0,
+          "serial": "01798046953014-000@108Gxc2eACAOow12914226:000",
+          "name": "cursorUpdate"
+        }
+      ],
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 4,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "close",
+      "conn": 4,
+      "by": "client",
+      "code": 1005,
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "QysGeshq88:0",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046956941-000@108Gxc2eACAOow12914226",
+        "presence": [
+          {
+            "timestamp": 1798046956940,
+            "clientId": "cli-e2e-default",
+            "connectionId": "olxICHaDQS",
+            "action": 3
+          }
+        ],
+        "timestamp": 1798046956941
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "QysGeshq88:0",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046956941-000@108Gxc2eACAOow12914226",
+        "presence": [
+          {
+            "timestamp": 1798046956940,
+            "clientId": "cli-e2e-default",
+            "connectionId": "olxICHaDQS",
+            "action": 3
+          }
+        ],
+        "timestamp": 1798046956941
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$space",
+        "presence": [
+          {
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}",
+            "action": 3,
+            "encoding": "json"
+          }
+        ],
+        "msgSerial": 18
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "close",
+      "conn": 2,
+      "by": "client",
+      "code": 1005,
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "5l4GdYnW8L:18",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$space",
+        "channelSerial": "01798046956998-000@10808QfhgCAOwK59303505",
+        "connectionId": "5l4GdYnW8L",
+        "presence": [
+          {
+            "id": "5l4GdYnW8L:18:0",
+            "timestamp": 1798046956998,
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "connectionId": "5l4GdYnW8L",
+            "action": 3,
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+          }
+        ],
+        "timestamp": 1798046956998
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "5l4GdYnW8L:18",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$space",
+        "channelSerial": "01798046956998-000@10808QfhgCAOwK59303505",
+        "connectionId": "5l4GdYnW8L",
+        "presence": [
+          {
+            "id": "5l4GdYnW8L:18:0",
+            "timestamp": 1798046956998,
+            "clientId": "loc-client-1",
+            "encoding": "json",
+            "connectionId": "5l4GdYnW8L",
+            "action": 3,
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+          }
+        ],
+        "timestamp": 1798046956998
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 8
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "3SoZb-dpIL:0",
+        "channel": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+        "channelSerial": "01798046957006-000@108Gxc2eACAOow12914226",
+        "presence": [
+          {
+            "timestamp": 1798046957005,
+            "clientId": "loc-client-1-subscriber",
+            "connectionId": "12Hy66LmTL",
+            "action": 3
+          }
+        ],
+        "timestamp": 1798046957006
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 18,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "close",
+      "conn": 3,
+      "by": "client",
+      "code": 1005,
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 8
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces cursors > should set cursor and get cursors"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "open",
+      "conn": 5,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "loc-client-2",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "TI2mfYFjOI",
+        "connectionDetails": {
+          "clientId": "loc-client-2",
+          "connectionKey": "108sbRgfQZm8gH!TI2mfYFjOIAbgxnQ-EmChL-1477b6",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.4dde.eu-west-1-A.i-07f71e72202076c14.108sbRgfQZm8gH",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "client",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$space",
+        "params": {
+          "agent": "spaces/0.6.0"
+        }
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "request",
+      "id": 13,
+      "method": "GET",
+      "path": "/time",
+      "encoding": "text",
+      "body": null,
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "response",
+      "id": 13,
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "encoding": "json",
+      "body": [
+        1798046959312
+      ],
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$space",
+        "channelSerial": "01798046959326-000@108jWVjDgCAOjA87310101",
+        "flags": 3080257
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "client",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$space",
+        "presence": [
+          {
+            "data": "{\"profileUpdate\":{\"id\":\"XobbEKnE-VWcyXboaO_ma\",\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}",
+            "action": 2,
+            "encoding": "json"
+          }
+        ],
+        "msgSerial": 0
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "TI2mfYFjOI:0",
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$space",
+        "channelSerial": "01798046959395-000@108jWVjDgCAOjA87310101",
+        "connectionId": "TI2mfYFjOI",
+        "presence": [
+          {
+            "id": "TI2mfYFjOI:0:0",
+            "timestamp": 1798046959395,
+            "clientId": "loc-client-2",
+            "encoding": "json",
+            "connectionId": "TI2mfYFjOI",
+            "action": 2,
+            "data": "{\"profileUpdate\":{\"id\":\"XobbEKnE-VWcyXboaO_ma\",\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+          }
+        ],
+        "timestamp": 1798046959395
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 0,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$space",
+        "channelSerial": "2b0c4690:",
+        "presence": [
+          {
+            "id": "TI2mfYFjOI:0:0",
+            "timestamp": 1798046959395,
+            "clientId": "loc-client-2",
+            "encoding": "json",
+            "connectionId": "TI2mfYFjOI",
+            "action": 1,
+            "data": "{\"profileUpdate\":{\"id\":\"XobbEKnE-VWcyXboaO_ma\",\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+          }
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "client",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$space",
+        "presence": [
+          {
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}",
+            "extras": {
+              "locks": [
+                {
+                  "id": "test-lock-1",
+                  "status": "pending",
+                  "timestamp": 1798046959542,
+                  "member": {
+                    "clientId": "loc-client-2",
+                    "connectionId": "TI2mfYFjOI",
+                    "isConnected": true,
+                    "lastEvent": {
+                      "name": "present",
+                      "timestamp": 1798046959395
+                    }
+                  }
+                }
+              ]
+            },
+            "action": 4,
+            "encoding": "json"
+          }
+        ],
+        "msgSerial": 1
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "TI2mfYFjOI:1",
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$space",
+        "channelSerial": "01798046959622-000@108jWVjDgCAOjA87310101",
+        "connectionId": "TI2mfYFjOI",
+        "presence": [
+          {
+            "id": "TI2mfYFjOI:1:0",
+            "timestamp": 1798046959622,
+            "clientId": "loc-client-2",
+            "encoding": "json",
+            "connectionId": "TI2mfYFjOI",
+            "action": 4,
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}",
+            "extras": {
+              "locks": [
+                {
+                  "status": "pending",
+                  "timestamp": 1798046959542,
+                  "member": {
+                    "clientId": "loc-client-2",
+                    "connectionId": "TI2mfYFjOI",
+                    "isConnected": true,
+                    "lastEvent": {
+                      "name": "present",
+                      "timestamp": 1798046959395
+                    }
+                  },
+                  "id": "test-lock-1"
+                }
+              ]
+            }
+          }
+        ],
+        "timestamp": 1798046959622
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 1,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "open",
+      "conn": 6,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "cli-e2e-default",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 6,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "TjWl0vsVTr",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default",
+          "connectionKey": "108oRXxCQJntNH!TjWl0vsVTrAUrEEcQuYDu--1573fc",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.d2b4.eu-west-1-A.i-031d4b3f5cec5b757.108oRXxCQJntNH",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "client",
+      "conn": 6,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$space",
+        "params": {
+          "agent": "spaces/0.6.0"
+        }
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "request",
+      "id": 14,
+      "method": "GET",
+      "path": "/time",
+      "encoding": "text",
+      "body": null,
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 6,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$space",
+        "channelSerial": "01798046959622-000@108jWVjDgCAOjA87310101",
+        "flags": 3080257
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "client",
+      "conn": 6,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$space",
+        "presence": [
+          {
+            "data": "{\"profileUpdate\":{\"id\":\"mDDuKJhtjBB4yKtRX_OQr\",\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}",
+            "action": 2,
+            "encoding": "json"
+          }
+        ],
+        "msgSerial": 0
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 6,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$space",
+        "channelSerial": "6d3bd373:",
+        "presence": [
+          {
+            "id": "TI2mfYFjOI:1:0",
+            "timestamp": 1798046959622,
+            "clientId": "loc-client-2",
+            "encoding": "json",
+            "connectionId": "TI2mfYFjOI",
+            "action": 1,
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}",
+            "extras": {
+              "locks": [
+                {
+                  "id": "test-lock-1",
+                  "status": "pending",
+                  "timestamp": 1798046959542,
+                  "member": {
+                    "isConnected": true,
+                    "lastEvent": {
+                      "name": "present",
+                      "timestamp": 1798046959395
+                    },
+                    "clientId": "loc-client-2",
+                    "connectionId": "TI2mfYFjOI"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "response",
+      "id": 14,
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "encoding": "json",
+      "body": [
+        1798046962662
+      ],
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 6,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "TjWl0vsVTr:0",
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$space",
+        "channelSerial": "01798046962689-000@108jWVjDgCAOjA87310101",
+        "connectionId": "TjWl0vsVTr",
+        "presence": [
+          {
+            "id": "TjWl0vsVTr:0:0",
+            "timestamp": 1798046962689,
+            "clientId": "cli-e2e-default",
+            "encoding": "json",
+            "connectionId": "TjWl0vsVTr",
+            "action": 2,
+            "data": "{\"profileUpdate\":{\"id\":\"mDDuKJhtjBB4yKtRX_OQr\",\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+          }
+        ],
+        "timestamp": 1798046962689
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "client",
+      "conn": 6,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$cursors"
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "client",
+      "conn": 6,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$space",
+        "presence": [
+          {
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}",
+            "action": 3,
+            "encoding": "json"
+          }
+        ],
+        "msgSerial": 1
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 6,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 0,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "TjWl0vsVTr:0",
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$space",
+        "channelSerial": "01798046962689-000@108jWVjDgCAOjA87310101",
+        "connectionId": "TjWl0vsVTr",
+        "presence": [
+          {
+            "id": "TjWl0vsVTr:0:0",
+            "timestamp": 1798046962689,
+            "clientId": "cli-e2e-default",
+            "encoding": "json",
+            "connectionId": "TjWl0vsVTr",
+            "action": 2,
+            "data": "{\"profileUpdate\":{\"id\":\"mDDuKJhtjBB4yKtRX_OQr\",\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+          }
+        ],
+        "timestamp": 1798046962689
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "TjWl0vsVTr:1",
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$space",
+        "channelSerial": "01798046962728-000@108jWVjDgCAOjA87310101",
+        "connectionId": "TjWl0vsVTr",
+        "presence": [
+          {
+            "id": "TjWl0vsVTr:1:0",
+            "timestamp": 1798046962728,
+            "clientId": "cli-e2e-default",
+            "encoding": "json",
+            "connectionId": "TjWl0vsVTr",
+            "action": 3,
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+          }
+        ],
+        "timestamp": 1798046962728
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 6,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "TjWl0vsVTr:1",
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$space",
+        "channelSerial": "01798046962728-000@108jWVjDgCAOjA87310101",
+        "connectionId": "TjWl0vsVTr",
+        "presence": [
+          {
+            "id": "TjWl0vsVTr:1:0",
+            "timestamp": 1798046962728,
+            "clientId": "cli-e2e-default",
+            "encoding": "json",
+            "connectionId": "TjWl0vsVTr",
+            "action": 3,
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+          }
+        ],
+        "timestamp": 1798046962728
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 6,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$cursors",
+        "channelSerial": "01798046962737-000@108bZzAcQCAR7160632422",
+        "flags": 3080257
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "client",
+      "conn": 6,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$cursors",
+        "presence": [
+          {
+            "action": 2
+          }
+        ],
+        "msgSerial": 2
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 6,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "TjWl0vsVTr:2",
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$cursors",
+        "channelSerial": "01798046962775-000@108bZzAcQCAR7160632422",
+        "connectionId": "TjWl0vsVTr",
+        "presence": [
+          {
+            "id": "TjWl0vsVTr:2:0",
+            "timestamp": 1798046962775,
+            "clientId": "cli-e2e-default",
+            "connectionId": "TjWl0vsVTr",
+            "action": 2
+          }
+        ],
+        "timestamp": 1798046962775
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 6,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$cursors",
+        "channelSerial": "60bbded2:",
+        "presence": [
+          {
+            "id": "TjWl0vsVTr:2:0",
+            "timestamp": 1798046962775,
+            "clientId": "cli-e2e-default",
+            "connectionId": "TjWl0vsVTr",
+            "action": 1
+          }
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 6,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 2,
+        "msgSerial": 1,
+        "res": [
+          {},
+          {}
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "client",
+      "conn": 6,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "close",
+      "conn": 6,
+      "by": "client",
+      "code": 1005,
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 6,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 8
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "client",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$cursors"
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "client",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$space",
+        "presence": [
+          {
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}",
+            "extras": {
+              "locks": [
+                {
+                  "status": "unlocked",
+                  "timestamp": 1798046959542,
+                  "member": {
+                    "clientId": "loc-client-2",
+                    "connectionId": "TI2mfYFjOI",
+                    "isConnected": true,
+                    "lastEvent": {
+                      "name": "present",
+                      "timestamp": 1798046959622
+                    }
+                  },
+                  "id": "test-lock-1"
+                }
+              ]
+            },
+            "action": 4,
+            "encoding": "json"
+          }
+        ],
+        "msgSerial": 2
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "client",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$space",
+        "presence": [
+          {
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}",
+            "action": 3,
+            "encoding": "json"
+          }
+        ],
+        "msgSerial": 3
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$cursors",
+        "channelSerial": "01798046964425-000@108bZzAcQCAR7160632422",
+        "flags": 3080257
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "client",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$cursors",
+        "presence": [
+          {
+            "action": 2
+          }
+        ],
+        "msgSerial": 4
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$cursors",
+        "channelSerial": "ef9208d4:",
+        "presence": []
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "TI2mfYFjOI:2",
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$space",
+        "channelSerial": "01798046964496-000@108jWVjDgCAOjA87310101",
+        "connectionId": "TI2mfYFjOI",
+        "presence": [
+          {
+            "id": "TI2mfYFjOI:2:0",
+            "timestamp": 1798046964496,
+            "clientId": "loc-client-2",
+            "encoding": "json",
+            "connectionId": "TI2mfYFjOI",
+            "action": 4,
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}",
+            "extras": {
+              "locks": [
+                {
+                  "member": {
+                    "connectionId": "TI2mfYFjOI",
+                    "isConnected": true,
+                    "lastEvent": {
+                      "name": "present",
+                      "timestamp": 1798046959622
+                    },
+                    "clientId": "loc-client-2"
+                  },
+                  "id": "test-lock-1",
+                  "status": "unlocked",
+                  "timestamp": 1798046959542
+                }
+              ]
+            }
+          }
+        ],
+        "timestamp": 1798046964496
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "TI2mfYFjOI:3",
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$space",
+        "channelSerial": "01798046964497-000@108jWVjDgCAOjA87310101",
+        "connectionId": "TI2mfYFjOI",
+        "presence": [
+          {
+            "id": "TI2mfYFjOI:3:0",
+            "timestamp": 1798046964497,
+            "clientId": "loc-client-2",
+            "encoding": "json",
+            "connectionId": "TI2mfYFjOI",
+            "action": 3,
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+          }
+        ],
+        "timestamp": 1798046964497
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 2,
+        "msgSerial": 2,
+        "res": [
+          {},
+          {}
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "TI2mfYFjOI:4",
+        "channel": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$cursors",
+        "channelSerial": "01798046964527-000@108bZzAcQCAR7160632422",
+        "connectionId": "TI2mfYFjOI",
+        "presence": [
+          {
+            "id": "TI2mfYFjOI:4:0",
+            "timestamp": 1798046964527,
+            "clientId": "loc-client-2",
+            "connectionId": "TI2mfYFjOI",
+            "action": 2
+          }
+        ],
+        "timestamp": 1798046964527
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 4,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "client",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "close",
+      "conn": 5,
+      "by": "client",
+      "code": 1005,
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "server",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 8
+      },
+      "test": "Spaces Locations, Cursors, and Locks E2E Tests > spaces locks > should acquire a lock and get locks"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

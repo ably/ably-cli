@@ -1,0 +1,453 @@
+{
+  "version": 1,
+  "interactions": [
+    {
+      "test": "--json error envelope consistency > auth keys get with a non-existent key produces the standard error envelope",
+      "method": "GET",
+      "path": "/v1/apps/nonexistentapp/keys",
+      "status": 404,
+      "request": null,
+      "response": {
+        "message": "Could not find app with id 'nonexistentapp'",
+        "code": 40400,
+        "statusCode": 404,
+        "href": "https://help.ably.io/error/40400",
+        "details": null
+      }
+    },
+    {
+      "test": "--json error envelope consistency > apps delete on a non-existent app produces the standard error envelope",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "--json error envelope consistency > apps delete on a non-existent app produces the standard error envelope",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        }
+      ]
+    },
+    {
+      "test": "--json error envelope consistency > error envelope includes a friendly hint for known Ably error codes",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "--json error envelope consistency > error envelope includes a friendly hint for known Ably error codes",
+      "method": "POST",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 201,
+      "request": {
+        "name": "e2e-hint-test-1798046917215",
+        "tlsOnly": false
+      },
+      "response": {
+        "accountId": "S_G54g",
+        "id": "tg_svg",
+        "name": "e2e-hint-test-1798046917215",
+        "status": "enabled",
+        "tlsOnly": false,
+        "apnsUseSandboxEndpoint": false,
+        "apnsAuthType": null,
+        "apnsCertificateConfigured": false,
+        "apnsSigningKeyConfigured": false,
+        "apnsIssuerKey": null,
+        "apnsSigningKeyId": null,
+        "apnsTopicHeader": null,
+        "fcmProjectId": null,
+        "fcmServiceAccountConfigured": false,
+        "created": 1798046918994,
+        "modified": 1798046918994
+      }
+    },
+    {
+      "test": "--json error envelope consistency > error envelope includes a friendly hint for known Ably error codes",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "--json error envelope consistency > error envelope includes a friendly hint for known Ably error codes",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "tg_svg",
+          "name": "e2e-hint-test-1798046917215",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046918994,
+          "modified": 1798046920139
+        }
+      ]
+    },
+    {
+      "test": "--json error envelope consistency > error envelope includes a friendly hint for known Ably error codes",
+      "method": "POST",
+      "path": "/v1/apps/tg_svg/keys",
+      "status": 201,
+      "request": {
+        "capability": {
+          "allowed-*": [
+            "publish"
+          ]
+        },
+        "name": "hint-scoped-key"
+      },
+      "response": {
+        "appId": "tg_svg",
+        "id": "ckiTmA",
+        "name": "hint-scoped-key",
+        "key": "tg_svg.ckiTmA:REDACTED",
+        "status": 0,
+        "capability": {
+          "allowed-*": [
+            "publish"
+          ]
+        },
+        "created": 1798046921949,
+        "modified": 1798046921949,
+        "revocableTokens": false
+      }
+    },
+    {
+      "test": "--json error envelope consistency > error envelope includes a friendly hint for known Ably error codes",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "--json error envelope consistency > error envelope includes a friendly hint for known Ably error codes",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "tg_svg",
+          "name": "e2e-hint-test-1798046917215",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046918994,
+          "modified": 1798046920139
+        }
+      ]
+    },
+    {
+      "test": "--json error envelope consistency > error envelope includes a friendly hint for known Ably error codes",
+      "method": "DELETE",
+      "path": "/v1/apps/tg_svg",
+      "status": 204,
+      "request": null,
+      "response": null
+    }
+  ]
+}

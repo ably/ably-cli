@@ -1,0 +1,1056 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Spaces CRUD E2E Tests > spaces create > should create a space"
+    },
+    {
+      "type": "open",
+      "conn": 0,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "space-client-0",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Spaces CRUD E2E Tests > spaces create > should create a space"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "QDTZ3i-OPp",
+        "connectionDetails": {
+          "clientId": "space-client-0",
+          "connectionKey": "108RXPpQQwGa06!QDTZ3i-OPpAWja4oNtEl1L-68653",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.258b.eu-west-1-A.i-08525787b798146cc.108RXPpQQwGa06",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Spaces CRUD E2E Tests > spaces create > should create a space"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "space-test-285c9196-8b7e-4514-9de9-e47c16aaa94f::$space",
+        "params": {
+          "agent": "spaces/0.6.0"
+        }
+      },
+      "test": "Spaces CRUD E2E Tests > spaces create > should create a space"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "space-test-285c9196-8b7e-4514-9de9-e47c16aaa94f::$cursors"
+      },
+      "test": "Spaces CRUD E2E Tests > spaces create > should create a space"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Spaces CRUD E2E Tests > spaces create > should create a space"
+    },
+    {
+      "type": "close",
+      "conn": 0,
+      "by": "client",
+      "code": 1005,
+      "test": "Spaces CRUD E2E Tests > spaces create > should create a space"
+    },
+    {
+      "type": "request",
+      "id": 0,
+      "method": "GET",
+      "path": "/time",
+      "encoding": "text",
+      "body": null,
+      "test": "Spaces CRUD E2E Tests > spaces create > should create a space"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "encoding": "json",
+      "body": [
+        1798047034134
+      ],
+      "test": "Spaces CRUD E2E Tests > spaces create > should create a space"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Spaces CRUD E2E Tests > spaces list > should list spaces"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "method": "GET",
+      "path": "/channels?limit=500",
+      "encoding": "text",
+      "body": null,
+      "test": "Spaces CRUD E2E Tests > spaces list > should list spaces"
+    },
+    {
+      "type": "response",
+      "id": 1,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./channels?limit=500&cursor=&format=msgpack&keyPrefix=LWFlqA%3A>; rel=\"current\", <./channels?limit=500&format=msgpack&keyPrefix=LWFlqA%3A>; rel=\"first\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "name": "room-pres-test-750640cb-157d-44b0-8e1c-fa8fbf68d4a0::$chat",
+          "channelId": "room-pres-test-750640cb-157d-44b0-8e1c-fa8fbf68d4a0::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$space",
+          "channelId": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$space",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-msg-test-b5856974-7a25-4062-8c69-8b14b236349d::$chat",
+          "channelId": "room-msg-test-b5856974-7a25-4062-8c69-8b14b236349d::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "e2e-mutable:msg-get-8d464c6c",
+          "channelId": "e2e-mutable:msg-get-8d464c6c",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-msgreact-test-60468394-9df7-447b-b486-26d078989ca0::$chat",
+          "channelId": "room-msgreact-test-60468394-9df7-447b-b486-26d078989ca0::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-msg-test-e421c5d9-c5c0-485d-9f42-0019be981e16::$chat",
+          "channelId": "room-msg-test-e421c5d9-c5c0-485d-9f42-0019be981e16::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-msgreact-test-40495048-1a52-4aec-935e-f5b58c4c2610::$chat",
+          "channelId": "room-msgreact-test-40495048-1a52-4aec-935e-f5b58c4c2610::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-msgreact-test-012c128d-66bc-4ed7-bf55-979cd8c2e25d::$chat",
+          "channelId": "room-msgreact-test-012c128d-66bc-4ed7-bf55-979cd8c2e25d::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-pres-test-341823c7-839a-4bd8-afb9-cf93c80d2424::$chat",
+          "channelId": "room-pres-test-341823c7-839a-4bd8-afb9-cf93c80d2424::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 1,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-msg-test-49b51cd3-cbc8-4f67-adb2-d96b99db4d06::$chat",
+          "channelId": "room-msg-test-49b51cd3-cbc8-4f67-adb2-d96b99db4d06::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "e2e-mutable:msg-get-human-8ca9dc97",
+          "channelId": "e2e-mutable:msg-get-human-8ca9dc97",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+          "channelId": "space-loc-test-e1d16506-f475-48e1-ba34-d6d5ceb804b2::$cursors",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "e2e-mutable:summary-a17d6239",
+          "channelId": "e2e-mutable:summary-a17d6239",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-pres-test-1dc0e056-0933-4143-b332-f47d8963f032::$chat",
+          "channelId": "room-pres-test-1dc0e056-0933-4143-b332-f47d8963f032::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$cursors",
+          "channelId": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$cursors",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "e2e-mutable:annotations-c8509ece",
+          "channelId": "e2e-mutable:annotations-c8509ece",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-loc-test-71dd9c91-1135-468a-916c-09142cd0acda::$cursors",
+          "channelId": "space-loc-test-71dd9c91-1135-468a-916c-09142cd0acda::$cursors",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "lifecycle-trigger-test-3a463077-0288-499a-9d0e-2a56a99487ab",
+          "channelId": "lifecycle-trigger-test-3a463077-0288-499a-9d0e-2a56a99487ab",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "occupancy-test-c84e293c-d282-495c-b4b2-9d238027eeb2",
+          "channelId": "occupancy-test-c84e293c-d282-495c-b4b2-9d238027eeb2",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$space",
+          "channelId": "space-loc-test-ad59329d-596e-4276-9f34-f5c7d6f9780d::$space",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-285c9196-8b7e-4514-9de9-e47c16aaa94f::$space",
+          "channelId": "space-test-285c9196-8b7e-4514-9de9-e47c16aaa94f::$space",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "occupancy-test-5d559148-80cd-4cfc-9d52-e1f66a216e35",
+          "channelId": "occupancy-test-5d559148-80cd-4cfc-9d52-e1f66a216e35",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "e2e-mutable:msg-delete-66debd17",
+          "channelId": "e2e-mutable:msg-delete-66debd17",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-msg-test-6ceaf979-6d05-46b0-ad08-a87be50b6c78::$chat",
+          "channelId": "room-msg-test-6ceaf979-6d05-46b0-ad08-a87be50b6c78::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "e2e-mutable:msg-get-after-update-12895920",
+          "channelId": "e2e-mutable:msg-get-after-update-12895920",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-test-46eed8b4-cd07-4028-95c5-eb977ac794f1::$chat",
+          "channelId": "room-test-46eed8b4-cd07-4028-95c5-eb977ac794f1::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-loc-test-71dd9c91-1135-468a-916c-09142cd0acda::$space",
+          "channelId": "space-loc-test-71dd9c91-1135-468a-916c-09142cd0acda::$space",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-test-b50536ec-61e9-4699-89c3-626db9cf6104::$chat",
+          "channelId": "room-test-b50536ec-61e9-4699-89c3-626db9cf6104::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        }
+      ],
+      "test": "Spaces CRUD E2E Tests > spaces list > should list spaces"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "open",
+      "conn": 1,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "space-client-2",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "1N7nwaOGM5",
+        "connectionDetails": {
+          "clientId": "space-client-2",
+          "connectionKey": "108pGvy0gkLvuc!1N7nwaOGM5AYSHkVF8wWb--15cdf6",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.7a1b.eu-west-1-A.i-097d86db3a202c964.108pGvy0gkLvuc",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "space-test-951bc4b0-d1eb-4445-b885-2ee25648ba95::$space",
+        "params": {
+          "agent": "spaces/0.6.0"
+        }
+      },
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "request",
+      "id": 2,
+      "method": "GET",
+      "path": "/time",
+      "encoding": "text",
+      "body": null,
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "response",
+      "id": 2,
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "encoding": "json",
+      "body": [
+        1798047035647
+      ],
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "space-test-951bc4b0-d1eb-4445-b885-2ee25648ba95::$space",
+        "channelSerial": "01798047035648-000@108YRd5mwCAQiS81087853",
+        "flags": 3080257
+      },
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-test-951bc4b0-d1eb-4445-b885-2ee25648ba95::$space",
+        "presence": [
+          {
+            "data": "{\"profileUpdate\":{\"id\":\"S-cJFjsIPbeD69E1Tb7bQ\",\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}",
+            "action": 2,
+            "encoding": "json"
+          }
+        ],
+        "msgSerial": 0
+      },
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "1N7nwaOGM5:0",
+        "channel": "space-test-951bc4b0-d1eb-4445-b885-2ee25648ba95::$space",
+        "channelSerial": "01798047035687-000@108YRd5mwCAQiS81087853",
+        "connectionId": "1N7nwaOGM5",
+        "presence": [
+          {
+            "id": "1N7nwaOGM5:0:0",
+            "timestamp": 1798047035687,
+            "clientId": "space-client-2",
+            "encoding": "json",
+            "connectionId": "1N7nwaOGM5",
+            "action": 2,
+            "data": "{\"profileUpdate\":{\"id\":\"S-cJFjsIPbeD69E1Tb7bQ\",\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+          }
+        ],
+        "timestamp": 1798047035687
+      },
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 0,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "space-test-951bc4b0-d1eb-4445-b885-2ee25648ba95::$space",
+        "channelSerial": "e10531cc:",
+        "presence": [
+          {
+            "id": "1N7nwaOGM5:0:0",
+            "timestamp": 1798047035687,
+            "clientId": "space-client-2",
+            "encoding": "json",
+            "connectionId": "1N7nwaOGM5",
+            "action": 1,
+            "data": "{\"profileUpdate\":{\"id\":\"S-cJFjsIPbeD69E1Tb7bQ\",\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+          }
+        ]
+      },
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "request",
+      "id": 3,
+      "method": "GET",
+      "path": "/channels/space-test-951bc4b0-d1eb-4445-b885-2ee25648ba95%3A%3A%24space/presence",
+      "encoding": "text",
+      "body": null,
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "response",
+      "id": 3,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./presence?limit=200>; rel=\"first\", <./presence?limit=200>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "1N7nwaOGM5:0:0",
+          "timestamp": 1798047035687,
+          "clientId": "space-client-2",
+          "encoding": "json",
+          "connectionId": "1N7nwaOGM5",
+          "action": 1,
+          "data": "{\"profileUpdate\":{\"id\":\"S-cJFjsIPbeD69E1Tb7bQ\",\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+        }
+      ],
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "space-test-951bc4b0-d1eb-4445-b885-2ee25648ba95::$cursors"
+      },
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-test-951bc4b0-d1eb-4445-b885-2ee25648ba95::$space",
+        "presence": [
+          {
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}",
+            "action": 3,
+            "encoding": "json"
+          }
+        ],
+        "msgSerial": 1
+      },
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "1N7nwaOGM5:1",
+        "channel": "space-test-951bc4b0-d1eb-4445-b885-2ee25648ba95::$space",
+        "channelSerial": "01798047036510-000@108YRd5mwCAQiS81087853",
+        "connectionId": "1N7nwaOGM5",
+        "presence": [
+          {
+            "id": "1N7nwaOGM5:1:0",
+            "timestamp": 1798047036510,
+            "clientId": "space-client-2",
+            "encoding": "json",
+            "connectionId": "1N7nwaOGM5",
+            "action": 3,
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+          }
+        ],
+        "timestamp": 1798047036510
+      },
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 1,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "space-test-951bc4b0-d1eb-4445-b885-2ee25648ba95::$cursors",
+        "channelSerial": "01798047036572-000@108Jg7oagCAQLv22653262",
+        "flags": 3080257
+      },
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-test-951bc4b0-d1eb-4445-b885-2ee25648ba95::$cursors",
+        "presence": [
+          {
+            "action": 2
+          }
+        ],
+        "msgSerial": 2
+      },
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "1N7nwaOGM5:2",
+        "channel": "space-test-951bc4b0-d1eb-4445-b885-2ee25648ba95::$cursors",
+        "channelSerial": "01798047036610-000@108Jg7oagCAQLv22653262",
+        "connectionId": "1N7nwaOGM5",
+        "presence": [
+          {
+            "id": "1N7nwaOGM5:2:0",
+            "timestamp": 1798047036610,
+            "clientId": "space-client-2",
+            "connectionId": "1N7nwaOGM5",
+            "action": 2
+          }
+        ],
+        "timestamp": 1798047036610
+      },
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "space-test-951bc4b0-d1eb-4445-b885-2ee25648ba95::$cursors",
+        "channelSerial": "5c7614d9:",
+        "presence": [
+          {
+            "id": "1N7nwaOGM5:2:0",
+            "timestamp": 1798047036610,
+            "clientId": "space-client-2",
+            "connectionId": "1N7nwaOGM5",
+            "action": 1
+          }
+        ]
+      },
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 2,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "close",
+      "conn": 1,
+      "by": "client",
+      "code": 1005,
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 8
+      },
+      "test": "Spaces CRUD E2E Tests > spaces get > should get space details"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "version": 1,
+  "interactions": [
+    {
+      "test": "(hooks)",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "(hooks)",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        }
+      ]
+    },
+    {
+      "test": "(hooks)",
+      "method": "POST",
+      "path": "/v1/apps/LWFlqA/namespaces",
+      "status": 201,
+      "request": {
+        "id": "e2e-mutable:*",
+        "mode": "matcher",
+        "mutableMessages": true,
+        "persisted": true,
+        "pushEnabled": false
+      },
+      "response": {
+        "appId": "LWFlqA",
+        "identified": false,
+        "authenticated": false,
+        "created": 1798046925815,
+        "modified": 1798046925815,
+        "id": "e2e-mutable:*",
+        "mode": "matcher",
+        "persisted": true,
+        "persistLast": false,
+        "pushEnabled": false,
+        "tlsOnly": false,
+        "exposeTimeserial": false,
+        "mutableMessages": true,
+        "batchingEnabled": false,
+        "batchingInterval": null,
+        "conflationEnabled": false,
+        "conflationInterval": null,
+        "conflationKey": null
+      }
+    },
+    {
+      "test": "(hooks)",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "(hooks)",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        }
+      ]
+    },
+    {
+      "test": "(hooks)",
+      "method": "GET",
+      "path": "/v1/apps/LWFlqA/namespaces",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "appId": "LWFlqA",
+          "identified": false,
+          "authenticated": false,
+          "created": 1798046925815,
+          "modified": 1798046925815,
+          "id": "e2e-mutable:*",
+          "mode": "matcher",
+          "persisted": true,
+          "persistLast": false,
+          "pushEnabled": false,
+          "tlsOnly": false,
+          "exposeTimeserial": false,
+          "mutableMessages": true,
+          "batchingEnabled": false,
+          "batchingInterval": null,
+          "conflationEnabled": false,
+          "conflationInterval": null,
+          "conflationKey": null
+        }
+      ]
+    },
+    {
+      "test": "(hooks)",
+      "method": "DELETE",
+      "path": "/v1/apps/LWFlqA/namespaces/e2e-mutable:*",
+      "status": 204,
+      "request": null,
+      "response": null
+    }
+  ]
+}

@@ -88,21 +88,58 @@ export async function cleanupGlobalProcesses(): Promise<void> {
     globalProcessRegistry.clear();
   }
 
-  // Also kill any processes matching our patterns
-  try {
-    await new Promise<void>((resolve) => {
-      exec('pkill -f "bin/run.js.*subscribe"', () => {
-        resolve();
-      });
-    });
-    await new Promise<void>((resolve) => {
-      exec('pkill -f "ably.*subscribe"', () => {
-        resolve();
-      });
-    });
-  } catch {
-    // Ignore errors
+  // Also kill any leftover subscribers this process started. Only its own:
+  // replayed E2E files run in parallel, and a machine-wide pkill killed
+  // other files' subscribers mid-test.
+  for (const pid of await descendantsMatching(
+    /bin\/run\.js.*subscribe|ably.*subscribe/,
+  )) {
+    try {
+      process.kill(pid, "SIGTERM");
+    } catch {
+      // Already gone
+    }
   }
+}
+
+/** PIDs of this process's descendants whose command line matches. */
+function descendantsMatching(pattern: RegExp): Promise<number[]> {
+  return new Promise((resolve) => {
+    exec("ps -A -o pid=,ppid=,command=", (error, stdout) => {
+      if (error) {
+        resolve([]);
+        return;
+      }
+      const rows = stdout
+        .split("\n")
+        .map((line) => /^\s*(\d+)\s+(\d+)\s+(.*)$/.exec(line))
+        .filter((m): m is RegExpExecArray => m !== null)
+        .map((m) => ({
+          pid: Number(m[1]),
+          ppid: Number(m[2]),
+          command: m[3]!,
+        }));
+      const ours = new Set([process.pid]);
+      let grew = true;
+      while (grew) {
+        grew = false;
+        for (const row of rows) {
+          if (ours.has(row.ppid) && !ours.has(row.pid)) {
+            ours.add(row.pid);
+            grew = true;
+          }
+        }
+      }
+      resolve(
+        rows
+          .filter((r) => r.pid !== process.pid && ours.has(r.pid))
+          .filter(
+            (r) => pattern.test(r.command) && !r.command.startsWith("ps "),
+          )
+          .map((r) => r.pid),
+      );
+    });
+  });
 }
 
 /**

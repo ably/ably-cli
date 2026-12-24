@@ -1,0 +1,2950 @@
+{
+  "version": 1,
+  "interactions": [
+    {
+      "test": "(hooks)",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "(hooks)",
+      "method": "POST",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 201,
+      "request": {
+        "name": "e2e-push-config-test-1798047165311",
+        "tlsOnly": false
+      },
+      "response": {
+        "accountId": "S_G54g",
+        "id": "bP6cGA",
+        "name": "e2e-push-config-test-1798047165311",
+        "status": "enabled",
+        "tlsOnly": false,
+        "apnsUseSandboxEndpoint": false,
+        "apnsAuthType": null,
+        "apnsCertificateConfigured": false,
+        "apnsSigningKeyConfigured": false,
+        "apnsIssuerKey": null,
+        "apnsSigningKeyId": null,
+        "apnsTopicHeader": null,
+        "fcmProjectId": null,
+        "fcmServiceAccountConfigured": false,
+        "created": 1798047166687,
+        "modified": 1798047166687
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > Push Config Show > should show push config for a new app (not configured)",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > Push Config Show > should show push config for a new app (not configured)",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "bP6cGA",
+          "name": "e2e-push-config-test-1798047165311",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047166687,
+          "modified": 1798047167958
+        }
+      ]
+    },
+    {
+      "test": "Push Config E2E Tests > Push Config Show > should show push config for a new app (not configured)",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > Push Config Show > should show push config for a new app (not configured)",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "bP6cGA",
+          "name": "e2e-push-config-test-1798047165311",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047166687,
+          "modified": 1798047167958
+        }
+      ]
+    },
+    {
+      "test": "Push Config E2E Tests > Push Config Show > should show push config in human-readable format",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > Push Config Show > should show push config in human-readable format",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "bP6cGA",
+          "name": "e2e-push-config-test-1798047165311",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047166687,
+          "modified": 1798047167958
+        }
+      ]
+    },
+    {
+      "test": "Push Config E2E Tests > Push Config Show > should show push config in human-readable format",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > Push Config Show > should show push config in human-readable format",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "bP6cGA",
+          "name": "e2e-push-config-test-1798047165311",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047166687,
+          "modified": 1798047167958
+        }
+      ]
+    },
+    {
+      "test": "Push Config E2E Tests > APNs P8 Configuration > should configure APNs with P8 key and verify via show",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > APNs P8 Configuration > should configure APNs with P8 key and verify via show",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "bP6cGA",
+          "name": "e2e-push-config-test-1798047165311",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047166687,
+          "modified": 1798047167958
+        }
+      ]
+    },
+    {
+      "test": "Push Config E2E Tests > APNs P8 Configuration > should configure APNs with P8 key and verify via show",
+      "method": "PATCH",
+      "path": "/v1/apps/bP6cGA",
+      "status": 200,
+      "request": {
+        "apnsAuthType": "token",
+        "apnsIssuerKey": "TEAM123456",
+        "apnsSigningKey": "-----BEGIN PRIVATE KEY-----\nMIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgFAKE+KEY+DATA+\nFOR+TESTING+ONLY+NOT+A+REAL+KEY+DATAoGCCqGSM49AwEHoUQDQgAEFAKE+\nPUBLIC+KEY+DATA+FOR+TESTING+ONLY+NOT+A+REAL+PUBLIC+KEY+DATA+HERE\n-----END PRIVATE KEY-----\n",
+        "apnsSigningKeyId": "ABC123DEFG",
+        "apnsTopicHeader": "com.example.pushtest",
+        "apnsUseSandboxEndpoint": true
+      },
+      "response": {
+        "accountId": "S_G54g",
+        "id": "bP6cGA",
+        "name": "e2e-push-config-test-1798047165311",
+        "status": "enabled",
+        "tlsOnly": false,
+        "apnsUseSandboxEndpoint": true,
+        "apnsAuthType": "token",
+        "apnsCertificateConfigured": false,
+        "apnsSigningKeyConfigured": true,
+        "apnsIssuerKey": "TEAM123456",
+        "apnsSigningKeyId": "ABC123DEFG",
+        "apnsTopicHeader": "com.example.pushtest",
+        "fcmProjectId": null,
+        "fcmServiceAccountConfigured": false,
+        "created": 1798047166687,
+        "modified": 1798047172558
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > APNs P8 Configuration > should configure APNs with P8 key and verify via show",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > APNs P8 Configuration > should configure APNs with P8 key and verify via show",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "bP6cGA",
+          "name": "e2e-push-config-test-1798047165311",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": true,
+          "apnsAuthType": "token",
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": true,
+          "apnsIssuerKey": "TEAM123456",
+          "apnsSigningKeyId": "ABC123DEFG",
+          "apnsTopicHeader": "com.example.pushtest",
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047166687,
+          "modified": 1798047172558
+        }
+      ]
+    },
+    {
+      "test": "Push Config E2E Tests > APNs P8 Configuration > should configure APNs with P8 key and verify via show",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > APNs P8 Configuration > should configure APNs with P8 key and verify via show",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "bP6cGA",
+          "name": "e2e-push-config-test-1798047165311",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": true,
+          "apnsAuthType": "token",
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": true,
+          "apnsIssuerKey": "TEAM123456",
+          "apnsSigningKeyId": "ABC123DEFG",
+          "apnsTopicHeader": "com.example.pushtest",
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047166687,
+          "modified": 1798047172558
+        }
+      ]
+    },
+    {
+      "test": "Push Config E2E Tests > APNs P8 Configuration > should clear APNs config and verify",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > APNs P8 Configuration > should clear APNs config and verify",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "bP6cGA",
+          "name": "e2e-push-config-test-1798047165311",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": true,
+          "apnsAuthType": "token",
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": true,
+          "apnsIssuerKey": "TEAM123456",
+          "apnsSigningKeyId": "ABC123DEFG",
+          "apnsTopicHeader": "com.example.pushtest",
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047166687,
+          "modified": 1798047172558
+        }
+      ]
+    },
+    {
+      "test": "Push Config E2E Tests > APNs P8 Configuration > should clear APNs config and verify",
+      "method": "PATCH",
+      "path": "/v1/apps/bP6cGA",
+      "status": 200,
+      "request": {
+        "apnsAuthType": "token",
+        "apnsIssuerKey": "TEAM123456",
+        "apnsSigningKey": "-----BEGIN PRIVATE KEY-----\nMIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgFAKE+KEY+DATA+\nFOR+TESTING+ONLY+NOT+A+REAL+KEY+DATAoGCCqGSM49AwEHoUQDQgAEFAKE+\nPUBLIC+KEY+DATA+FOR+TESTING+ONLY+NOT+A+REAL+PUBLIC+KEY+DATA+HERE\n-----END PRIVATE KEY-----\n",
+        "apnsSigningKeyId": "ABC123DEFG",
+        "apnsTopicHeader": "com.example.pushtest",
+        "apnsUseSandboxEndpoint": false
+      },
+      "response": {
+        "accountId": "S_G54g",
+        "id": "bP6cGA",
+        "name": "e2e-push-config-test-1798047165311",
+        "status": "enabled",
+        "tlsOnly": false,
+        "apnsUseSandboxEndpoint": false,
+        "apnsAuthType": "token",
+        "apnsCertificateConfigured": false,
+        "apnsSigningKeyConfigured": true,
+        "apnsIssuerKey": "TEAM123456",
+        "apnsSigningKeyId": "ABC123DEFG",
+        "apnsTopicHeader": "com.example.pushtest",
+        "fcmProjectId": null,
+        "fcmServiceAccountConfigured": false,
+        "created": 1798047166687,
+        "modified": 1798047176152
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > APNs P8 Configuration > should clear APNs config and verify",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > APNs P8 Configuration > should clear APNs config and verify",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "bP6cGA",
+          "name": "e2e-push-config-test-1798047165311",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": "token",
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": true,
+          "apnsIssuerKey": "TEAM123456",
+          "apnsSigningKeyId": "ABC123DEFG",
+          "apnsTopicHeader": "com.example.pushtest",
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047166687,
+          "modified": 1798047176152
+        }
+      ]
+    },
+    {
+      "test": "Push Config E2E Tests > APNs P8 Configuration > should clear APNs config and verify",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > APNs P8 Configuration > should clear APNs config and verify",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "bP6cGA",
+          "name": "e2e-push-config-test-1798047165311",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": "token",
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": true,
+          "apnsIssuerKey": "TEAM123456",
+          "apnsSigningKeyId": "ABC123DEFG",
+          "apnsTopicHeader": "com.example.pushtest",
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047166687,
+          "modified": 1798047176152
+        }
+      ]
+    },
+    {
+      "test": "Push Config E2E Tests > APNs P8 Configuration > should clear APNs config and verify",
+      "method": "PATCH",
+      "path": "/v1/apps/bP6cGA",
+      "status": 200,
+      "request": {
+        "apnsAuthType": null,
+        "apnsCertificate": null,
+        "apnsIssuerKey": null,
+        "apnsPrivateKey": null,
+        "apnsSigningKey": null,
+        "apnsSigningKeyId": null,
+        "apnsTopicHeader": null,
+        "apnsUseSandboxEndpoint": null
+      },
+      "response": {
+        "accountId": "S_G54g",
+        "id": "bP6cGA",
+        "name": "e2e-push-config-test-1798047165311",
+        "status": "enabled",
+        "tlsOnly": false,
+        "apnsUseSandboxEndpoint": null,
+        "apnsAuthType": null,
+        "apnsCertificateConfigured": false,
+        "apnsSigningKeyConfigured": false,
+        "apnsIssuerKey": null,
+        "apnsSigningKeyId": null,
+        "apnsTopicHeader": null,
+        "fcmProjectId": null,
+        "fcmServiceAccountConfigured": false,
+        "created": 1798047166687,
+        "modified": 1798047177774
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > APNs P8 Configuration > should clear APNs config and verify",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > APNs P8 Configuration > should clear APNs config and verify",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "bP6cGA",
+          "name": "e2e-push-config-test-1798047165311",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047166687,
+          "modified": 1798047177774
+        }
+      ]
+    },
+    {
+      "test": "Push Config E2E Tests > APNs P8 Configuration > should clear APNs config and verify",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > APNs P8 Configuration > should clear APNs config and verify",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "bP6cGA",
+          "name": "e2e-push-config-test-1798047165311",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047166687,
+          "modified": 1798047177774
+        }
+      ]
+    },
+    {
+      "test": "Push Config E2E Tests > FCM Configuration > should configure FCM and verify via show",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > FCM Configuration > should configure FCM and verify via show",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "bP6cGA",
+          "name": "e2e-push-config-test-1798047165311",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047166687,
+          "modified": 1798047177774
+        }
+      ]
+    },
+    {
+      "test": "Push Config E2E Tests > FCM Configuration > should configure FCM and verify via show",
+      "method": "PATCH",
+      "path": "/v1/apps/bP6cGA",
+      "status": 200,
+      "request": {
+        "fcmProjectId": "test-project-id",
+        "fcmServiceAccount": "{\n  \"type\": \"service_account\",\n  \"project_id\": \"test-project-id\",\n  \"private_key_id\": \"test-key-id\",\n  \"private_key\": \"fake-key-for-testing\",\n  \"client_email\": \"user@example.com\",\n  \"client_id\": \"123456789\",\n  \"auth_uri\": \"https://accounts.google.com/o/oauth2/auth\",\n  \"token_uri\": \"https://oauth2.googleapis.com/token\"\n}\n"
+      },
+      "response": {
+        "accountId": "S_G54g",
+        "id": "bP6cGA",
+        "name": "e2e-push-config-test-1798047165311",
+        "status": "enabled",
+        "tlsOnly": false,
+        "apnsUseSandboxEndpoint": false,
+        "apnsAuthType": null,
+        "apnsCertificateConfigured": false,
+        "apnsSigningKeyConfigured": false,
+        "apnsIssuerKey": null,
+        "apnsSigningKeyId": null,
+        "apnsTopicHeader": null,
+        "fcmProjectId": "test-project-id",
+        "fcmServiceAccountConfigured": true,
+        "created": 1798047166687,
+        "modified": 1798047180848
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > FCM Configuration > should configure FCM and verify via show",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > FCM Configuration > should configure FCM and verify via show",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "bP6cGA",
+          "name": "e2e-push-config-test-1798047165311",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": "test-project-id",
+          "fcmServiceAccountConfigured": true,
+          "created": 1798047166687,
+          "modified": 1798047180848
+        }
+      ]
+    },
+    {
+      "test": "Push Config E2E Tests > FCM Configuration > should configure FCM and verify via show",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > FCM Configuration > should configure FCM and verify via show",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "bP6cGA",
+          "name": "e2e-push-config-test-1798047165311",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": "test-project-id",
+          "fcmServiceAccountConfigured": true,
+          "created": 1798047166687,
+          "modified": 1798047180848
+        }
+      ]
+    },
+    {
+      "test": "Push Config E2E Tests > FCM Configuration > should clear FCM config and verify",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > FCM Configuration > should clear FCM config and verify",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "bP6cGA",
+          "name": "e2e-push-config-test-1798047165311",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": "test-project-id",
+          "fcmServiceAccountConfigured": true,
+          "created": 1798047166687,
+          "modified": 1798047180848
+        }
+      ]
+    },
+    {
+      "test": "Push Config E2E Tests > FCM Configuration > should clear FCM config and verify",
+      "method": "PATCH",
+      "path": "/v1/apps/bP6cGA",
+      "status": 200,
+      "request": {
+        "fcmProjectId": "test-project-id",
+        "fcmServiceAccount": "{\n  \"type\": \"service_account\",\n  \"project_id\": \"test-project-id\",\n  \"private_key_id\": \"test-key-id\",\n  \"private_key\": \"fake-key-for-testing\",\n  \"client_email\": \"user@example.com\",\n  \"client_id\": \"123456789\",\n  \"auth_uri\": \"https://accounts.google.com/o/oauth2/auth\",\n  \"token_uri\": \"https://oauth2.googleapis.com/token\"\n}\n"
+      },
+      "response": {
+        "accountId": "S_G54g",
+        "id": "bP6cGA",
+        "name": "e2e-push-config-test-1798047165311",
+        "status": "enabled",
+        "tlsOnly": false,
+        "apnsUseSandboxEndpoint": false,
+        "apnsAuthType": null,
+        "apnsCertificateConfigured": false,
+        "apnsSigningKeyConfigured": false,
+        "apnsIssuerKey": null,
+        "apnsSigningKeyId": null,
+        "apnsTopicHeader": null,
+        "fcmProjectId": "test-project-id",
+        "fcmServiceAccountConfigured": true,
+        "created": 1798047166687,
+        "modified": 1798047183466
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > FCM Configuration > should clear FCM config and verify",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > FCM Configuration > should clear FCM config and verify",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "bP6cGA",
+          "name": "e2e-push-config-test-1798047165311",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": "test-project-id",
+          "fcmServiceAccountConfigured": true,
+          "created": 1798047166687,
+          "modified": 1798047183466
+        }
+      ]
+    },
+    {
+      "test": "Push Config E2E Tests > FCM Configuration > should clear FCM config and verify",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > FCM Configuration > should clear FCM config and verify",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "bP6cGA",
+          "name": "e2e-push-config-test-1798047165311",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": "test-project-id",
+          "fcmServiceAccountConfigured": true,
+          "created": 1798047166687,
+          "modified": 1798047183466
+        }
+      ]
+    },
+    {
+      "test": "Push Config E2E Tests > FCM Configuration > should clear FCM config and verify",
+      "method": "PATCH",
+      "path": "/v1/apps/bP6cGA",
+      "status": 200,
+      "request": {
+        "fcmProjectId": null,
+        "fcmServiceAccount": null
+      },
+      "response": {
+        "accountId": "S_G54g",
+        "id": "bP6cGA",
+        "name": "e2e-push-config-test-1798047165311",
+        "status": "enabled",
+        "tlsOnly": false,
+        "apnsUseSandboxEndpoint": false,
+        "apnsAuthType": null,
+        "apnsCertificateConfigured": false,
+        "apnsSigningKeyConfigured": false,
+        "apnsIssuerKey": null,
+        "apnsSigningKeyId": null,
+        "apnsTopicHeader": null,
+        "fcmProjectId": null,
+        "fcmServiceAccountConfigured": false,
+        "created": 1798047166687,
+        "modified": 1798047185069
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > FCM Configuration > should clear FCM config and verify",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > FCM Configuration > should clear FCM config and verify",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "bP6cGA",
+          "name": "e2e-push-config-test-1798047165311",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047166687,
+          "modified": 1798047185069
+        }
+      ]
+    },
+    {
+      "test": "Push Config E2E Tests > FCM Configuration > should clear FCM config and verify",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > FCM Configuration > should clear FCM config and verify",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "bP6cGA",
+          "name": "e2e-push-config-test-1798047165311",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047166687,
+          "modified": 1798047185069
+        }
+      ]
+    },
+    {
+      "test": "Push Config E2E Tests > Validation > should reject set-apns without required P8 flags",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > Validation > should reject set-apns without required P8 flags",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "bP6cGA",
+          "name": "e2e-push-config-test-1798047165311",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047166687,
+          "modified": 1798047185069
+        }
+      ]
+    },
+    {
+      "test": "Push Config E2E Tests > Validation > should reject set-fcm with invalid JSON file",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Push Config E2E Tests > Validation > should reject set-fcm with invalid JSON file",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "bP6cGA",
+          "name": "e2e-push-config-test-1798047165311",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047166687,
+          "modified": 1798047185069
+        }
+      ]
+    },
+    {
+      "test": "(hooks)",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "(hooks)",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "bP6cGA",
+          "name": "e2e-push-config-test-1798047165311",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047166687,
+          "modified": 1798047185069
+        }
+      ]
+    },
+    {
+      "test": "(hooks)",
+      "method": "DELETE",
+      "path": "/v1/apps/bP6cGA",
+      "status": 204,
+      "request": null,
+      "response": null
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+# Runs the E2E suites against the real Ably APIs, by hand or weekly, and
+# re-records the cassettes that PR CI replays. A PR is opened only
+# when a response shape moved, or when a manual run asks for one.
+# See docs/decisions/0001-record-and-replay-control-api-e2e.md.
+name: E2E Live
+
+on:
+  workflow_dispatch:
+    inputs:
+      update_cassettes:
+        description: "Open a PR with fresh cassettes even if shapes are unchanged"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+
+concurrency:
+  group: e2e-live
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      NO_COLOR: 1
+      E2E_ABLY_API_KEY: ${{ secrets.E2E_ABLY_API_KEY }}
+      E2E_ABLY_ACCESS_TOKEN: ${{ secrets.E2E_ABLY_ABLY_ACCESS_TOKEN }}
+      TERMINAL_SERVER_SIGNING_SECRET: ${{ secrets.TERMINAL_SERVER_SIGNING_SECRET }}
+      E2E_TESTS: true
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 10
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.x"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm run build
+
+      - name: Get Playwright version
+        id: playwright-version
+        run: echo "version=$(pnpm exec playwright --version)" >> $GITHUB_OUTPUT
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
+
+      - name: Install Playwright browsers
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: pnpm exec playwright install --with-deps
+
+      - name: Install Playwright system deps
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: pnpm exec playwright install-deps
+
+      - name: Record CLI E2E against the real APIs
+        id: record
+        env:
+          E2E_CASSETTE_DIR: ${{ github.workspace }}/tmp/cassettes
+        run: pnpm test:e2e:record
+
+      # After the CLI suites, never alongside them, so recording can't trip
+      # the terminal server's connection limit.
+      - name: Record Web CLI E2E against the real terminal server
+        id: record-web-cli
+        if: ${{ !cancelled() }}
+        env:
+          E2E_WEB_CLI_CASSETTE_DIR: ${{ github.workspace }}/tmp/web-cli-cassettes
+        run: pnpm test:web-cli:record
+
+      - name: Compare cassette shapes
+        id: shapes
+        if: ${{ !cancelled() && steps.record.outcome == 'success' && steps.record-web-cli.outcome == 'success' }}
+        run: |
+          set +e
+          node scripts/compare-cassette-shapes.mjs test/e2e/cassettes tmp/cassettes | tee shape-report.txt
+          cli=${PIPESTATUS[0]}
+          node test/e2e/web-cli/compare-terminal-cassettes.mjs test/e2e/web-cli/cassettes tmp/web-cli-cassettes | tee -a shape-report.txt
+          web=${PIPESTATUS[0]}
+          if [ "$cli" -gt 1 ] || [ "$web" -gt 1 ]; then
+            exit 2
+          fi
+          if [ "$cli" -eq 1 ] || [ "$web" -eq 1 ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload cassettes
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-cassettes
+          path: |
+            tmp/cassettes
+            tmp/web-cli-cassettes
+          retention-days: 14
+
+      - name: Generate token for the cassette PR
+        id: app-token
+        if: ${{ steps.shapes.outputs.changed == 'true' || (steps.record.outcome == 'success' && steps.record-web-cli.outcome == 'success' && inputs.update_cassettes) }}
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ secrets.CI_APP_ID }}
+          private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
+
+      - name: Open a PR with the new cassettes
+        if: ${{ steps.app-token.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          branch="e2e/cassettes-$(date -u +%Y%m%d)-${GITHUB_RUN_ID}"
+          rm -rf test/e2e/cassettes test/e2e/web-cli/cassettes
+          cp -R tmp/cassettes test/e2e/cassettes
+          cp -R tmp/web-cli-cassettes test/e2e/web-cli/cassettes
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add test/e2e/cassettes test/e2e/web-cli/cassettes
+          if git diff --cached --quiet; then
+            echo "No cassette changes to commit."
+            exit 0
+          fi
+          git commit -m "test(e2e): re-record E2E cassettes"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch"
+          {
+            echo "The live E2E run (${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}) recorded responses whose shape differs from the committed cassettes."
+            echo
+            echo '```'
+            cat shape-report.txt
+            echo '```'
+            echo
+            echo "Check the CLI still handles the new shape before merging."
+          } > pr-body.md
+          gh pr create --base main --head "$branch" \
+            --title "test(e2e): re-record E2E cassettes" \
+            --body-file pr-body.md

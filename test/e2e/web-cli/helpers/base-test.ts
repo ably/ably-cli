@@ -1,4 +1,9 @@
-import { test as base } from "playwright/test";
+import path from "node:path";
+import {
+  test as base,
+  type BrowserContext,
+  type TestInfo,
+} from "playwright/test";
 import {
   setupConsoleCapture,
   dumpConsoleOnFailure,
@@ -6,9 +11,71 @@ import {
 } from "./test-helpers";
 import { setupCIAuth } from "./setup-ci-auth";
 import { isRemoteServer } from "./ci-auth";
+import { TEST_COOKIE, testId, type TestReport } from "../terminal-replay-proxy";
+
+// Tags this test's sockets for the record/replay proxy started in global
+// setup, then fails the test on traffic replay had no recording for
+// (docs/decisions/0001-record-and-replay-control-api-e2e.md, "Web CLI").
+async function terminalReplay(
+  context: BrowserContext,
+  use: () => Promise<void>,
+  testInfo: TestInfo,
+): Promise<void> {
+  const controlUrl = process.env.WEB_CLI_REPLAY_CONTROL_URL;
+  const proxyUrl = process.env.TERMINAL_SERVER_URL;
+  if (!controlUrl || !proxyUrl) {
+    await use();
+    return;
+  }
+  const replaying = process.env.E2E_MODE !== "record";
+  const title = testInfo.titlePath
+    .filter((part) => !part.endsWith(".test.ts"))
+    .join(" > ");
+  const id = testId(path.basename(testInfo.file, ".test.ts"), title);
+  const query = `test=${encodeURIComponent(id)}`;
+
+  await fetch(`${controlUrl}/__e2e/begin?${query}`, { method: "POST" });
+  await context.addCookies([
+    { name: TEST_COOKIE, value: encodeURIComponent(id), url: controlUrl },
+  ]);
+  const blocked: string[] = [];
+  if (replaying) {
+    // A page without serverUrl would reach the real server. Other hosts (the
+    // domain-scoping tests' fakes) just fail to connect, as they do live.
+    await context.routeWebSocket(
+      (url) => !url.href.startsWith(proxyUrl),
+      (ws) => {
+        if (new URL(ws.url()).host.includes("ably")) {
+          blocked.push(`${title}: socket to ${ws.url()} bypassed the proxy`);
+        }
+        void ws.close({ code: 1011, reason: "e2e replay: no network" });
+      },
+    );
+  }
+
+  await use();
+
+  const response = await fetch(`${controlUrl}/__e2e/end?${query}`);
+  const report = (await response.json()) as TestReport;
+  for (const stall of report.stalls) {
+    console.warn(`[Web CLI Replay] ${stall}`);
+    testInfo.annotations.push({ type: "replay-stall", description: stall });
+  }
+  const misses = [...report.misses, ...blocked];
+  if (misses.length > 0) {
+    throw new Error(
+      `e2e replay: terminal traffic with no recording. Re-record with \`pnpm test:web-cli:record\`.\n${misses.join("\n")}`,
+    );
+  }
+}
 
 // Extend the base test with our helpers
-export const test = base.extend({
+export const test = base.extend<{ terminalReplay: void }>({
+  terminalReplay: [
+    async ({ context }, use, testInfo) =>
+      terminalReplay(context, use, testInfo),
+    { auto: true },
+  ],
   // Auto-inject helpers into each test
   page: async ({ page }, use, testInfo) => {
     if (!process.env.CI || process.env.VERBOSE_TESTS) {

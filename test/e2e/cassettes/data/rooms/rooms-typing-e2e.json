@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Rooms Typing E2E Tests > rooms typing keystroke and subscribe > should send a keystroke and receive it via subscribe"
+    },
+    {
+      "type": "open",
+      "conn": 0,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "type-sub-0",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Rooms Typing E2E Tests > rooms typing keystroke and subscribe > should send a keystroke and receive it via subscribe"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "UQI-9sCdwV",
+        "connectionDetails": {
+          "clientId": "type-sub-0",
+          "connectionKey": "108-5ROhA2zNs3!UQI-9sCdwVAXf6hxTUDBmw-59f1e",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.c75b.eu-west-1-A.i-0c7877b90a81b3c1d.108-5ROhA2zNs3",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Rooms Typing E2E Tests > rooms typing keystroke and subscribe > should send a keystroke and receive it via subscribe"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "room-typing-test-fba9d187-3386-4d6a-8427-33169e85e43b::$chat",
+        "params": {
+          "agent": "chat-js/2.0.0"
+        },
+        "flags": 3080192
+      },
+      "test": "Rooms Typing E2E Tests > rooms typing keystroke and subscribe > should send a keystroke and receive it via subscribe"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "room-typing-test-fba9d187-3386-4d6a-8427-33169e85e43b::$chat",
+        "channelSerial": "01798047077810-000@108yZ5gCgCAOpA42482247",
+        "flags": 3080257
+      },
+      "test": "Rooms Typing E2E Tests > rooms typing keystroke and subscribe > should send a keystroke and receive it via subscribe"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "room-typing-test-fba9d187-3386-4d6a-8427-33169e85e43b::$chat",
+        "channelSerial": "7977fe6d:",
+        "presence": []
+      },
+      "test": "Rooms Typing E2E Tests > rooms typing keystroke and subscribe > should send a keystroke and receive it via subscribe"
+    },
+    {
+      "type": "open",
+      "conn": 1,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "typer-0",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Rooms Typing E2E Tests > rooms typing keystroke and subscribe > should send a keystroke and receive it via subscribe"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "k2YOSv7uMl",
+        "connectionDetails": {
+          "clientId": "typer-0",
+          "connectionKey": "108mqQwiw_rWb2!k2YOSv7uMlASeFGJXshmIU-38fe5",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.ca93.eu-west-1-A.i-0133a0bba497e09c1.108mqQwiw_rWb2",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Rooms Typing E2E Tests > rooms typing keystroke and subscribe > should send a keystroke and receive it via subscribe"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "room-typing-test-fba9d187-3386-4d6a-8427-33169e85e43b::$chat",
+        "params": {
+          "agent": "chat-js/2.0.0"
+        },
+        "flags": 3080192
+      },
+      "test": "Rooms Typing E2E Tests > rooms typing keystroke and subscribe > should send a keystroke and receive it via subscribe"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "room-typing-test-fba9d187-3386-4d6a-8427-33169e85e43b::$chat",
+        "channelSerial": "01798047077810-000@108yZ5gCgCAOpA42482247",
+        "flags": 3080256
+      },
+      "test": "Rooms Typing E2E Tests > rooms typing keystroke and subscribe > should send a keystroke and receive it via subscribe"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "channel": "room-typing-test-fba9d187-3386-4d6a-8427-33169e85e43b::$chat",
+        "messages": [
+          {
+            "name": "typing.started",
+            "extras": {
+              "ephemeral": true
+            },
+            "action": 0,
+            "size": 32
+          }
+        ],
+        "msgSerial": 0
+      },
+      "test": "Rooms Typing E2E Tests > rooms typing keystroke and subscribe > should send a keystroke and receive it via subscribe"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "k2YOSv7uMl:0",
+        "channel": "room-typing-test-fba9d187-3386-4d6a-8427-33169e85e43b::$chat",
+        "channelSerial": "01798047078543-000@108yZ5gCgCAOpA42482247",
+        "connectionId": "k2YOSv7uMl",
+        "flags": 1,
+        "messages": [
+          {
+            "name": "typing.started",
+            "clientId": "typer-0",
+            "action": 0,
+            "serial": "01798047078543-000@108yZ5gCgCAOpA42482247:000",
+            "extras": {
+              "ephemeral": true
+            }
+          }
+        ],
+        "timestamp": 1798047078543
+      },
+      "test": "Rooms Typing E2E Tests > rooms typing keystroke and subscribe > should send a keystroke and receive it via subscribe"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 0,
+        "res": [
+          {
+            "serials": [
+              "01798047078543-000@108yZ5gCgCAOpA42482247:000"
+            ]
+          }
+        ]
+      },
+      "test": "Rooms Typing E2E Tests > rooms typing keystroke and subscribe > should send a keystroke and receive it via subscribe"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "k2YOSv7uMl:0",
+        "channel": "room-typing-test-fba9d187-3386-4d6a-8427-33169e85e43b::$chat",
+        "channelSerial": "01798047078543-000@108yZ5gCgCAOpA42482247",
+        "connectionId": "k2YOSv7uMl",
+        "flags": 1,
+        "messages": [
+          {
+            "name": "typing.started",
+            "clientId": "typer-0",
+            "action": 0,
+            "serial": "01798047078543-000@108yZ5gCgCAOpA42482247:000",
+            "extras": {
+              "ephemeral": true
+            }
+          }
+        ],
+        "timestamp": 1798047078543
+      },
+      "test": "Rooms Typing E2E Tests > rooms typing keystroke and subscribe > should send a keystroke and receive it via subscribe"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 12,
+        "channel": "room-typing-test-fba9d187-3386-4d6a-8427-33169e85e43b::$chat"
+      },
+      "test": "Rooms Typing E2E Tests > rooms typing keystroke and subscribe > should send a keystroke and receive it via subscribe"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 13,
+        "channel": "room-typing-test-fba9d187-3386-4d6a-8427-33169e85e43b::$chat"
+      },
+      "test": "Rooms Typing E2E Tests > rooms typing keystroke and subscribe > should send a keystroke and receive it via subscribe"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Rooms Typing E2E Tests > rooms typing keystroke and subscribe > should send a keystroke and receive it via subscribe"
+    },
+    {
+      "type": "close",
+      "conn": 1,
+      "by": "client",
+      "code": 1005,
+      "test": "Rooms Typing E2E Tests > rooms typing keystroke and subscribe > should send a keystroke and receive it via subscribe"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 12,
+        "channel": "room-typing-test-fba9d187-3386-4d6a-8427-33169e85e43b::$chat"
+      },
+      "test": "Rooms Typing E2E Tests > rooms typing keystroke and subscribe > should send a keystroke and receive it via subscribe"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 13,
+        "channel": "room-typing-test-fba9d187-3386-4d6a-8427-33169e85e43b::$chat"
+      },
+      "test": "Rooms Typing E2E Tests > rooms typing keystroke and subscribe > should send a keystroke and receive it via subscribe"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Rooms Typing E2E Tests > rooms typing keystroke and subscribe > should send a keystroke and receive it via subscribe"
+    },
+    {
+      "type": "close",
+      "conn": 0,
+      "by": "client",
+      "code": 1005,
+      "test": "Rooms Typing E2E Tests > rooms typing keystroke and subscribe > should send a keystroke and receive it via subscribe"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

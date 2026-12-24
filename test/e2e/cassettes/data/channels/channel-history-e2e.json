@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Channel History E2E Tests > should publish messages and retrieve history with CLI"
+    },
+    {
+      "type": "request",
+      "id": 0,
+      "method": "POST",
+      "path": "/channels/cli-history-test-f2b3a73a-9a39-46b6-8407-5b6e57338396/messages",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "data": "{\"text\":\"CLI History Test Message 1\"}",
+          "id": "ryZnO81BzHcQ:0",
+          "action": 0,
+          "encoding": "json",
+          "size": 37
+        }
+      ],
+      "test": "Channel History E2E Tests > should publish messages and retrieve history with CLI"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "channel": "cli-history-test-f2b3a73a-9a39-46b6-8407-5b6e57338396",
+        "messageId": "ryZnO81BzHcQ",
+        "serials": [
+          "01798047049167-000@108-lHNKQCAOsE96718218:000"
+        ]
+      },
+      "test": "Channel History E2E Tests > should publish messages and retrieve history with CLI"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "method": "POST",
+      "path": "/channels/cli-history-test-f2b3a73a-9a39-46b6-8407-5b6e57338396/messages",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "data": "{\"text\":\"CLI History Test Message 2\"}",
+          "id": "zAsIfpaeZfmj:0",
+          "action": 0,
+          "encoding": "json",
+          "size": 37
+        }
+      ],
+      "test": "Channel History E2E Tests > should publish messages and retrieve history with CLI"
+    },
+    {
+      "type": "response",
+      "id": 1,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "channel": "cli-history-test-f2b3a73a-9a39-46b6-8407-5b6e57338396",
+        "messageId": "zAsIfpaeZfmj",
+        "serials": [
+          "01798047049672-000@108-lHNKQCAOsE96718218:000"
+        ]
+      },
+      "test": "Channel History E2E Tests > should publish messages and retrieve history with CLI"
+    },
+    {
+      "type": "request",
+      "id": 2,
+      "method": "POST",
+      "path": "/channels/cli-history-test-f2b3a73a-9a39-46b6-8407-5b6e57338396/messages",
+      "encoding": "msgpack",
+      "body": [
+        {
+          "data": "{\"text\":\"CLI History Test Message 3\"}",
+          "id": "5R0IXVt6z/0l:0",
+          "action": 0,
+          "encoding": "json",
+          "size": 37
+        }
+      ],
+      "test": "Channel History E2E Tests > should publish messages and retrieve history with CLI"
+    },
+    {
+      "type": "response",
+      "id": 2,
+      "status": 201,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "channel": "cli-history-test-f2b3a73a-9a39-46b6-8407-5b6e57338396",
+        "messageId": "5R0IXVt6z/0l",
+        "serials": [
+          "01798047050201-000@108-lHNKQCAOsE96718218:000"
+        ]
+      },
+      "test": "Channel History E2E Tests > should publish messages and retrieve history with CLI"
+    },
+    {
+      "type": "request",
+      "id": 3,
+      "method": "GET",
+      "path": "/channels/cli-history-test-f2b3a73a-9a39-46b6-8407-5b6e57338396/messages?direction=backwards&limit=50",
+      "encoding": "text",
+      "body": null,
+      "test": "Channel History E2E Tests > should publish messages and retrieve history with CLI"
+    },
+    {
+      "type": "response",
+      "id": 3,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./messages?start=1797960652&end=1798047052757&limit=50&direction=backwards&cont=true&format=msgpack&firstEnd=1798047052757&fromDate=1798047052757&mode=all>; rel=\"first\", <./messages?start=1797960652&end=1798047052757&limit=50&direction=backwards&cont=true&format=msgpack&firstEnd=1798047052757&fromDate=1798047052757&mode=all>; rel=\"current\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "id": "5R0IXVt6z/0l:0",
+          "clientId": "cli-e2e-default",
+          "timestamp": 1798047050201,
+          "encoding": "json",
+          "data": "{\"text\":\"CLI History Test Message 3\"}",
+          "action": 0,
+          "serial": "01798047050201-000@108-lHNKQCAOsE96718218:000"
+        },
+        {
+          "id": "zAsIfpaeZfmj:0",
+          "clientId": "cli-e2e-default",
+          "timestamp": 1798047049672,
+          "encoding": "json",
+          "data": "{\"text\":\"CLI History Test Message 2\"}",
+          "action": 0,
+          "serial": "01798047049672-000@108-lHNKQCAOsE96718218:000"
+        },
+        {
+          "id": "ryZnO81BzHcQ:0",
+          "clientId": "cli-e2e-default",
+          "timestamp": 1798047049167,
+          "encoding": "json",
+          "data": "{\"text\":\"CLI History Test Message 1\"}",
+          "action": 0,
+          "serial": "01798047049167-000@108-lHNKQCAOsE96718218:000"
+        }
+      ],
+      "test": "Channel History E2E Tests > should publish messages and retrieve history with CLI"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "tests": {
+    "Z-Rate Limit Config Test - MUST RUN LAST > should handle server disconnections and verify reconnection configuration": [
+      {
+        "at": 111,
+        "connection": 0,
+        "type": "open",
+        "url": "/"
+      },
+      {
+        "at": 126,
+        "connection": 0,
+        "type": "client",
+        "kind": "auth",
+        "data": "{\"environmentVariables\":{\"ABLY_WEB_CLI_MODE\":\"true\",\"PS1\":\"ably> \"},\"config\":\"REDACTED\",\"signature\":\"REDACTED\",\"apiKey\":\"REDACTED\"}"
+      },
+      {
+        "at": 274,
+        "connection": 0,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"status\",\"payload\":\"connecting\"}",
+        "binary": true
+      },
+      {
+        "at": 619,
+        "connection": 0,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"status\",\"payload\":\"connected\"}",
+        "binary": true
+      },
+      {
+        "at": 619,
+        "connection": 0,
+        "type": "server",
+        "data": "\u0000\u0000ABLY_CTRL:{\"type\":\"hello\",\"sessionId\":\"a578a005-4668-4ac3-8134-efab521f886c\"}",
+        "binary": true
+      },
+      {
+        "at": 2086,
+        "connection": 0,
+        "type": "server",
+        "data": " \u001b[38;2;255;172;147m_\u001b[39m\u001b[38;2;255;169;143m_\u001b[39m\u001b[38;2;255;165;140m_\u001b[39m\u001b[38;2;255;161;137m_\u001b[39m\u001b[38;2;255;157;133m_\u001b[39m\u001b[38;2;255;154;130m_\u001b[39m  \u001b[38;2;255;143;120m_\u001b[39m\u001b[38;2;255;139;117m_\u001b[39m       \u001b[38;2;255;109;90m_\u001b[39m\u001b[38;2;255;106;87m_\u001b[39m\u001b[38;2;255;102;83m_\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 2087,
+        "connection": 0,
+        "type": "server",
+        "data": "\u001b[38;2;255;172;147m/\u001b[39m\u001b[38;2;255;169;143m\\\u001b[39m  \u001b[38;2;255;157;133m_\u001b[39m  \u001b[38;2;255;146;123m\\\u001b[39m\u001b[38;2;255;143;120m/\u001b[39m\u001b[38;2;255;139;117m\\\u001b[39m \u001b[38;2;255;132;110m\\\u001b[39m     \u001b[38;2;255;109;90m/\u001b[39m\u001b[38;2;255;106;87m\\\u001b[39m\u001b[38;2;255;102;83m_\u001b[39m \u001b[38;2;255;95;77m\\\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 2090,
+        "connection": 0,
+        "type": "server",
+        "data": "\u001b[38;2;255;169;143m\\\u001b[39m \u001b[38;2;255;161;137m\\\u001b[39m \u001b[38;2;255;154;130m\\\u001b[39m\u001b[38;2;255;150;127mL\u001b[39m\u001b[38;2;255;146;123m\\\u001b[39m \u001b[38;2;255;139;117m\\\u001b[39m \u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m\u001b[38;2;255;120;100m_\u001b[39m\u001b[38;2;255;117;97m_\u001b[39m\u001b[38;2;255;113;93m_\u001b[39m\u001b[38;2;255;109;90m_\u001b[39m\u001b[38;2;255;106;87m\\\u001b[39m\u001b[38;2;255;102;83m/\u001b[39m\u001b[38;2;255;98;80m/\u001b[39m\u001b[38;2;255;95;77m\\\u001b[39m \u001b[38;2;255;87;70m\\\u001b[39m    \u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m_\u001b[39m  \u001b[38;2;255;54;40m_\u001b[39m\u001b[38;2;255;50;36m_\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 2090,
+        "connection": 0,
+        "type": "server",
+        "data": " \u001b[38;2;255;161;137m\\\u001b[39m \u001b[38;2;255;154;130m\\\u001b[39m  \u001b[38;2;255;143;120m_\u001b[39m\u001b[38;2;255;139;117m_\u001b[39m \u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m \u001b[38;2;255;117;97m'\u001b[39m\u001b[38;2;255;113;93m_\u001b[39m\u001b[38;2;255;109;90m_\u001b[39m\u001b[38;2;255;106;87m`\u001b[39m\u001b[38;2;255;102;83m\\\u001b[39m \u001b[38;2;255;95;77m\\\u001b[39m \u001b[38;2;255;87;70m\\\u001b[39m \u001b[38;2;255;80;63m\\\u001b[39m  \u001b[38;2;255;69;53m/\u001b[39m\u001b[38;2;255;65;50m\\\u001b[39m \u001b[38;2;255;57;43m\\\u001b[39m\u001b[38;2;255;54;40m/\u001b[39m\u001b[38;2;255;50;36m\\\u001b[39m \u001b[38;2;255;43;30m\\\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 2091,
+        "connection": 0,
+        "type": "server",
+        "data": "  \u001b[38;2;255;154;130m\\\u001b[39m \u001b[38;2;255;146;123m\\\u001b[39m \u001b[38;2;255;139;117m\\\u001b[39m\u001b[38;2;255;135;113m/\u001b[39m\u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m \u001b[38;2;255;117;97m\\\u001b[39m \u001b[38;2;255;109;90m\\\u001b[39m\u001b[38;2;255;106;87mL\u001b[39m\u001b[38;2;255;102;83m\\\u001b[39m \u001b[38;2;255;95;77m\\\u001b[39m \u001b[38;2;255;87;70m\\\u001b[39m\u001b[38;2;255;83;66m_\u001b[39m\u001b[38;2;255;80;63m\\\u001b[39m \u001b[38;2;255;72;56m\\\u001b[39m\u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m\\\u001b[39m \u001b[38;2;255;57;43m\\\u001b[39m \u001b[38;2;255;50;36m\\\u001b[39m\u001b[38;2;255;46;33m_\u001b[39m\u001b[38;2;255;43;30m\\\u001b[39m \u001b[38;2;255;35;23m\\\u001b[39m\r\n   \u001b[38;2;255;146;123m\\\u001b[39m \u001b[38;2;255;139;117m\\\u001b[39m\u001b[38;2;255;135;113m_\u001b[39m\u001b[38;2;255;132;110m\\\u001b[39m \u001b[38;2;255;124;103m\\\u001b[39m\u001b[38;2;255;120;100m_\u001b[39m\u001b[38;2;255;117;97m\\\u001b[39m \u001b[38;2;255;109;90m\\\u001b[39m\u001b[38;2;255;106;87m_\u001b[39m\u001b[38;2;255;102;83m,\u001b[39m\u001b[38;2;255;98;80m_\u001b[39m\u001b[38;2;255;95;77m_\u001b[39m\u001b[38;2;255;91;73m/\u001b[39m \u001b[38;2;255;83;66m/\u001b[39m\u001b[38;2;255;80;63m\\\u001b[39m\u001b[38;2;255;76;60m_\u001b[39m\u001b[38;2;255;72;56m_\u001b[39m\u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m_\u001b[39m\u001b[38;2;255;61;46m\\\u001b[39m\u001b[38;2;255;57;43m\\\u001b[39m\u001b[38;2;255;54;40m/\u001b[39m\u001b[38;2;255;50;36m`\u001b[39m\u001b[38;2;255;46;33m_\u001b[39m\u001b[38;2;255;43;30m_\u001b[39m\u001b[38;2;255;39;26m_\u001b[39m\u001b[38;2;255;35;23m_\u001b[39m \u001b[38;2;255;28;16m\\\u001b[39m",
+        "binary": true
+      },
+      {
+        "at": 2091,
+        "connection": 0,
+        "type": "server",
+        "data": "\r\n",
+        "binary": true
+      },
+      {
+        "at": 2094,
+        "connection": 0,
+        "type": "server",
+        "data": "    \u001b[38;2;255;139;117m\\\u001b[39m\u001b[38;2;255;135;113m/\u001b[39m\u001b[38;2;255;132;110m_\u001b[39m\u001b[38;2;255;128;107m/\u001b[39m\u001b[38;2;255;124;103m\\\u001b[39m\u001b[38;2;255;120;100m/\u001b[39m\u001b[38;2;255;117;97m_\u001b[39m\u001b[38;2;255;113;93m/\u001b[39m\u001b[38;2;255;109;90m\\\u001b[39m\u001b[38;2;255;106;87m/\u001b[39m\u001b[38;2;255;102;83m_\u001b[39m\u001b[38;2;255;98;80m_\u001b[39m\u001b[38;2;255;95;77m_\u001b[39m\u001b[38;2;255;91;73m/\u001b[39m  \u001b[38;2;255;80;63m\\\u001b[39m\u001b[38;2;255;76;60m/\u001b[39m\u001b[38;2;255;72;56m_\u001b[39m\u001b[38;2;255;69;53m_\u001b[39m\u001b[38;2;255;65;50m_\u001b[39m\u001b[38;2;255;61;46m_\u001b[39m\u001b[38;2;255;57;43m/\u001b[39m \u001b[38;2;255;50;36m`\u001b[39m\u001b[38;2;255;46;33m/\u001b[39m\u001b[38;2;255;43;30m_\u001b[39m\u001b[38;2;255;39;26m_\u001b[39m\u001b[38;2;255;35;23m_\u001b[39m\u001b[38;2;255;32;20m/\u001b[39m\u001b[38;2;255;28;16m>\u001b[39m \u001b[38;2;255;20;10m\\\u001b[39m\r\n                               \u001b[38;2;255;35;23m/\u001b[39m\u001b[38;2;255;32;20m\\\u001b[39m\u001b[38;2;255;28;16m_\u001b[39m\u001b[38;2;255;24;13m_\u001b[39m\u001b[38;2;255;20;10m_\u001b[39m\u001b[38;2;255;17;6m/\u001b[39m\r\n                               \u001b[38;2;255;32;20m\\\u001b[39m\u001b[38;2;255;28;16m/\u001b[39m\u001b[38;2;255;24;13m_\u001b[39m\u001b[38;2;255;20;10m_\u001b[39m\u001b[38;2;255;17;6m/\u001b[39m\r\n",
+        "binary": true
+      },
+      {
+        "at": 2094,
+        "connection": 0,
+        "type": "server",
+        "data": "   \u001b[2mVersion 2.0.1\u001b[22m\r\n\r\n",
+        "binary": true
+      },
+      {
+        "at": 2101,
+        "connection": 0,
+        "type": "server",
+        "data": "\u001b[1mably.com browser-based interactive CLI for Pub/Sub, Chat and Spaces\u001b[22m\r\n",
+        "binary": true
+      },
+      {
+        "at": 2103,
+        "connection": 0,
+        "type": "server",
+        "data": "\r\n\u001b[1mCOMMON COMMANDS\u001b[22m\r\n  \u001b[36mhelp                                  \u001b[39mShow help for any command\r\n  \u001b[36mchannels publish [channel] [message]  \u001b[39mPublish a message to a channel\r\n  \u001b[36mchannels subscribe [channel]          \u001b[39mSubscribe to a channel\r\n  \u001b[36mspaces enter [space]                  \u001b[39mEnter a collaborative space\r\n  \u001b[36mrooms messages send [room] [message]  \u001b[39mSend a message to a chat room\r\n  \u001b[36mexit                                  \u001b[39mExit the interactive shell\r\n\r\nType \u001b[36mhelp\u001b[39m to see the complete list of commands.\r\n",
+        "binary": true
+      },
+      {
+        "at": 2198,
+        "connection": 0,
+        "type": "server",
+        "data": "\r\n",
+        "binary": true
+      },
+      {
+        "at": 2198,
+        "connection": 0,
+        "type": "server",
+        "data": "\u001b[1G\u001b[0J",
+        "binary": true
+      },
+      {
+        "at": 2198,
+        "connection": 0,
+        "type": "server",
+        "data": "ably> \u001b[7G",
+        "binary": true
+      }
+    ]
+  }
+}

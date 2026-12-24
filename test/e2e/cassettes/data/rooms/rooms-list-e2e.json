@@ -1,0 +1,1152 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Rooms List E2E Tests > rooms list > should list rooms"
+    },
+    {
+      "type": "request",
+      "id": 0,
+      "method": "GET",
+      "path": "/channels?limit=500",
+      "encoding": "text",
+      "body": null,
+      "test": "Rooms List E2E Tests > rooms list > should list rooms"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./channels?limit=500&cursor=&format=msgpack&keyPrefix=LWFlqA%3A>; rel=\"current\", <./channels?limit=500&format=msgpack&keyPrefix=LWFlqA%3A>; rel=\"first\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "name": "cli-history-test-f2b3a73a-9a39-46b6-8407-5b6e57338396",
+          "channelId": "cli-history-test-f2b3a73a-9a39-46b6-8407-5b6e57338396",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-pres-test-750640cb-157d-44b0-8e1c-fa8fbf68d4a0::$chat",
+          "channelId": "room-pres-test-750640cb-157d-44b0-8e1c-fa8fbf68d4a0::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-occ-test-107f40c8-124c-4f41-a7dc-72c6a38568ff::$chat",
+          "channelId": "room-occ-test-107f40c8-124c-4f41-a7dc-72c6a38568ff::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-sub-test-8f02798b-96b9-4971-b3b9-d2ab6cfecb8f::$cursors",
+          "channelId": "space-sub-test-8f02798b-96b9-4971-b3b9-d2ab6cfecb8f::$cursors",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-msg-test-b5856974-7a25-4062-8c69-8b14b236349d::$chat",
+          "channelId": "room-msg-test-b5856974-7a25-4062-8c69-8b14b236349d::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-react-test-b55080bb-f1a8-4826-b281-75ba439274e1::$chat",
+          "channelId": "room-react-test-b55080bb-f1a8-4826-b281-75ba439274e1::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "subscribe-test-148be293-ecef-4853-8503-a881c4a0b6af",
+          "channelId": "subscribe-test-148be293-ecef-4853-8503-a881c4a0b6af",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "e2e-mutable:msg-get-8d464c6c",
+          "channelId": "e2e-mutable:msg-get-8d464c6c",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-msgreact-test-60468394-9df7-447b-b486-26d078989ca0::$chat",
+          "channelId": "room-msgreact-test-60468394-9df7-447b-b486-26d078989ca0::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-msg-test-e421c5d9-c5c0-485d-9f42-0019be981e16::$chat",
+          "channelId": "room-msg-test-e421c5d9-c5c0-485d-9f42-0019be981e16::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-msgreact-test-40495048-1a52-4aec-935e-f5b58c4c2610::$chat",
+          "channelId": "room-msgreact-test-40495048-1a52-4aec-935e-f5b58c4c2610::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "batch1-test-ae4b34a6-9de1-42a6-899c-3c3d6150a498",
+          "channelId": "batch1-test-ae4b34a6-9de1-42a6-899c-3c3d6150a498",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-msgreact-test-012c128d-66bc-4ed7-bf55-979cd8c2e25d::$chat",
+          "channelId": "room-msgreact-test-012c128d-66bc-4ed7-bf55-979cd8c2e25d::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-pres-test-341823c7-839a-4bd8-afb9-cf93c80d2424::$chat",
+          "channelId": "room-pres-test-341823c7-839a-4bd8-afb9-cf93c80d2424::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "occupancy-test-62adfc19-e2eb-430d-95c9-8e6c149cb9b4",
+          "channelId": "occupancy-test-62adfc19-e2eb-430d-95c9-8e6c149cb9b4",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-occ-test-e3933f49-3077-4534-adda-b11dba2395b1::$cursors",
+          "channelId": "space-occ-test-e3933f49-3077-4534-adda-b11dba2395b1::$cursors",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-951bc4b0-d1eb-4445-b885-2ee25648ba95::$cursors",
+          "channelId": "space-test-951bc4b0-d1eb-4445-b885-2ee25648ba95::$cursors",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-occ-test-e3933f49-3077-4534-adda-b11dba2395b1::$space",
+          "channelId": "space-occ-test-e3933f49-3077-4534-adda-b11dba2395b1::$space",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-occ-test-d171bfab-2801-4b2d-9215-7097cb3cc4a4::$chat",
+          "channelId": "room-occ-test-d171bfab-2801-4b2d-9215-7097cb3cc4a4::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-951bc4b0-d1eb-4445-b885-2ee25648ba95::$space",
+          "channelId": "space-test-951bc4b0-d1eb-4445-b885-2ee25648ba95::$space",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-sub-test-2b9f0e4c-ef38-4f1e-9c14-59f2a9ee1a70::$chat",
+          "channelId": "room-sub-test-2b9f0e4c-ef38-4f1e-9c14-59f2a9ee1a70::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-pres-test-1dc0e056-0933-4143-b332-f47d8963f032::$chat",
+          "channelId": "room-pres-test-1dc0e056-0933-4143-b332-f47d8963f032::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "e2e-mutable:annotations-c8509ece",
+          "channelId": "e2e-mutable:annotations-c8509ece",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-pres-sub-test-f02adfbd-47e5-4834-a4df-3e774c003a8a::$chat",
+          "channelId": "room-pres-sub-test-f02adfbd-47e5-4834-a4df-3e774c003a8a::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "batch2-test-a9db6845-c882-4afe-96f0-fe762a6ba564",
+          "channelId": "batch2-test-a9db6845-c882-4afe-96f0-fe762a6ba564",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-285c9196-8b7e-4514-9de9-e47c16aaa94f::$space",
+          "channelId": "space-test-285c9196-8b7e-4514-9de9-e47c16aaa94f::$space",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "pres-sub-test-dd310573-1b52-40d9-a89a-c2436ef3ccc0",
+          "channelId": "pres-sub-test-dd310573-1b52-40d9-a89a-c2436ef3ccc0",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-sub-test-8f02798b-96b9-4971-b3b9-d2ab6cfecb8f::$space",
+          "channelId": "space-sub-test-8f02798b-96b9-4971-b3b9-d2ab6cfecb8f::$space",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-msg-test-6ceaf979-6d05-46b0-ad08-a87be50b6c78::$chat",
+          "channelId": "room-msg-test-6ceaf979-6d05-46b0-ad08-a87be50b6c78::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "subscribe-test-b1bea3cb-4344-4243-b3f9-ec4714453d05",
+          "channelId": "subscribe-test-b1bea3cb-4344-4243-b3f9-ec4714453d05",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "presence-test-d5de5b40-cc41-4fd1-9b57-f2783b3e0a4d",
+          "channelId": "presence-test-d5de5b40-cc41-4fd1-9b57-f2783b3e0a4d",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 1,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-typing-test-fba9d187-3386-4d6a-8427-33169e85e43b::$chat",
+          "channelId": "room-typing-test-fba9d187-3386-4d6a-8427-33169e85e43b::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        }
+      ],
+      "test": "Rooms List E2E Tests > rooms list > should list rooms"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Rooms List E2E Tests > rooms list > should list rooms with limit"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "method": "GET",
+      "path": "/channels?limit=25",
+      "encoding": "text",
+      "body": null,
+      "test": "Rooms List E2E Tests > rooms list > should list rooms with limit"
+    },
+    {
+      "type": "response",
+      "id": 1,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack",
+        "link": "<./channels?limit=25&cursor=&format=msgpack&keyPrefix=LWFlqA%3A>; rel=\"current\", <./channels?limit=25&format=msgpack&keyPrefix=LWFlqA%3A>; rel=\"first\", <./channels?limit=25&format=msgpack&keyPrefix=LWFlqA%3A&cursor=&locationCursor=108jT-QBw&regionCursor=108fjO0fA>; rel=\"next\""
+      },
+      "encoding": "msgpack",
+      "body": [
+        {
+          "name": "cli-history-test-f2b3a73a-9a39-46b6-8407-5b6e57338396",
+          "channelId": "cli-history-test-f2b3a73a-9a39-46b6-8407-5b6e57338396",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-pres-test-750640cb-157d-44b0-8e1c-fa8fbf68d4a0::$chat",
+          "channelId": "room-pres-test-750640cb-157d-44b0-8e1c-fa8fbf68d4a0::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-occ-test-107f40c8-124c-4f41-a7dc-72c6a38568ff::$chat",
+          "channelId": "room-occ-test-107f40c8-124c-4f41-a7dc-72c6a38568ff::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-sub-test-8f02798b-96b9-4971-b3b9-d2ab6cfecb8f::$cursors",
+          "channelId": "space-sub-test-8f02798b-96b9-4971-b3b9-d2ab6cfecb8f::$cursors",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-msg-test-b5856974-7a25-4062-8c69-8b14b236349d::$chat",
+          "channelId": "room-msg-test-b5856974-7a25-4062-8c69-8b14b236349d::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-react-test-b55080bb-f1a8-4826-b281-75ba439274e1::$chat",
+          "channelId": "room-react-test-b55080bb-f1a8-4826-b281-75ba439274e1::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "subscribe-test-148be293-ecef-4853-8503-a881c4a0b6af",
+          "channelId": "subscribe-test-148be293-ecef-4853-8503-a881c4a0b6af",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "e2e-mutable:msg-get-8d464c6c",
+          "channelId": "e2e-mutable:msg-get-8d464c6c",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-msgreact-test-60468394-9df7-447b-b486-26d078989ca0::$chat",
+          "channelId": "room-msgreact-test-60468394-9df7-447b-b486-26d078989ca0::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-msg-test-e421c5d9-c5c0-485d-9f42-0019be981e16::$chat",
+          "channelId": "room-msg-test-e421c5d9-c5c0-485d-9f42-0019be981e16::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-msgreact-test-40495048-1a52-4aec-935e-f5b58c4c2610::$chat",
+          "channelId": "room-msgreact-test-40495048-1a52-4aec-935e-f5b58c4c2610::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "batch1-test-ae4b34a6-9de1-42a6-899c-3c3d6150a498",
+          "channelId": "batch1-test-ae4b34a6-9de1-42a6-899c-3c3d6150a498",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-msgreact-test-012c128d-66bc-4ed7-bf55-979cd8c2e25d::$chat",
+          "channelId": "room-msgreact-test-012c128d-66bc-4ed7-bf55-979cd8c2e25d::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-pres-test-341823c7-839a-4bd8-afb9-cf93c80d2424::$chat",
+          "channelId": "room-pres-test-341823c7-839a-4bd8-afb9-cf93c80d2424::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "occupancy-test-62adfc19-e2eb-430d-95c9-8e6c149cb9b4",
+          "channelId": "occupancy-test-62adfc19-e2eb-430d-95c9-8e6c149cb9b4",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-occ-test-e3933f49-3077-4534-adda-b11dba2395b1::$cursors",
+          "channelId": "space-occ-test-e3933f49-3077-4534-adda-b11dba2395b1::$cursors",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-951bc4b0-d1eb-4445-b885-2ee25648ba95::$cursors",
+          "channelId": "space-test-951bc4b0-d1eb-4445-b885-2ee25648ba95::$cursors",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-occ-test-e3933f49-3077-4534-adda-b11dba2395b1::$space",
+          "channelId": "space-occ-test-e3933f49-3077-4534-adda-b11dba2395b1::$space",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-occ-test-d171bfab-2801-4b2d-9215-7097cb3cc4a4::$chat",
+          "channelId": "room-occ-test-d171bfab-2801-4b2d-9215-7097cb3cc4a4::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "space-test-951bc4b0-d1eb-4445-b885-2ee25648ba95::$space",
+          "channelId": "space-test-951bc4b0-d1eb-4445-b885-2ee25648ba95::$space",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-sub-test-2b9f0e4c-ef38-4f1e-9c14-59f2a9ee1a70::$chat",
+          "channelId": "room-sub-test-2b9f0e4c-ef38-4f1e-9c14-59f2a9ee1a70::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-pres-test-1dc0e056-0933-4143-b332-f47d8963f032::$chat",
+          "channelId": "room-pres-test-1dc0e056-0933-4143-b332-f47d8963f032::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "e2e-mutable:annotations-c8509ece",
+          "channelId": "e2e-mutable:annotations-c8509ece",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "room-pres-sub-test-f02adfbd-47e5-4834-a4df-3e774c003a8a::$chat",
+          "channelId": "room-pres-sub-test-f02adfbd-47e5-4834-a4df-3e774c003a8a::$chat",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "batch2-test-a9db6845-c882-4afe-96f0-fe762a6ba564",
+          "channelId": "batch2-test-a9db6845-c882-4afe-96f0-fe762a6ba564",
+          "status": {
+            "isActive": true,
+            "occupancy": {
+              "metrics": {
+                "connections": 0,
+                "publishers": 0,
+                "subscribers": 0,
+                "presenceConnections": 0,
+                "presenceMembers": 0,
+                "presenceSubscribers": 0,
+                "objectSubscribers": 0,
+                "objectPublishers": 0
+              }
+            }
+          }
+        }
+      ],
+      "test": "Rooms List E2E Tests > rooms list > should list rooms with limit"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

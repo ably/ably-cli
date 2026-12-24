@@ -1,0 +1,957 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Connections E2E Tests > Connection Test E2E > should test WebSocket connection successfully"
+    },
+    {
+      "type": "open",
+      "conn": 0,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "cli-e2e-default",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server",
+        "disallowXHR": "true",
+        "preferWebSockets": "true"
+      },
+      "test": "Connections E2E Tests > Connection Test E2E > should test WebSocket connection successfully"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "7qfkGAbgIw",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default",
+          "connectionKey": "108sbRgfQZm8gH!7qfkGAbgIwAfYr1y9KgCHx-14704a",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.4dde.eu-west-1-A.i-07f71e72202076c14.108sbRgfQZm8gH",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Connections E2E Tests > Connection Test E2E > should test WebSocket connection successfully"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Connections E2E Tests > Connection Test E2E > should test WebSocket connection successfully"
+    },
+    {
+      "type": "close",
+      "conn": 0,
+      "by": "client",
+      "code": 1005,
+      "test": "Connections E2E Tests > Connection Test E2E > should test WebSocket connection successfully"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Connections E2E Tests > Connection Test E2E > should test HTTP connection successfully"
+    },
+    {
+      "type": "open",
+      "conn": 1,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "cli-e2e-default",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server",
+        "disallowWebSockets": "true"
+      },
+      "test": "Connections E2E Tests > Connection Test E2E > should test HTTP connection successfully"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "CpogKy_rte",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default",
+          "connectionKey": "108sbRgfQZm8gH!CpogKy_rteAfQ1eXZqTmLD-147055",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.4dde.eu-west-1-A.i-07f71e72202076c14.108sbRgfQZm8gH",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Connections E2E Tests > Connection Test E2E > should test HTTP connection successfully"
+    },
+    {
+      "type": "client",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Connections E2E Tests > Connection Test E2E > should test HTTP connection successfully"
+    },
+    {
+      "type": "close",
+      "conn": 1,
+      "by": "client",
+      "code": 1005,
+      "test": "Connections E2E Tests > Connection Test E2E > should test HTTP connection successfully"
+    },
+    {
+      "type": "server",
+      "conn": 1,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 8
+      },
+      "test": "Connections E2E Tests > Connection Test E2E > should test HTTP connection successfully"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Connections E2E Tests > Connection Test E2E > should test all connection types"
+    },
+    {
+      "type": "open",
+      "conn": 2,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "cli-e2e-default",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server",
+        "disallowXHR": "true",
+        "preferWebSockets": "true"
+      },
+      "test": "Connections E2E Tests > Connection Test E2E > should test all connection types"
+    },
+    {
+      "type": "server",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "pa8WwxdXlf",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default",
+          "connectionKey": "108A0BJjAhlmSr!pa8WwxdXlfAauQeQgSKsvV-7397d",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.98b6.eu-west-1-A.i-0d21f7b6d47e9e73e.108A0BJjAhlmSr",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Connections E2E Tests > Connection Test E2E > should test all connection types"
+    },
+    {
+      "type": "open",
+      "conn": 3,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "cli-e2e-default",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server",
+        "disallowWebSockets": "true"
+      },
+      "test": "Connections E2E Tests > Connection Test E2E > should test all connection types"
+    },
+    {
+      "type": "server",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "wm6lhoxkqN",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default",
+          "connectionKey": "108A0BJjAhlmSr!wm6lhoxkqNAXsx_Hv6FzP3-73980",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.98b6.eu-west-1-A.i-0d21f7b6d47e9e73e.108A0BJjAhlmSr",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Connections E2E Tests > Connection Test E2E > should test all connection types"
+    },
+    {
+      "type": "client",
+      "conn": 2,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Connections E2E Tests > Connection Test E2E > should test all connection types"
+    },
+    {
+      "type": "client",
+      "conn": 3,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Connections E2E Tests > Connection Test E2E > should test all connection types"
+    },
+    {
+      "type": "close",
+      "conn": 2,
+      "by": "client",
+      "code": 1005,
+      "test": "Connections E2E Tests > Connection Test E2E > should test all connection types"
+    },
+    {
+      "type": "close",
+      "conn": 3,
+      "by": "client",
+      "code": 1005,
+      "test": "Connections E2E Tests > Connection Test E2E > should test all connection types"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Connections E2E Tests > Connection Test E2E > should output connection test results in JSON format"
+    },
+    {
+      "type": "open",
+      "conn": 4,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "cli-e2e-default",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server",
+        "disallowXHR": "true",
+        "preferWebSockets": "true"
+      },
+      "test": "Connections E2E Tests > Connection Test E2E > should output connection test results in JSON format"
+    },
+    {
+      "type": "server",
+      "conn": 4,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "9zoaSEj76x",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default",
+          "connectionKey": "108mqQwiw_rWb2!9zoaSEj76xAT69sS_rV4Z9-382ab",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.ca93.eu-west-1-A.i-0133a0bba497e09c1.108mqQwiw_rWb2",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Connections E2E Tests > Connection Test E2E > should output connection test results in JSON format"
+    },
+    {
+      "type": "client",
+      "conn": 4,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Connections E2E Tests > Connection Test E2E > should output connection test results in JSON format"
+    },
+    {
+      "type": "close",
+      "conn": 4,
+      "by": "client",
+      "code": 1005,
+      "test": "Connections E2E Tests > Connection Test E2E > should output connection test results in JSON format"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Connections E2E Tests > Error Handling E2E > should handle invalid transport types gracefully"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "open",
+      "conn": 5,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "cli-e2e-default",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "server",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "ggQsAT06M6",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default",
+          "connectionKey": "1084Keg8g0uxJk!ggQsAT06M6AUVXgADqCaYP-6ba8c",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.b9fb.eu-west-1-A.i-0d8284be3ed385aa3.1084Keg8g0uxJk",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "client",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "[meta]connection.lifecycle"
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "server",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "[meta]connection.lifecycle",
+        "channelSerial": "01798046798310-000@108c4v3rQCAR6Y44723985",
+        "flags": 262144
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "open",
+      "conn": 6,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "test-client-1798046797074",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "server",
+      "conn": 6,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "7anFiOoIK7",
+        "connectionDetails": {
+          "clientId": "test-client-1798046797074",
+          "connectionKey": "108DRGh2wwx4Qa!7anFiOoIK7AW3o26zz8K7B-847b1",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.cffb.eu-west-1-A.i-018a6435ca8ff5dcb.108DRGh2wwx4Qa",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "client",
+      "conn": 6,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "test-live-connections-1798046797074"
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "server",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "H8ChJ2Qi",
+        "channel": "[meta]connection.lifecycle",
+        "channelSerial": "01798046808320-000@108c4v3rQCAR6Y44723985",
+        "messages": [
+          {
+            "id": "H8ChJ2Qi",
+            "name": "connection.opened",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046808320-000@108c4v3rQCAR6Y44723985:000",
+            "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"test-client-1798046797074\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046808315,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"7anFiOoIK7\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n"
+          }
+        ],
+        "timestamp": 1798046808320
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "server",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "n2cYTUg0",
+        "channel": "[meta]connection.lifecycle",
+        "channelSerial": "01798046808320-001@108c4v3rQCAR6Y44723985",
+        "messages": [
+          {
+            "id": "n2cYTUg0",
+            "name": "transport.opened",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046808320-001@108c4v3rQCAR6Y44723985:000",
+            "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"test-client-1798046797074\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046808315,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"7anFiOoIK7\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n"
+          }
+        ],
+        "timestamp": 1798046808320
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "server",
+      "conn": 6,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "test-live-connections-1798046797074",
+        "channelSerial": "01798046808377-000@108mUduNQCAOna97303740",
+        "flags": 3080257
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "server",
+      "conn": 6,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "test-live-connections-1798046797074",
+        "channelSerial": "b734ee37:",
+        "presence": []
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "client",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 5
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "open",
+      "conn": 7,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "resume": "1084Keg8g0uxJk!ggQsAT06M6AUVXgADqCaYP-6ba8c",
+        "clientId": "cli-e2e-default",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "close",
+      "conn": 5,
+      "by": "client",
+      "code": 1005,
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "server",
+      "conn": 5,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 6
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "server",
+      "conn": 7,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "ggQsAT06M6",
+        "connectionDetails": {
+          "clientId": "cli-e2e-default",
+          "connectionKey": "1084Keg8g0uxJk!ggQsAT06M6AUVXgADqCaYP-6bc16",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.b9fb.eu-west-1-A.i-0d8284be3ed385aa3.1084Keg8g0uxJk",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "client",
+      "conn": 7,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "[meta]connection.lifecycle",
+        "channelSerial": "01798046808320-001@108c4v3rQCAR6Y44723985"
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "server",
+      "conn": 7,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "[meta]connection.lifecycle",
+        "channelSerial": "01798046808320-001@108c4v3rQCAR6Y44723985",
+        "flags": 262150
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "server",
+      "conn": 7,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "hva7-2zF",
+        "channel": "[meta]connection.lifecycle",
+        "channelSerial": "01798046833482-000@108c4v3rQCAR6Y44723985",
+        "messages": [
+          {
+            "id": "hva7-2zF",
+            "name": "transport.closed",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046833482-000@108c4v3rQCAR6Y44723985:000",
+            "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046798308,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"ggQsAT06M6\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n"
+          }
+        ],
+        "timestamp": 1798046833482
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "server",
+      "conn": 7,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "KVp6fikI",
+        "channel": "[meta]connection.lifecycle",
+        "channelSerial": "01798046833482-001@108c4v3rQCAR6Y44723985",
+        "messages": [
+          {
+            "id": "KVp6fikI",
+            "name": "connection.closed",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046833482-001@108c4v3rQCAR6Y44723985:000",
+            "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046798308,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"ggQsAT06M6\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n"
+          }
+        ],
+        "timestamp": 1798046833482
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "server",
+      "conn": 7,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "WT8bZOnC",
+        "channel": "[meta]connection.lifecycle",
+        "channelSerial": "01798046833626-000@108c4v3rQCAR6Y44723985",
+        "messages": [
+          {
+            "id": "WT8bZOnC",
+            "name": "connection.opened",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046833626-000@108c4v3rQCAR6Y44723985:000",
+            "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"resume\",\"created\":1798046833626,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"ggQsAT06M6\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"resume\",\"site\":\"eu-west-1-A\"}\n"
+          }
+        ],
+        "timestamp": 1798046833626
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "server",
+      "conn": 7,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "75WcPcur",
+        "channel": "[meta]connection.lifecycle",
+        "channelSerial": "01798046833627-000@108c4v3rQCAR6Y44723985",
+        "messages": [
+          {
+            "id": "75WcPcur",
+            "name": "transport.opened",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046833627-000@108c4v3rQCAR6Y44723985:000",
+            "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"cli-e2e-default\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"resume\",\"created\":1798046833626,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"ggQsAT06M6\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"resume\",\"site\":\"eu-west-1-A\"}\n"
+          }
+        ],
+        "timestamp": 1798046833627
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "client",
+      "conn": 6,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 5
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "close",
+      "conn": 6,
+      "by": "client",
+      "code": 1005,
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "open",
+      "conn": 8,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "resume": "108DRGh2wwx4Qa!7anFiOoIK7AW3o26zz8K7B-847b1",
+        "clientId": "test-client-1798046797074",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "server",
+      "conn": 7,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "72HCU8gU",
+        "channel": "[meta]connection.lifecycle",
+        "channelSerial": "01798046834015-000@108c4v3rQCAR6Y44723985",
+        "messages": [
+          {
+            "id": "72HCU8gU",
+            "name": "transport.closed",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046834015-000@108c4v3rQCAR6Y44723985:000",
+            "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"test-client-1798046797074\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046808315,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"7anFiOoIK7\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n"
+          }
+        ],
+        "timestamp": 1798046834015
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "server",
+      "conn": 7,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "fan0-wu_",
+        "channel": "[meta]connection.lifecycle",
+        "channelSerial": "01798046834015-001@108c4v3rQCAR6Y44723985",
+        "messages": [
+          {
+            "id": "fan0-wu_",
+            "name": "connection.closed",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046834015-001@108c4v3rQCAR6Y44723985:000",
+            "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"test-client-1798046797074\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"clean\",\"created\":1798046808315,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"7anFiOoIK7\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"clean\",\"site\":\"eu-west-1-A\"}\n"
+          }
+        ],
+        "timestamp": 1798046834015
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "server",
+      "conn": 6,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 6
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "server",
+      "conn": 8,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "7anFiOoIK7",
+        "connectionDetails": {
+          "clientId": "test-client-1798046797074",
+          "connectionKey": "108sbRgfQZm8gH!7anFiOoIK7AW3o26zz8K7B-14724b",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.4dde.eu-west-1-A.i-07f71e72202076c14.108sbRgfQZm8gH",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "server",
+      "conn": 7,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "q4myL6b0",
+        "channel": "[meta]connection.lifecycle",
+        "channelSerial": "01798046834156-000@108c4v3rQCAR6Y44723985",
+        "messages": [
+          {
+            "id": "q4myL6b0",
+            "name": "connection.opened",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046834156-000@108c4v3rQCAR6Y44723985:000",
+            "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"test-client-1798046797074\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"resume\",\"created\":1798046834155,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"7anFiOoIK7\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"resume\",\"site\":\"eu-west-1-A\"}\n"
+          }
+        ],
+        "timestamp": 1798046834156
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "server",
+      "conn": 7,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "hjld8ieN",
+        "channel": "[meta]connection.lifecycle",
+        "channelSerial": "01798046834156-001@108c4v3rQCAR6Y44723985",
+        "messages": [
+          {
+            "id": "hjld8ieN",
+            "name": "transport.opened",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046834156-001@108c4v3rQCAR6Y44723985:000",
+            "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"test-client-1798046797074\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"resume\",\"created\":1798046834155,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"7anFiOoIK7\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"resume\",\"site\":\"eu-west-1-A\"}\n"
+          }
+        ],
+        "timestamp": 1798046834156
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "client",
+      "conn": 8,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "test-live-connections-1798046797074",
+        "channelSerial": "01798046808377-000@108mUduNQCAOna97303740"
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "server",
+      "conn": 8,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "test-live-connections-1798046797074",
+        "channelSerial": "01798046808377-000@108mUduNQCAOna97303740",
+        "flags": 3080260
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "client",
+      "conn": 8,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "close",
+      "conn": 8,
+      "by": "client",
+      "code": 1005,
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "server",
+      "conn": 7,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "GfPZEcYd",
+        "channel": "[meta]connection.lifecycle",
+        "channelSerial": "01798046837211-000@108c4v3rQCAR6Y44723985",
+        "messages": [
+          {
+            "id": "GfPZEcYd",
+            "name": "transport.closed",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046837211-000@108c4v3rQCAR6Y44723985:000",
+            "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"test-client-1798046797074\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"resume\",\"created\":1798046834155,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"7anFiOoIK7\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"resume\",\"site\":\"eu-west-1-A\"}\n"
+          }
+        ],
+        "timestamp": 1798046837211
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "server",
+      "conn": 7,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 15,
+        "id": "KXNybBxz",
+        "channel": "[meta]connection.lifecycle",
+        "channelSerial": "01798046837212-000@108c4v3rQCAR6Y44723985",
+        "messages": [
+          {
+            "id": "KXNybBxz",
+            "name": "connection.closed",
+            "encoding": "json",
+            "action": 0,
+            "serial": "01798046837212-000@108c4v3rQCAR6Y44723985:000",
+            "data": "{\"auth\":{\"isTls\":true,\"keyName\":\"LWFlqA.4_SgcA\",\"type\":\"Basic\"},\"transport\":{\"type\":\"web_socket\",\"requestParams\":{\"agent\":[\"ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server\"],\"clientId\":[\"test-client-1798046797074\"],\"format\":[\"msgpack\"],\"heartbeats\":[\"false\"],\"v\":[\"6\"]},\"mode\":\"resume\",\"created\":1798046834155,\"remoteAddr\":\"REDACTED\"},\"connectionId\":\"7anFiOoIK7\",\"connectionSource\":{\"sourceIp\":\"REDACTED\",\"user-agent\":\"Amazon CloudFront\",\"x-geoip\":\"REDACTED\"},\"mode\":\"resume\",\"site\":\"eu-west-1-A\"}\n"
+          }
+        ],
+        "timestamp": 1798046837212
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "client",
+      "conn": 7,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "close",
+      "conn": 7,
+      "by": "client",
+      "code": 1005,
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should monitor live connections with real client lifecycle"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Connections E2E Tests > Live Connection Monitoring E2E > should handle live connection monitoring gracefully on cleanup"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

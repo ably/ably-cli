@@ -159,7 +159,7 @@ test.describe("Web CLI Reconnection E2E Tests", () => {
     await waitForRateLimitIfNeeded();
     incrementConnectionCount();
     await page.goto(
-      `${getTestUrl()}?serverUrl=${encodeURIComponent(TERMINAL_SERVER_URL)}&cliDebug=true&signedConfig=${encodeURIComponent(signedConfig)}&signature=${encodeURIComponent(signature)}`,
+      `${getTestUrl()}&cliDebug=true&signedConfig=${encodeURIComponent(signedConfig)}&signature=${encodeURIComponent(signature)}`,
       { waitUntil: "networkidle" },
     );
 
@@ -324,7 +324,7 @@ test.describe("Web CLI Reconnection E2E Tests", () => {
     await waitForRateLimitIfNeeded();
     incrementConnectionCount();
     await page.goto(
-      `${getTestUrl()}?serverUrl=${encodeURIComponent(TERMINAL_SERVER_URL)}&cliDebug=true&signedConfig=${encodeURIComponent(signedConfig)}&signature=${encodeURIComponent(signature)}`,
+      `${getTestUrl()}&cliDebug=true&signedConfig=${encodeURIComponent(signedConfig)}&signature=${encodeURIComponent(signature)}`,
       { waitUntil: "networkidle" },
     );
 
@@ -438,7 +438,7 @@ test.describe("Web CLI Reconnection E2E Tests", () => {
     await waitForRateLimitIfNeeded();
     incrementConnectionCount();
     await page.goto(
-      `${getTestUrl()}?serverUrl=${encodeURIComponent(TERMINAL_SERVER_URL)}&cliDebug=true&signedConfig=${encodeURIComponent(signedConfig)}&signature=${encodeURIComponent(signature)}`,
+      `${getTestUrl()}&cliDebug=true&signedConfig=${encodeURIComponent(signedConfig)}&signature=${encodeURIComponent(signature)}`,
       { waitUntil: "networkidle" },
     );
 
@@ -547,7 +547,7 @@ test.describe("Web CLI Reconnection E2E Tests", () => {
     await waitForRateLimitIfNeeded();
     incrementConnectionCount();
     await page.goto(
-      `${getTestUrl()}?serverUrl=${encodeURIComponent(TERMINAL_SERVER_URL)}&cliDebug=true&signedConfig=${encodeURIComponent(signedConfig)}&signature=${encodeURIComponent(signature)}`,
+      `${getTestUrl()}&cliDebug=true&signedConfig=${encodeURIComponent(signedConfig)}&signature=${encodeURIComponent(signature)}`,
       { waitUntil: "networkidle" },
     );
 

@@ -1,0 +1,386 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "test",
+      "test": "(hooks)"
+    },
+    {
+      "type": "test",
+      "test": "Spaces Occupancy E2E Tests > spaces occupancy get > should get space occupancy"
+    },
+    {
+      "type": "open",
+      "conn": 0,
+      "path": "/",
+      "query": {
+        "key": "REDACTED",
+        "clientId": "occ-client-0",
+        "format": "msgpack",
+        "heartbeats": "false",
+        "v": "6",
+        "agent": "ably-pubsub-js/3.0.0 nodejs/22.14.0 ably-cli/2.0.1 ably-pubsub-server"
+      },
+      "test": "Spaces Occupancy E2E Tests > spaces occupancy get > should get space occupancy"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 4,
+        "connectionId": "ZZiST7NL2L",
+        "connectionDetails": {
+          "clientId": "occ-client-0",
+          "connectionKey": "108tvJFEQzoxrj!ZZiST7NL2LAU-lwUgqqaVc-8e563",
+          "maxMessageSize": 65536,
+          "maxInboundRate": 50,
+          "maxOutboundRate": 50,
+          "maxFrameSize": 1468006,
+          "serverId": "frontdoor.c384.eu-west-1-A.i-0c1d7b6600ed20e41.108tvJFEQzoxrj",
+          "siteCode": "108",
+          "connectionStateTtl": 120000,
+          "maxIdleInterval": 15000,
+          "objectsGCGracePeriod": 86400000
+        }
+      },
+      "test": "Spaces Occupancy E2E Tests > spaces occupancy get > should get space occupancy"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "space-occ-test-e3933f49-3077-4534-adda-b11dba2395b1::$space",
+        "params": {
+          "agent": "spaces/0.6.0"
+        }
+      },
+      "test": "Spaces Occupancy E2E Tests > spaces occupancy get > should get space occupancy"
+    },
+    {
+      "type": "request",
+      "id": 0,
+      "method": "GET",
+      "path": "/time",
+      "encoding": "text",
+      "body": null,
+      "test": "Spaces Occupancy E2E Tests > spaces occupancy get > should get space occupancy"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "space-occ-test-e3933f49-3077-4534-adda-b11dba2395b1::$space",
+        "channelSerial": "01798047055809-000@108NlTYZwCAOwM68410766",
+        "flags": 3080257
+      },
+      "test": "Spaces Occupancy E2E Tests > spaces occupancy get > should get space occupancy"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-occ-test-e3933f49-3077-4534-adda-b11dba2395b1::$space",
+        "presence": [
+          {
+            "data": "{\"profileUpdate\":{\"id\":\"oOf0lrEokdvpO6vmtikjd\",\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}",
+            "action": 2,
+            "encoding": "json"
+          }
+        ],
+        "msgSerial": 0
+      },
+      "test": "Spaces Occupancy E2E Tests > spaces occupancy get > should get space occupancy"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "ZZiST7NL2L:0",
+        "channel": "space-occ-test-e3933f49-3077-4534-adda-b11dba2395b1::$space",
+        "channelSerial": "01798047055852-000@108NlTYZwCAOwM68410766",
+        "connectionId": "ZZiST7NL2L",
+        "presence": [
+          {
+            "id": "ZZiST7NL2L:0:0",
+            "timestamp": 1798047055852,
+            "clientId": "occ-client-0",
+            "encoding": "json",
+            "connectionId": "ZZiST7NL2L",
+            "action": 2,
+            "data": "{\"profileUpdate\":{\"id\":\"oOf0lrEokdvpO6vmtikjd\",\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+          }
+        ],
+        "timestamp": 1798047055852
+      },
+      "test": "Spaces Occupancy E2E Tests > spaces occupancy get > should get space occupancy"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 0,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Spaces Occupancy E2E Tests > spaces occupancy get > should get space occupancy"
+    },
+    {
+      "type": "response",
+      "id": 0,
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "encoding": "json",
+      "body": [
+        1798047055902
+      ],
+      "test": "Spaces Occupancy E2E Tests > spaces occupancy get > should get space occupancy"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "space-occ-test-e3933f49-3077-4534-adda-b11dba2395b1::$space",
+        "channelSerial": "3a00705b:",
+        "presence": [
+          {
+            "id": "ZZiST7NL2L:0:0",
+            "timestamp": 1798047055852,
+            "clientId": "occ-client-0",
+            "encoding": "json",
+            "connectionId": "ZZiST7NL2L",
+            "action": 1,
+            "data": "{\"profileUpdate\":{\"id\":\"oOf0lrEokdvpO6vmtikjd\",\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+          }
+        ]
+      },
+      "test": "Spaces Occupancy E2E Tests > spaces occupancy get > should get space occupancy"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "method": "GET",
+      "path": "/channels/space-occ-test-e3933f49-3077-4534-adda-b11dba2395b1%3A%3A%24space?occupancy=metrics",
+      "encoding": "text",
+      "body": null,
+      "test": "Spaces Occupancy E2E Tests > spaces occupancy get > should get space occupancy"
+    },
+    {
+      "type": "response",
+      "id": 1,
+      "status": 200,
+      "headers": {
+        "content-type": "application/x-msgpack"
+      },
+      "encoding": "msgpack",
+      "body": {
+        "name": "space-occ-test-e3933f49-3077-4534-adda-b11dba2395b1::$space",
+        "channelId": "space-occ-test-e3933f49-3077-4534-adda-b11dba2395b1::$space",
+        "status": {
+          "isActive": true,
+          "occupancy": {
+            "metrics": {
+              "connections": 1,
+              "publishers": 1,
+              "subscribers": 1,
+              "presenceConnections": 1,
+              "presenceMembers": 1,
+              "presenceSubscribers": 1,
+              "objectSubscribers": 0,
+              "objectPublishers": 0
+            }
+          }
+        }
+      },
+      "test": "Spaces Occupancy E2E Tests > spaces occupancy get > should get space occupancy"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 10,
+        "channel": "space-occ-test-e3933f49-3077-4534-adda-b11dba2395b1::$cursors"
+      },
+      "test": "Spaces Occupancy E2E Tests > spaces occupancy get > should get space occupancy"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-occ-test-e3933f49-3077-4534-adda-b11dba2395b1::$space",
+        "presence": [
+          {
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}",
+            "action": 3,
+            "encoding": "json"
+          }
+        ],
+        "msgSerial": 1
+      },
+      "test": "Spaces Occupancy E2E Tests > spaces occupancy get > should get space occupancy"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "ZZiST7NL2L:1",
+        "channel": "space-occ-test-e3933f49-3077-4534-adda-b11dba2395b1::$space",
+        "channelSerial": "01798047058815-000@108NlTYZwCAOwM68410766",
+        "connectionId": "ZZiST7NL2L",
+        "presence": [
+          {
+            "id": "ZZiST7NL2L:1:0",
+            "timestamp": 1798047058815,
+            "clientId": "occ-client-0",
+            "encoding": "json",
+            "connectionId": "ZZiST7NL2L",
+            "action": 3,
+            "data": "{\"profileUpdate\":{\"id\":null,\"current\":null},\"locationUpdate\":{\"id\":null,\"current\":null,\"previous\":null}}"
+          }
+        ],
+        "timestamp": 1798047058815
+      },
+      "test": "Spaces Occupancy E2E Tests > spaces occupancy get > should get space occupancy"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 1,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Spaces Occupancy E2E Tests > spaces occupancy get > should get space occupancy"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 11,
+        "channel": "space-occ-test-e3933f49-3077-4534-adda-b11dba2395b1::$cursors",
+        "channelSerial": "01798047058827-000@108JJarxgCAR6z07532736",
+        "flags": 3080257
+      },
+      "test": "Spaces Occupancy E2E Tests > spaces occupancy get > should get space occupancy"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "channel": "space-occ-test-e3933f49-3077-4534-adda-b11dba2395b1::$cursors",
+        "presence": [
+          {
+            "action": 2
+          }
+        ],
+        "msgSerial": 2
+      },
+      "test": "Spaces Occupancy E2E Tests > spaces occupancy get > should get space occupancy"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 14,
+        "id": "ZZiST7NL2L:2",
+        "channel": "space-occ-test-e3933f49-3077-4534-adda-b11dba2395b1::$cursors",
+        "channelSerial": "01798047058882-000@108JJarxgCAR6z07532736",
+        "connectionId": "ZZiST7NL2L",
+        "presence": [
+          {
+            "id": "ZZiST7NL2L:2:0",
+            "timestamp": 1798047058882,
+            "clientId": "occ-client-0",
+            "connectionId": "ZZiST7NL2L",
+            "action": 2
+          }
+        ],
+        "timestamp": 1798047058882
+      },
+      "test": "Spaces Occupancy E2E Tests > spaces occupancy get > should get space occupancy"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 16,
+        "channel": "space-occ-test-e3933f49-3077-4534-adda-b11dba2395b1::$cursors",
+        "channelSerial": "34d9399f:",
+        "presence": [
+          {
+            "id": "ZZiST7NL2L:2:0",
+            "timestamp": 1798047058882,
+            "clientId": "occ-client-0",
+            "connectionId": "ZZiST7NL2L",
+            "action": 1
+          }
+        ]
+      },
+      "test": "Spaces Occupancy E2E Tests > spaces occupancy get > should get space occupancy"
+    },
+    {
+      "type": "server",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 1,
+        "count": 1,
+        "msgSerial": 2,
+        "res": [
+          {}
+        ]
+      },
+      "test": "Spaces Occupancy E2E Tests > spaces occupancy get > should get space occupancy"
+    },
+    {
+      "type": "client",
+      "conn": 0,
+      "encoding": "msgpack",
+      "frame": {
+        "action": 7
+      },
+      "test": "Spaces Occupancy E2E Tests > spaces occupancy get > should get space occupancy"
+    },
+    {
+      "type": "close",
+      "conn": 0,
+      "by": "client",
+      "code": 1005,
+      "test": "Spaces Occupancy E2E Tests > spaces occupancy get > should get space occupancy"
+    },
+    {
+      "type": "test",
+      "test": "(hooks)"
+    }
+  ]
+}

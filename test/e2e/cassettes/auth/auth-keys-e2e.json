@@ -1,0 +1,2548 @@
+{
+  "version": 1,
+  "interactions": [
+    {
+      "test": "(hooks)",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "(hooks)",
+      "method": "POST",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 201,
+      "request": {
+        "name": "e2e-keys-test-1798047349424",
+        "tlsOnly": false
+      },
+      "response": {
+        "accountId": "S_G54g",
+        "id": "Obpe2w",
+        "name": "e2e-keys-test-1798047349424",
+        "status": "enabled",
+        "tlsOnly": false,
+        "apnsUseSandboxEndpoint": false,
+        "apnsAuthType": null,
+        "apnsCertificateConfigured": false,
+        "apnsSigningKeyConfigured": false,
+        "apnsIssuerKey": null,
+        "apnsSigningKeyId": null,
+        "apnsTopicHeader": null,
+        "fcmProjectId": null,
+        "fcmServiceAccountConfigured": false,
+        "created": 1798047351436,
+        "modified": 1798047351436
+      }
+    },
+    {
+      "test": "Auth Keys E2E Tests > should list API keys for an app",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Auth Keys E2E Tests > should list API keys for an app",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "Obpe2w",
+          "name": "e2e-keys-test-1798047349424",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047351436,
+          "modified": 1798047352856
+        }
+      ]
+    },
+    {
+      "test": "Auth Keys E2E Tests > should list API keys for an app",
+      "method": "GET",
+      "path": "/v1/apps/Obpe2w/keys",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "appId": "Obpe2w",
+          "id": "5Tm-NQ",
+          "name": "Subscribe only",
+          "key": "Obpe2w.5Tm-NQ:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "subscribe"
+            ]
+          },
+          "created": 1798047352692,
+          "modified": 1798047352692,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "yVgC5g",
+          "name": "Root",
+          "key": "Obpe2w.yVgC5g:REDACTED",
+          "status": 0,
+          "capability": {
+            "[*]*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047352002,
+          "modified": 1798047352002,
+          "revocableTokens": false
+        }
+      ]
+    },
+    {
+      "test": "Auth Keys E2E Tests > should create a new API key",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Auth Keys E2E Tests > should create a new API key",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "Obpe2w",
+          "name": "e2e-keys-test-1798047349424",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047351436,
+          "modified": 1798047352856
+        }
+      ]
+    },
+    {
+      "test": "Auth Keys E2E Tests > should create a new API key",
+      "method": "POST",
+      "path": "/v1/apps/Obpe2w/keys",
+      "status": 201,
+      "request": {
+        "capability": {
+          "*": [
+            "*"
+          ]
+        },
+        "name": "e2e-test-key-1798047354955"
+      },
+      "response": {
+        "appId": "Obpe2w",
+        "id": "z8gh3A",
+        "name": "e2e-test-key-1798047354955",
+        "key": "Obpe2w.z8gh3A:REDACTED",
+        "status": 0,
+        "capability": {
+          "*": [
+            "annotation-publish",
+            "annotation-subscribe",
+            "channel-metadata",
+            "history",
+            "message-delete-any",
+            "message-delete-own",
+            "message-subscribe",
+            "message-update-any",
+            "message-update-own",
+            "object-publish",
+            "object-subscribe",
+            "presence",
+            "presence-subscribe",
+            "privileged-headers",
+            "publish",
+            "push-admin",
+            "push-subscribe",
+            "statistics"
+          ]
+        },
+        "created": 1798047357084,
+        "modified": 1798047357084,
+        "revocableTokens": false
+      }
+    },
+    {
+      "test": "Auth Keys E2E Tests > should get details for a specific key",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Auth Keys E2E Tests > should get details for a specific key",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "Obpe2w",
+          "name": "e2e-keys-test-1798047349424",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047351436,
+          "modified": 1798047352856
+        }
+      ]
+    },
+    {
+      "test": "Auth Keys E2E Tests > should get details for a specific key",
+      "method": "POST",
+      "path": "/v1/apps/Obpe2w/keys",
+      "status": 201,
+      "request": {
+        "capability": {
+          "*": [
+            "*"
+          ]
+        },
+        "name": "e2e-get-key-1798047357343"
+      },
+      "response": {
+        "appId": "Obpe2w",
+        "id": "ZgQu_Q",
+        "name": "e2e-get-key-1798047357343",
+        "key": "Obpe2w.ZgQu_Q:REDACTED",
+        "status": 0,
+        "capability": {
+          "*": [
+            "annotation-publish",
+            "annotation-subscribe",
+            "channel-metadata",
+            "history",
+            "message-delete-any",
+            "message-delete-own",
+            "message-subscribe",
+            "message-update-any",
+            "message-update-own",
+            "object-publish",
+            "object-subscribe",
+            "presence",
+            "presence-subscribe",
+            "privileged-headers",
+            "publish",
+            "push-admin",
+            "push-subscribe",
+            "statistics"
+          ]
+        },
+        "created": 1798047359319,
+        "modified": 1798047359319,
+        "revocableTokens": false
+      }
+    },
+    {
+      "test": "Auth Keys E2E Tests > should get details for a specific key",
+      "method": "GET",
+      "path": "/v1/apps/Obpe2w/keys",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "appId": "Obpe2w",
+          "id": "5Tm-NQ",
+          "name": "Subscribe only",
+          "key": "Obpe2w.5Tm-NQ:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "subscribe"
+            ]
+          },
+          "created": 1798047352692,
+          "modified": 1798047352692,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "ZgQu_Q",
+          "name": "e2e-get-key-1798047357343",
+          "key": "Obpe2w.ZgQu_Q:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047359319,
+          "modified": 1798047359319,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "yVgC5g",
+          "name": "Root",
+          "key": "Obpe2w.yVgC5g:REDACTED",
+          "status": 0,
+          "capability": {
+            "[*]*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047352002,
+          "modified": 1798047352002,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "z8gh3A",
+          "name": "e2e-test-key-1798047354955",
+          "key": "Obpe2w.z8gh3A:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047357084,
+          "modified": 1798047357084,
+          "revocableTokens": false
+        }
+      ]
+    },
+    {
+      "test": "Auth Keys E2E Tests > should update a key name",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Auth Keys E2E Tests > should update a key name",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "Obpe2w",
+          "name": "e2e-keys-test-1798047349424",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047351436,
+          "modified": 1798047352856
+        }
+      ]
+    },
+    {
+      "test": "Auth Keys E2E Tests > should update a key name",
+      "method": "POST",
+      "path": "/v1/apps/Obpe2w/keys",
+      "status": 201,
+      "request": {
+        "capability": {
+          "*": [
+            "*"
+          ]
+        },
+        "name": "e2e-update-key-1798047360716"
+      },
+      "response": {
+        "appId": "Obpe2w",
+        "id": "g2NORw",
+        "name": "e2e-update-key-1798047360716",
+        "key": "Obpe2w.g2NORw:REDACTED",
+        "status": 0,
+        "capability": {
+          "*": [
+            "annotation-publish",
+            "annotation-subscribe",
+            "channel-metadata",
+            "history",
+            "message-delete-any",
+            "message-delete-own",
+            "message-subscribe",
+            "message-update-any",
+            "message-update-own",
+            "object-publish",
+            "object-subscribe",
+            "presence",
+            "presence-subscribe",
+            "privileged-headers",
+            "publish",
+            "push-admin",
+            "push-subscribe",
+            "statistics"
+          ]
+        },
+        "created": 1798047362564,
+        "modified": 1798047362564,
+        "revocableTokens": false
+      }
+    },
+    {
+      "test": "Auth Keys E2E Tests > should update a key name",
+      "method": "GET",
+      "path": "/v1/apps/Obpe2w/keys",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "appId": "Obpe2w",
+          "id": "5Tm-NQ",
+          "name": "Subscribe only",
+          "key": "Obpe2w.5Tm-NQ:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "subscribe"
+            ]
+          },
+          "created": 1798047352692,
+          "modified": 1798047352692,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "ZgQu_Q",
+          "name": "e2e-get-key-1798047357343",
+          "key": "Obpe2w.ZgQu_Q:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047359319,
+          "modified": 1798047359319,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "g2NORw",
+          "name": "e2e-update-key-1798047360716",
+          "key": "Obpe2w.g2NORw:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047362564,
+          "modified": 1798047362564,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "yVgC5g",
+          "name": "Root",
+          "key": "Obpe2w.yVgC5g:REDACTED",
+          "status": 0,
+          "capability": {
+            "[*]*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047352002,
+          "modified": 1798047352002,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "z8gh3A",
+          "name": "e2e-test-key-1798047354955",
+          "key": "Obpe2w.z8gh3A:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047357084,
+          "modified": 1798047357084,
+          "revocableTokens": false
+        }
+      ]
+    },
+    {
+      "test": "Auth Keys E2E Tests > should update a key name",
+      "method": "PATCH",
+      "path": "/v1/apps/Obpe2w/keys/g2NORw",
+      "status": 200,
+      "request": {
+        "name": "updated-key-1798047362794"
+      },
+      "response": {
+        "appId": "Obpe2w",
+        "id": "g2NORw",
+        "name": "updated-key-1798047362794",
+        "key": "Obpe2w.g2NORw:REDACTED",
+        "status": 0,
+        "capability": {
+          "*": [
+            "annotation-publish",
+            "annotation-subscribe",
+            "channel-metadata",
+            "history",
+            "message-delete-any",
+            "message-delete-own",
+            "message-subscribe",
+            "message-update-any",
+            "message-update-own",
+            "object-publish",
+            "object-subscribe",
+            "presence",
+            "presence-subscribe",
+            "privileged-headers",
+            "publish",
+            "push-admin",
+            "push-subscribe",
+            "statistics"
+          ]
+        },
+        "created": 1798047362564,
+        "modified": 1798047364045,
+        "revocableTokens": false
+      }
+    },
+    {
+      "test": "Auth Keys E2E Tests > should revoke a key by key name",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Auth Keys E2E Tests > should revoke a key by key name",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "Obpe2w",
+          "name": "e2e-keys-test-1798047349424",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047351436,
+          "modified": 1798047352856
+        }
+      ]
+    },
+    {
+      "test": "Auth Keys E2E Tests > should revoke a key by key name",
+      "method": "POST",
+      "path": "/v1/apps/Obpe2w/keys",
+      "status": 201,
+      "request": {
+        "capability": {
+          "*": [
+            "*"
+          ]
+        },
+        "name": "e2e-revoke-key-1798047364334"
+      },
+      "response": {
+        "appId": "Obpe2w",
+        "id": "kzv5Ng",
+        "name": "e2e-revoke-key-1798047364334",
+        "key": "Obpe2w.kzv5Ng:REDACTED",
+        "status": 0,
+        "capability": {
+          "*": [
+            "annotation-publish",
+            "annotation-subscribe",
+            "channel-metadata",
+            "history",
+            "message-delete-any",
+            "message-delete-own",
+            "message-subscribe",
+            "message-update-any",
+            "message-update-own",
+            "object-publish",
+            "object-subscribe",
+            "presence",
+            "presence-subscribe",
+            "privileged-headers",
+            "publish",
+            "push-admin",
+            "push-subscribe",
+            "statistics"
+          ]
+        },
+        "created": 1798047367223,
+        "modified": 1798047367223,
+        "revocableTokens": false
+      }
+    },
+    {
+      "test": "Auth Keys E2E Tests > should revoke a key by key name",
+      "method": "GET",
+      "path": "/v1/apps/Obpe2w/keys",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "appId": "Obpe2w",
+          "id": "5Tm-NQ",
+          "name": "Subscribe only",
+          "key": "Obpe2w.5Tm-NQ:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "subscribe"
+            ]
+          },
+          "created": 1798047352692,
+          "modified": 1798047352692,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "ZgQu_Q",
+          "name": "e2e-get-key-1798047357343",
+          "key": "Obpe2w.ZgQu_Q:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047359319,
+          "modified": 1798047359319,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "g2NORw",
+          "name": "updated-key-1798047362794",
+          "key": "Obpe2w.g2NORw:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047362564,
+          "modified": 1798047364045,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "kzv5Ng",
+          "name": "e2e-revoke-key-1798047364334",
+          "key": "Obpe2w.kzv5Ng:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047367223,
+          "modified": 1798047367223,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "yVgC5g",
+          "name": "Root",
+          "key": "Obpe2w.yVgC5g:REDACTED",
+          "status": 0,
+          "capability": {
+            "[*]*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047352002,
+          "modified": 1798047352002,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "z8gh3A",
+          "name": "e2e-test-key-1798047354955",
+          "key": "Obpe2w.z8gh3A:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047357084,
+          "modified": 1798047357084,
+          "revocableTokens": false
+        }
+      ]
+    },
+    {
+      "test": "Auth Keys E2E Tests > should revoke a key by key name",
+      "method": "POST",
+      "path": "/v1/apps/Obpe2w/keys/kzv5Ng/revoke",
+      "status": 200,
+      "request": null,
+      "response": null
+    },
+    {
+      "test": "Auth Keys E2E Tests > should switch to a key by key name",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Auth Keys E2E Tests > should switch to a key by key name",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "Obpe2w",
+          "name": "e2e-keys-test-1798047349424",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047351436,
+          "modified": 1798047352856
+        }
+      ]
+    },
+    {
+      "test": "Auth Keys E2E Tests > should switch to a key by key name",
+      "method": "POST",
+      "path": "/v1/apps/Obpe2w/keys",
+      "status": 201,
+      "request": {
+        "capability": {
+          "*": [
+            "*"
+          ]
+        },
+        "name": "e2e-switch-key-1798047369001"
+      },
+      "response": {
+        "appId": "Obpe2w",
+        "id": "kZ1YZQ",
+        "name": "e2e-switch-key-1798047369001",
+        "key": "Obpe2w.kZ1YZQ:REDACTED",
+        "status": 0,
+        "capability": {
+          "*": [
+            "annotation-publish",
+            "annotation-subscribe",
+            "channel-metadata",
+            "history",
+            "message-delete-any",
+            "message-delete-own",
+            "message-subscribe",
+            "message-update-any",
+            "message-update-own",
+            "object-publish",
+            "object-subscribe",
+            "presence",
+            "presence-subscribe",
+            "privileged-headers",
+            "publish",
+            "push-admin",
+            "push-subscribe",
+            "statistics"
+          ]
+        },
+        "created": 1798047371096,
+        "modified": 1798047371096,
+        "revocableTokens": false
+      }
+    },
+    {
+      "test": "Auth Keys E2E Tests > should switch to a key by key name",
+      "method": "GET",
+      "path": "/v1/apps/Obpe2w/keys",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "appId": "Obpe2w",
+          "id": "5Tm-NQ",
+          "name": "Subscribe only",
+          "key": "Obpe2w.5Tm-NQ:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "subscribe"
+            ]
+          },
+          "created": 1798047352692,
+          "modified": 1798047352692,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "ZgQu_Q",
+          "name": "e2e-get-key-1798047357343",
+          "key": "Obpe2w.ZgQu_Q:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047359319,
+          "modified": 1798047359319,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "g2NORw",
+          "name": "updated-key-1798047362794",
+          "key": "Obpe2w.g2NORw:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047362564,
+          "modified": 1798047364045,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "kZ1YZQ",
+          "name": "e2e-switch-key-1798047369001",
+          "key": "Obpe2w.kZ1YZQ:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047371096,
+          "modified": 1798047371096,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "kzv5Ng",
+          "name": "e2e-revoke-key-1798047364334",
+          "key": "Obpe2w.kzv5Ng:REDACTED",
+          "status": 1,
+          "capability": {
+            "*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047367223,
+          "modified": 1798047368804,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "yVgC5g",
+          "name": "Root",
+          "key": "Obpe2w.yVgC5g:REDACTED",
+          "status": 0,
+          "capability": {
+            "[*]*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047352002,
+          "modified": 1798047352002,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "z8gh3A",
+          "name": "e2e-test-key-1798047354955",
+          "key": "Obpe2w.z8gh3A:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047357084,
+          "modified": 1798047357084,
+          "revocableTokens": false
+        }
+      ]
+    },
+    {
+      "test": "Auth Keys E2E Tests > should switch to a key by key name",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Auth Keys E2E Tests > should switch to a key by key name",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "Obpe2w",
+          "name": "e2e-keys-test-1798047349424",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047351436,
+          "modified": 1798047352856
+        }
+      ]
+    },
+    {
+      "test": "Auth Keys E2E Tests > should show current key after switching",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Auth Keys E2E Tests > should show current key after switching",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "Obpe2w",
+          "name": "e2e-keys-test-1798047349424",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047351436,
+          "modified": 1798047352856
+        }
+      ]
+    },
+    {
+      "test": "Auth Keys E2E Tests > should show current key after switching",
+      "method": "POST",
+      "path": "/v1/apps/Obpe2w/keys",
+      "status": 201,
+      "request": {
+        "capability": {
+          "*": [
+            "*"
+          ]
+        },
+        "name": "e2e-current-key-1798047373262"
+      },
+      "response": {
+        "appId": "Obpe2w",
+        "id": "r2D__g",
+        "name": "e2e-current-key-1798047373262",
+        "key": "Obpe2w.r2D__g:REDACTED",
+        "status": 0,
+        "capability": {
+          "*": [
+            "annotation-publish",
+            "annotation-subscribe",
+            "channel-metadata",
+            "history",
+            "message-delete-any",
+            "message-delete-own",
+            "message-subscribe",
+            "message-update-any",
+            "message-update-own",
+            "object-publish",
+            "object-subscribe",
+            "presence",
+            "presence-subscribe",
+            "privileged-headers",
+            "publish",
+            "push-admin",
+            "push-subscribe",
+            "statistics"
+          ]
+        },
+        "created": 1798047375178,
+        "modified": 1798047375178,
+        "revocableTokens": false
+      }
+    },
+    {
+      "test": "Auth Keys E2E Tests > should show current key after switching",
+      "method": "GET",
+      "path": "/v1/apps/Obpe2w/keys",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "appId": "Obpe2w",
+          "id": "5Tm-NQ",
+          "name": "Subscribe only",
+          "key": "Obpe2w.5Tm-NQ:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "subscribe"
+            ]
+          },
+          "created": 1798047352692,
+          "modified": 1798047352692,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "ZgQu_Q",
+          "name": "e2e-get-key-1798047357343",
+          "key": "Obpe2w.ZgQu_Q:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047359319,
+          "modified": 1798047359319,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "g2NORw",
+          "name": "updated-key-1798047362794",
+          "key": "Obpe2w.g2NORw:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047362564,
+          "modified": 1798047364045,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "kZ1YZQ",
+          "name": "e2e-switch-key-1798047369001",
+          "key": "Obpe2w.kZ1YZQ:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047371096,
+          "modified": 1798047371096,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "kzv5Ng",
+          "name": "e2e-revoke-key-1798047364334",
+          "key": "Obpe2w.kzv5Ng:REDACTED",
+          "status": 1,
+          "capability": {
+            "*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047367223,
+          "modified": 1798047368804,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "r2D__g",
+          "name": "e2e-current-key-1798047373262",
+          "key": "Obpe2w.r2D__g:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047375178,
+          "modified": 1798047375178,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "yVgC5g",
+          "name": "Root",
+          "key": "Obpe2w.yVgC5g:REDACTED",
+          "status": 0,
+          "capability": {
+            "[*]*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047352002,
+          "modified": 1798047352002,
+          "revocableTokens": false
+        },
+        {
+          "appId": "Obpe2w",
+          "id": "z8gh3A",
+          "name": "e2e-test-key-1798047354955",
+          "key": "Obpe2w.z8gh3A:REDACTED",
+          "status": 0,
+          "capability": {
+            "*": [
+              "annotation-publish",
+              "annotation-subscribe",
+              "channel-metadata",
+              "history",
+              "message-delete-any",
+              "message-delete-own",
+              "message-subscribe",
+              "message-update-any",
+              "message-update-own",
+              "object-publish",
+              "object-subscribe",
+              "presence",
+              "presence-subscribe",
+              "privileged-headers",
+              "publish",
+              "push-admin",
+              "push-subscribe",
+              "statistics"
+            ]
+          },
+          "created": 1798047357084,
+          "modified": 1798047357084,
+          "revocableTokens": false
+        }
+      ]
+    },
+    {
+      "test": "Auth Keys E2E Tests > should show current key after switching",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "Auth Keys E2E Tests > should show current key after switching",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "Obpe2w",
+          "name": "e2e-keys-test-1798047349424",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047351436,
+          "modified": 1798047352856
+        }
+      ]
+    },
+    {
+      "test": "(hooks)",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "request": null,
+      "response": {
+        "token": {
+          "id": "2795",
+          "name": "OAuth token for user@example.com",
+          "capabilities": [
+            "read:app",
+            "write:app",
+            "read:key",
+            "write:key",
+            "read:rule",
+            "write:rule",
+            "read:queue",
+            "write:queue",
+            "read:namespace",
+            "write:namespace",
+            "read:stats"
+          ],
+          "expires_at": "2026-12-23T18:15:31Z",
+          "last_used_at": null
+        },
+        "user": {
+          "id": 117030,
+          "email": "user@example.com"
+        },
+        "account": {
+          "id": "S_G54g",
+          "name": "Ably Realtime"
+        }
+      }
+    },
+    {
+      "test": "(hooks)",
+      "method": "GET",
+      "path": "/v1/accounts/S_G54g/apps",
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "accountId": "S_G54g",
+          "id": "5gaMtQ",
+          "name": "Simple chat",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1794325250613,
+          "modified": 1794325251702
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "hl6r_w",
+          "name": "Test app",
+          "status": "enabled",
+          "tlsOnly": true,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1797500744886,
+          "modified": 1797500745999
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "LWFlqA",
+          "name": "cli-e2e-recording",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798046555025,
+          "modified": 1798046556138
+        },
+        {
+          "accountId": "S_G54g",
+          "id": "Obpe2w",
+          "name": "e2e-keys-test-1798047349424",
+          "status": "enabled",
+          "tlsOnly": false,
+          "apnsUseSandboxEndpoint": false,
+          "apnsAuthType": null,
+          "apnsCertificateConfigured": false,
+          "apnsSigningKeyConfigured": false,
+          "apnsIssuerKey": null,
+          "apnsSigningKeyId": null,
+          "apnsTopicHeader": null,
+          "fcmProjectId": null,
+          "fcmServiceAccountConfigured": false,
+          "created": 1798047351436,
+          "modified": 1798047352856
+        }
+      ]
+    },
+    {
+      "test": "(hooks)",
+      "method": "DELETE",
+      "path": "/v1/apps/Obpe2w",
+      "status": 204,
+      "request": null,
+      "response": null
+    }
+  ]
+}
