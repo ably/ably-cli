@@ -3,6 +3,7 @@ import * as http from "node:http";
 import type { AddressInfo } from "node:net";
 import * as path from "node:path";
 import { WebSocket, WebSocketServer, type RawData } from "ws";
+import { scrubPersonal } from "../../helpers/e2e-control-proxy.js";
 
 /**
  * Record and replay of terminal server WebSocket traffic for the Web CLI
@@ -147,7 +148,7 @@ export function expandSecrets(values: (string | undefined)[]): string[] {
 export function scrub(text: string, secrets: string[]): string {
   let out = text;
   for (const secret of secrets) out = out.split(secret).join("REDACTED");
-  return out.replaceAll(KEY_PATTERN, "$1:REDACTED");
+  return scrubPersonal(out.replaceAll(KEY_PATTERN, "$1:REDACTED"));
 }
 
 /** Redacts the auth payload's signed config, signature, key and token. */

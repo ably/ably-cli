@@ -11,6 +11,7 @@ import {
   checkAuthFrame,
   classifyClientFrame,
   readTerminalCassette,
+  scrub,
   startTerminalProxy,
   testId,
   type TerminalCassette,
@@ -193,6 +194,14 @@ describe("classifyClientFrame", () => {
     ).toBe("readline-control:complete");
     expect(classifyClientFrame("ls\r")).toBe("input");
     expect(classifyClientFrame("42")).toBe("input");
+  });
+});
+
+describe("scrub", () => {
+  it("removes emails and client locations from terminal text", () => {
+    expect(scrub('Email: jane@corp.io {"sourceIp":"203.0.113.9"}', [])).toBe(
+      'Email: user@example.com {"sourceIp":"REDACTED"}',
+    );
   });
 });
 

@@ -64,16 +64,20 @@ const SECRET_FIELDS = new Set([
   "token",
 ]);
 
+/** Masks emails and client IPs and locations anywhere in a string. */
+export function scrubPersonal(text: string): string {
+  return text
+    .replaceAll(NETWORK_PATTERN, "$1REDACTED")
+    .replaceAll(EMAIL_PATTERN, "user@example.com");
+}
+
 /** Masks key secrets, tokens, client IPs and locations, and emails (in any field) so cassettes can be committed. */
 export function redact(value: unknown, field?: string): unknown {
   if (typeof value === "string") {
     if (field === "email") return "user@example.com";
     if (field && SECRET_FIELDS.has(field)) return "REDACTED";
     if (field && NETWORK_FIELDS.includes(field)) return "REDACTED";
-    return value
-      .replace(KEY_PATTERN, "$1:REDACTED")
-      .replaceAll(NETWORK_PATTERN, "$1REDACTED")
-      .replaceAll(EMAIL_PATTERN, "user@example.com");
+    return scrubPersonal(value.replace(KEY_PATTERN, "$1:REDACTED"));
   }
   if (Array.isArray(value)) return value.map((v) => redact(v, field));
   if (value && typeof value === "object") {
