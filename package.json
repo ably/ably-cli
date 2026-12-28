@@ -215,5 +215,10 @@
   ],
   "publishConfig": {
     "access": "public"
+  },
+  "pnpm": {
+    "overrides": {
+      "@ably/pubsub-core": "3.4.1"
+    }
   }
 }
