@@ -49,10 +49,12 @@ describe("command-local --client-id flags", () => {
       if (!flag || flag === identityFlag) continue;
 
       targetCommands.push(command.id);
-      const instance = new (CommandClass as unknown as new (
-        argv: string[],
-        config: Config,
-      ) => ClientOptionsReader)([], config);
+      const instance = new (
+        CommandClass as unknown as new (
+          argv: string[],
+          config: Config,
+        ) => ClientOptionsReader
+      )([], config);
 
       const { clientId } = instance.getClientOptions({ "client-id": TARGET });
       if (clientId === TARGET) leaked.push(command.id);
