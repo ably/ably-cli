@@ -127,6 +127,7 @@ This document outlines the directory structure of the Ably CLI project.
 │   │   ├── base-command/       # AblyBaseCommand tests
 │   │   ├── commands/           # Command-level unit tests (mirrors src/commands/)
 │   │   ├── core/               # Core CLI functionality tests
+│   │   ├── examples/           # Tests for code under examples/ (mirrors examples/)
 │   │   ├── help/               # Help system tests
 │   │   ├── hooks/              # Hook tests
 │   │   ├── services/           # Service tests

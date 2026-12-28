@@ -28,7 +28,7 @@ Open http://localhost:5173 and enter your Ably API key when prompted.
 
 ### Terminal Server URL
 
-By default, the example connects to the public Ably terminal server at `wss://web-cli.ably.com`.
+By default, the example connects to the public Ably terminal server at `wss://web-cli-terminal.ably.com`.
 
 To connect to a local terminal server (e.g., when developing the terminal server itself):
 
@@ -39,13 +39,7 @@ To connect to a local terminal server (e.g., when developing the terminal server
 http://localhost:5173?serverUrl=ws://localhost:8080
 ```
 
-You can also set it via environment variable:
-
-```bash
-VITE_TERMINAL_SERVER_URL=ws://localhost:8080 pnpm dev
-```
-
-**Note**: The query parameter takes precedence over the environment variable.
+`serverUrl` is only honoured when the page is served from `localhost`, `127.0.0.1` or `[::1]`. Any other host ignores it, so a crafted link can't send a user's API key to another server.
 
 ## Authentication
 

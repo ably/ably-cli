@@ -6,6 +6,7 @@ import "./App.css";
 import { CliDrawer } from "./components/CliDrawer";
 import { AuthSettings } from "./components/AuthSettings";
 import { AuthScreen } from "./components/AuthScreen";
+import { isLoopbackHost, resolveWebSocketUrl } from "./lib/server-url";
 
 // Extend Window interface for CLI-specific properties
 interface CliWindow extends Window {
@@ -14,20 +15,12 @@ interface CliWindow extends Window {
   _sessionId?: string;
 }
 
-// Default WebSocket URL - use public endpoint for production, localhost for development
-const DEFAULT_PRODUCTION_WEBSOCKET_URL = "wss://web-cli-terminal.ably.com";
-const DEFAULT_DEVELOPMENT_WEBSOCKET_URL = "wss://web-cli-terminal.ably-dev.com";
-
-// Get WebSocket URL from query parameters only
-const getWebSocketUrl = () => {
-  const urlParams = new URLSearchParams(window.location.search);
-  const serverParam = urlParams.get("serverUrl");
-  if (serverParam) {
-    console.log(`[App.tsx] Found serverUrl param: ${serverParam}`);
-    return serverParam;
-  }
-  return isRunningCIMode() ? DEFAULT_DEVELOPMENT_WEBSOCKET_URL : DEFAULT_PRODUCTION_WEBSOCKET_URL;
-};
+const getWebSocketUrl = () =>
+  resolveWebSocketUrl({
+    search: window.location.search,
+    hostname: window.location.hostname,
+    ciMode: isRunningCIMode(),
+  });
 
 const isRunningCIMode = (): boolean => {
   return (window as CliWindow).__ABLY_CLI_CI_MODE__ === "true";
@@ -69,12 +62,7 @@ const getInitialCredentials = () => {
   const qsSignature = urlParams.get('signature');
 
   if (qsSignedConfig && qsSignature) {
-    // Security check: only allow query param auth in development/test environments
-    const isProduction = import.meta.env.PROD &&
-                        !window.location.hostname.includes('localhost') &&
-                        !window.location.hostname.includes('127.0.0.1');
-
-    if (isProduction) {
+    if (!isLoopbackHost(window.location.hostname)) {
       console.error('[App] Security Warning: Signed credentials in query parameters are not allowed in production.');
       console.error('[App] Credentials contain API keys that can leak through browser history, server logs, and shared URLs.');
       // Clear the sensitive query parameters from the URL
