@@ -127,8 +127,7 @@ export function resetClientIdentityCache(): void {
 }
 
 export type TokenIdentity =
-  | { kind: "jwt"; clientId: string | undefined }
-  | { kind: "opaque" };
+  { kind: "jwt"; clientId: string | undefined } | { kind: "opaque" };
 
 /**
  * The client ID a token is bound to. A JWT carries it in a readable claim; a

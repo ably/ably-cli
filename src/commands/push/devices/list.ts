@@ -115,8 +115,7 @@ export default class PushDevicesList extends AblyBaseCommand {
             `  ${formatLabel("Client ID")} ${formatClientId(device.clientId)}`,
           );
         const recipient = device.push.recipient as
-          | Record<string, unknown>
-          | undefined;
+          Record<string, unknown> | undefined;
         if (recipient?.transportType) {
           this.log(
             `  ${formatLabel("Transport")} ${escapeControlChars(recipient.transportType)}`,
