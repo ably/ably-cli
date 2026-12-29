@@ -51,6 +51,7 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
+          pnpm install --frozen-lockfile
           cd packages/react-web-cli
           pnpm install --frozen-lockfile
 
@@ -61,7 +62,9 @@ jobs:
         run: |
           cd packages/react-web-cli
           pnpm run build
-          pnpm publish --provenance --access public --no-git-checks
+          pnpm pack --out "$RUNNER_TEMP/package.tgz"
+          node ../../scripts/check-package-contents.mjs "$RUNNER_TEMP/package.tgz" .
+          pnpm publish "$RUNNER_TEMP/package.tgz" --provenance --access public --no-git-checks
 
       - name: Skip publish - version already exists
         if: steps.version-check.outputs.should-publish == 'false'

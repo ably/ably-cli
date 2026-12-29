@@ -14,6 +14,7 @@
   "scripts": {
     "build": "tsup src/index.ts --format cjs,esm --dts --clean",
     "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "prepublishOnly": "echo 'Releases are published by CI from a v* tag (CONTRIBUTING.md)' >&2; exit 1",
     "test": "vitest run --passWithNoTests",
     "test:debug": "vitest run --passWithNoTests --reporter verbose"
   },
