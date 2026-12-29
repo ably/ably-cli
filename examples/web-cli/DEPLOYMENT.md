@@ -50,7 +50,6 @@ To use custom Ably credentials in the deployed version, set these environment va
 
 - `VITE_ABLY_API_KEY`: Your Ably API key
 - `VITE_ABLY_ACCESS_TOKEN`: Your Ably access token (optional)
-- `VITE_TERMINAL_SERVER_URL`: Custom WebSocket server URL (optional, defaults to wss://web-cli.ably.com)
 
 ### Setting Environment Variables
 
@@ -83,7 +82,7 @@ The application includes xterm.js and its addons, which results in a larger bund
 ## URL Parameters
 
 The deployed app supports these URL parameters:
-- `?serverUrl=ws://localhost:8080` - Connect to a custom WebSocket server
+- `?serverUrl=ws://localhost:8080` - Connect to a custom WebSocket server (local only: ignored unless the app is served from `localhost`, `127.0.0.1` or `[::1]`)
 - `?apiKey=your-api-key` - Use a specific API key
 - `?accessToken=your-token` - Use a specific access token
 - `?mode=drawer` - Start in drawer mode instead of fullscreen

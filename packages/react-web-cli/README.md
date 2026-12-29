@@ -155,6 +155,7 @@ export default function handler(req, res) {
 - ⚠️ **Always** sign on your secure backend server
 - ✅ Signing secret must match the terminal server's configuration
 - ✅ Use HTTPS in production to protect API keys in transit
+- ⚠️ **Never** build `websocketUrl` from a query parameter or other user input: the terminal sends the user's API key to that server
 
 **Full implementation examples:**
 - See `examples/web-cli/` directory for complete working examples
