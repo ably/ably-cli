@@ -5,30 +5,32 @@ on:
     tags:
       - "v*"
 
+permissions: {}
+
+concurrency:
+  group: web-cli-release-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  release:
+  pack:
     runs-on: ubuntu-latest
-    concurrency:
-      group: web-cli-release-${{ github.ref }}
-      cancel-in-progress: true
     permissions:
-      contents: "write"
-      id-token: "write"
+      contents: read
+    outputs:
+      should-publish: ${{ steps.version-check.outputs.should-publish }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          submodules: true
+          persist-credentials: false
       - name: Set up pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 10 # Use pnpm version 10
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         with:
           node-version: "22.x" # Use Node.js 22.x
-          registry-url: "https://registry.npmjs.org/"
+          package-manager-cache: false # A poisoned cache could reach the published package
 
       # The version check is necessary because the web-cli is published as a separate package from the main CLI
       # and we can't guarantee a version bump every time the CLI releases.
@@ -41,32 +43,48 @@ jobs:
 
           if pnpm view @ably/react-web-cli@$VERSION > /dev/null 2>&1; then
             echo "Version $VERSION already exists on npm"
-            echo "should-publish=false" >> $GITHUB_OUTPUT
+            echo "should-publish=false" >> "$GITHUB_OUTPUT"
           else
             echo "Version $VERSION does not exist on npm, proceeding with publish"
-            echo "should-publish=true" >> $GITHUB_OUTPUT
+            echo "should-publish=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Install dependencies
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          pnpm install --frozen-lockfile
-          cd packages/react-web-cli
-          pnpm install --frozen-lockfile
-
-      - name: Publish
+      - name: Build, pack and check
         if: steps.version-check.outputs.should-publish == 'true'
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
+          pnpm install --frozen-lockfile
           cd packages/react-web-cli
           pnpm run build
           pnpm pack --out "$RUNNER_TEMP/package.tgz"
           node ../../scripts/check-package-contents.mjs "$RUNNER_TEMP/package.tgz" .
-          pnpm publish "$RUNNER_TEMP/package.tgz" --provenance --access public --no-git-checks
 
-      - name: Skip publish - version already exists
-        if: steps.version-check.outputs.should-publish == 'false'
-        run: |
-          echo "Skipping publish because the version already exists on npm"
+      - name: Upload the checked package
+        if: steps.version-check.outputs.should-publish == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: react-web-cli-package
+          path: ${{ runner.temp }}/package.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  # Runs no repo or dependency code, because this job is allowed to publish.
+  publish:
+    needs: pack
+    if: needs.pack.outputs.should-publish == 'true'
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      id-token: write # npm trusted publishing
+    steps:
+      - name: Download the checked package
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: react-web-cli-package
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.x" # Trusted publishing needs npm 11.5.1 or later
+          registry-url: "https://registry.npmjs.org/"
+          package-manager-cache: false
+      - name: Publish
+        run: npm publish ./package.tgz --access public --provenance --ignore-scripts
