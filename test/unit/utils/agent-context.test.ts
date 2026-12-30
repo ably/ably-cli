@@ -22,6 +22,17 @@ async function resolvedHeader(
   return agentContext.getAblyAgentHeader();
 }
 
+function setIsTTY(
+  stream: { isTTY?: boolean },
+  value: boolean | undefined,
+): void {
+  if (value === undefined) {
+    delete stream.isTTY;
+  } else {
+    stream.isTTY = value;
+  }
+}
+
 describe("agent context", function () {
   const version = getCliVersion();
 
@@ -184,6 +195,25 @@ describe("agent context", function () {
         'ABLY_TELEMETRY=log: would add "agent/claude interactive/false" to the Ably-Agent header. Nothing was added.',
       );
       expect(agentContext.getAblyAgentHeader()).toBe(`ably-cli/${version}`);
+    });
+
+    it("adds interactive/true when stdin and stdout are terminals", async function () {
+      const stdinIsTTY = process.stdin.isTTY;
+      const stdoutIsTTY = process.stdout.isTTY;
+      setIsTTY(process.stdin, true);
+      setIsTTY(process.stdout, true);
+
+      try {
+        expect(
+          await resolvedHeader({
+            CLAUDECODE: "1",
+            ABLY_CLI_NON_INTERACTIVE: "",
+          }),
+        ).toBe(`ably-cli/${version} agent/claude interactive/true`);
+      } finally {
+        setIsTTY(process.stdin, stdinIsTTY);
+        setIsTTY(process.stdout, stdoutIsTTY);
+      }
     });
 
     it("adds nothing and doesn't throw when agent detection fails", async function () {
