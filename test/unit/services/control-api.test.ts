@@ -7,6 +7,7 @@ import {
 import { ControlApi } from "../../../src/services/control-api.js";
 import { CommandError } from "../../../src/errors/command-error.js";
 import { getCliVersion } from "../../../src/utils/version.js";
+import { resolveAgentContextWith } from "../../helpers/agent-env.js";
 
 describe("ControlApi", function () {
   const accessToken = "test-access-token";
@@ -27,13 +28,23 @@ describe("ControlApi", function () {
   });
 
   describe("#constructor", function () {
-    it("should send the CLI's Ably-Agent header", async function () {
+    it("should send the CLI's Ably-Agent header with the agent context", async function () {
+      await resolveAgentContextWith({ CLAUDECODE: "1" });
+      const { ControlApi: ResolvedControlApi } =
+        await import("../../../src/services/control-api.js");
       const scope = nock("https://control.ably.test")
-        .matchHeader("Ably-Agent", `ably-cli/${getCliVersion()}`)
+        .matchHeader(
+          "Ably-Agent",
+          `ably-cli/${getCliVersion()} agent/claude interactive/false`,
+        )
         .get("/v1/me")
         .reply(200, { account: { id: "test-account-id" } });
 
-      await api.getMe();
+      try {
+        await new ResolvedControlApi({ accessToken, controlHost }).getMe();
+      } finally {
+        vi.unstubAllEnvs();
+      }
 
       expect(scope.isDone()).toBe(true);
     });

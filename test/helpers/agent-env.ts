@@ -21,6 +21,16 @@ const AGENT_ENV_VARS = [
   "REPL_ID",
 ];
 
+export async function resolveAgentContextWith(
+  overrides: Record<string, string>,
+): Promise<void> {
+  stubCleanAgentEnv(overrides);
+  vi.resetModules();
+  const { resolveAgentContext } =
+    await import("../../src/utils/agent-context.js");
+  await resolveAgentContext(vi.fn());
+}
+
 export function stubCleanAgentEnv(
   overrides: Record<string, string> = {},
 ): void {

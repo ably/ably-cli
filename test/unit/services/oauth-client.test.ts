@@ -1,7 +1,8 @@
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import nock from "nock";
 import { OAuthClient } from "../../../src/services/oauth-client.js";
 import { getCliVersion } from "../../../src/utils/version.js";
+import { resolveAgentContextWith } from "../../helpers/agent-env.js";
 
 describe("OAuthClient", () => {
   beforeEach(() => {
@@ -62,7 +63,18 @@ describe("OAuthClient", () => {
   });
 
   describe("Ably-Agent header", () => {
-    const agent = `ably-cli/${getCliVersion()}`;
+    const agent = `ably-cli/${getCliVersion()} agent/claude interactive/false`;
+    let ResolvedOAuthClient: typeof OAuthClient;
+
+    beforeEach(async () => {
+      await resolveAgentContextWith({ CLAUDECODE: "1" });
+      ({ OAuthClient: ResolvedOAuthClient } =
+        await import("../../../src/services/oauth-client.js"));
+    });
+
+    afterEach(() => {
+      vi.unstubAllEnvs();
+    });
     const tokenResponse = {
       access_token: "at",
       expires_in: 3600,
@@ -76,7 +88,7 @@ describe("OAuthClient", () => {
         .post("/oauth/authorize_device")
         .reply(200, { device_code: "dc", user_code: "ABCD-1234" });
 
-      await new OAuthClient().requestDeviceCode();
+      await new ResolvedOAuthClient().requestDeviceCode();
 
       expect(scope.isDone()).toBe(true);
     });
@@ -87,7 +99,7 @@ describe("OAuthClient", () => {
         .post("/oauth/token")
         .reply(200, tokenResponse);
 
-      await new OAuthClient().pollForToken("dc", 0.01, 10);
+      await new ResolvedOAuthClient().pollForToken("dc", 0.01, 10);
 
       expect(scope.isDone()).toBe(true);
     });
@@ -98,7 +110,7 @@ describe("OAuthClient", () => {
         .post("/oauth/token")
         .reply(200, tokenResponse);
 
-      await new OAuthClient().refreshAccessToken("rt");
+      await new ResolvedOAuthClient().refreshAccessToken("rt");
 
       expect(scope.isDone()).toBe(true);
     });
@@ -109,7 +121,7 @@ describe("OAuthClient", () => {
         .post("/oauth/revoke")
         .reply(200);
 
-      await new OAuthClient().revokeToken("at");
+      await new ResolvedOAuthClient().revokeToken("at");
 
       expect(scope.isDone()).toBe(true);
     });
