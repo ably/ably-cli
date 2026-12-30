@@ -299,4 +299,11 @@ export default [
       "n/no-missing-import": "off",
     },
   },
+  {
+    // The rule can't resolve a .mjs import from TypeScript; Vitest fails if it is missing
+    files: ["test/unit/package/**/*.ts"],
+    rules: {
+      "n/no-missing-import": "off",
+    },
+  },
 ];

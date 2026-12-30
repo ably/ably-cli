@@ -77,3 +77,9 @@ jobs:
         env:
           E2E_ABLY_API_KEY: ${{ secrets.E2E_ABLY_API_KEY }}
           E2E_ABLY_ACCESS_TOKEN: ${{ secrets.E2E_ABLY_ABLY_ACCESS_TOKEN }}
+
+      # Last, because packing deletes oclif.manifest.json, which the tests read.
+      - name: Check package contents
+        run: |
+          pnpm pack --out "$RUNNER_TEMP/package.tgz"
+          pnpm check:package "$RUNNER_TEMP/package.tgz"
