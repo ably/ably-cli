@@ -354,11 +354,11 @@ const ABLY_TELEMETRY = new EnvVarEntry(
     new DetailSection("What is sent", [
       {
         kind: "paragraph",
-        text: "By default the CLI adds `agent/<name>` when it runs under a coding agent such as Claude Code, Cursor, Codex or Gemini CLI, and `interactive/true` or `interactive/false`, for example `ably-cli/2.0.1 agent/claude interactive/false`. No prompts, file contents, paths or other environment variable values are sent.",
+        text: "By default the CLI adds `agent/<name>` when it runs under a coding agent such as Claude Code, Cursor, Codex or Gemini CLI, and `interactive/true` or `interactive/false`, for example `ably-cli/2.0.1 agent/claude interactive/false`. Commands that use an Ably SDK also send the SDK and Node.js versions, as they did before. The two fields never include prompts, file contents, paths or other environment variable values.",
       },
       {
         kind: "note",
-        text: "With `false`, or any value other than `true`, `1` or `log`, only `ably-cli/<version>` is sent. `DO_NOT_TRACK` set to any value other than `0` or `false` does the same. With `log` the CLI prints the fields it would add to stderr and sends only `ably-cli/<version>`.",
+        text: "With `false`, or any value other than `true`, `1` or `log`, the two fields are left out. `DO_NOT_TRACK` set to any value other than `0` or `false` does the same. With `log` the CLI prints the fields it would add to stderr and leaves them out.",
       },
     ]),
   ],
