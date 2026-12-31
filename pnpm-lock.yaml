@@ -56,6 +56,9 @@ importers:
       '@oclif/plugin-warn-if-update-available':
         specifier: ^3.1.63
         version: 3.1.63
+      '@vercel/detect-agent':
+        specifier: ^2.0.2
+        version: 2.0.2
       '@xterm/addon-fit':
         specifier: ^0.11.0
         version: 0.11.0
@@ -2414,6 +2417,10 @@ packages:
 
   '@vercel/build-utils@13.21.0':
     resolution: {integrity: sha512-A1vtlzFYbjvxRxhnt94LUxrn9JVX2EuXALi/NFyxNA1M51eGQwI5LZaroNlgIRXdx7LCJxBQEUMKc1fi0aqU/g==}
+
+  '@vercel/detect-agent@2.0.2':
+    resolution: {integrity: sha512-lVEvgx0uSxU/o3MYUR4TXNV2aAlGc3udQ7V8CY6jkAcQ22a2rYa+HEcjWy2ZEMECLEIKiGnG1dLW6SnEIHv1jQ==}
+    engines: {node: '>= 22'}
 
   '@vercel/error-utils@2.1.0':
     resolution: {integrity: sha512-DiJcXBOB9N6QM4d7hYPM9Ck/AUjzBl58XNQPxS74o7CuvIanjzrGgygP/70VsyEASeIJMazk1LrhwcNTR/eZGQ==}
@@ -8211,6 +8218,8 @@ snapshots:
       '@vercel/python-analysis': 0.11.1
       cjs-module-lexer: 1.2.3
       es-module-lexer: 1.5.0
+
+  '@vercel/detect-agent@2.0.2': {}
 
   '@vercel/error-utils@2.1.0': {}
 

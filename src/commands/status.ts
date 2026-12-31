@@ -6,7 +6,7 @@ import ora from "ora";
 import { AblyBaseCommand } from "../base-command.js";
 import { coreGlobalFlags } from "../flags.js";
 import openUrl from "../utils/open-url.js";
-import { getAgentName, getCliVersion } from "../utils/version.js";
+import { getAblyAgentHeader } from "../utils/agent-context.js";
 
 interface StatusResponse {
   status?: boolean;
@@ -48,7 +48,7 @@ export default class StatusCommand extends AblyBaseCommand {
     try {
       const response = await fetch("https://ably.com/status/up.json", {
         headers: {
-          "Ably-Agent": `${getAgentName()}/${getCliVersion()}`,
+          "Ably-Agent": getAblyAgentHeader(),
         },
       });
       const data = (await response.json()) as StatusResponse;
