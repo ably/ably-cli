@@ -268,6 +268,21 @@ export default class ChannelsPublish extends AblyBaseCommand {
           `Error publishing message ${messageIndex}: ${errorMsg}`,
           { error: errorMsg, index: messageIndex },
         );
+        if (count === 1) {
+          // Nothing was published and there is nothing left to send, so keep
+          // the per-message result in JSON output and exit with an error.
+          this.logFinalSummary(
+            flags,
+            count,
+            publishedCount,
+            errorCount,
+            results,
+            args,
+          );
+          this.fail(error, flags, "channelPublish", {
+            channel: args.channelName,
+          });
+        }
         if (!this.shouldSuppressOutput(flags)) {
           this.logWarning(
             `Error publishing message ${messageIndex}: ${errorMsg}`,

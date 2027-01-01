@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { runCommand } from "@oclif/test";
 import { getMockAblyRealtime } from "../../../helpers/mock-ably-realtime.js";
 import { getMockAblyRest } from "../../../helpers/mock-ably-rest.js";
+import { parseNdjsonLines } from "../../../helpers/ndjson.js";
 import {
   standardHelpTests,
   standardArgValidationTests,
@@ -473,7 +474,7 @@ describe("ChannelsPublish", function () {
       const channel = restMock.channels._getChannel("test-channel");
       channel.publish.mockRejectedValue(new Error("REST API Error"));
 
-      const { stdout, stderr } = await runCommand(
+      const { error } = await runCommand(
         [
           "channels:publish",
           "test-channel",
@@ -485,9 +486,8 @@ describe("ChannelsPublish", function () {
       );
 
       expect(channel.publish).toHaveBeenCalled();
-      // Error should be shown somewhere in output
-      const output = stdout + stderr;
-      expect(output).toMatch(/error|fail/i);
+      expect(error?.message).toContain("REST API Error");
+      expect(error?.oclif?.exit).toBeGreaterThan(0);
     });
 
     it("should handle API errors during Realtime publish", async function () {
@@ -495,7 +495,7 @@ describe("ChannelsPublish", function () {
       const channel = realtimeMock.channels._getChannel("test-channel");
       channel.publish.mockRejectedValue(new Error("Realtime API Error"));
 
-      const { stdout, stderr } = await runCommand(
+      const { error } = await runCommand(
         [
           "channels:publish",
           "test-channel",
@@ -507,9 +507,41 @@ describe("ChannelsPublish", function () {
       );
 
       expect(channel.publish).toHaveBeenCalled();
-      // Error should be shown somewhere in output
-      const output = stdout + stderr;
-      expect(output).toMatch(/error|fail/i);
+      expect(error?.message).toContain("Realtime API Error");
+      expect(error?.oclif?.exit).toBeGreaterThan(0);
+    });
+
+    it("should keep the per-message result and exit non-zero in JSON mode", async function () {
+      const restMock = getMockAblyRest();
+      const channel = restMock.channels._getChannel("test-channel");
+      channel.publish.mockRejectedValue(
+        Object.assign(new Error("Channel denied access"), {
+          code: 40160,
+          statusCode: 401,
+        }),
+      );
+
+      const { stdout, error } = await runCommand(
+        ["channels:publish", "test-channel", "hello", "--json"],
+        import.meta.url,
+      );
+
+      expect(error?.oclif?.exit).toBe(1);
+
+      const records = parseNdjsonLines(stdout);
+      const result = records.find((r) => r.type === "result");
+      expect(result?.publish).toMatchObject({
+        allSucceeded: false,
+        errors: 1,
+        published: 0,
+        results: [{ success: false, error: { code: 40160 } }],
+      });
+      const failure = records.find((r) => r.type === "error");
+      expect(failure).toMatchObject({
+        success: false,
+        channel: "test-channel",
+        error: { code: 40160, statusCode: 401 },
+      });
     });
 
     it("should continue publishing remaining messages on error", async function () {
