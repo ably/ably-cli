@@ -535,7 +535,9 @@ describe("Control API E2E Workflow Tests", () => {
           { env: { ABLY_API_KEY: fullKey } },
         );
 
-        // `channels publish` reports per-message errors inline, not via fail().
+        expect(postRevokePublish.exitCode).toBe(1);
+
+        // The per-message result is still reported alongside the error.
         const result = parseNdjsonLines(postRevokePublish.stdout).find(
           (r) => r.type === "result",
         ) as Record<string, unknown>;

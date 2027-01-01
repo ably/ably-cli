@@ -21,7 +21,7 @@ describe.skipIf(SHOULD_SKIP_CONTROL_E2E)(
         "e2e-capability-scoping",
       ));
 
-      // Create a key with publish-only capability scoped to "allowed-*"
+      // Create a key with publish-only capability scoped to "allowed:*"
       const createKey = await runCommand(
         [
           "auth",
@@ -31,7 +31,7 @@ describe.skipIf(SHOULD_SKIP_CONTROL_E2E)(
           "--app",
           testAppId,
           "--capabilities",
-          '{"allowed-*":["publish"]}',
+          '{"allowed:*":["publish"]}',
           "--json",
         ],
         {
@@ -54,7 +54,10 @@ describe.skipIf(SHOULD_SKIP_CONTROL_E2E)(
       await teardownApp?.();
     });
 
-    it(
+    // Capability wildcards only replace whole ":" segments, so the "allowed-*"
+    // key this was recorded with got a 401 here. Replay can run this test again
+    // once it is re-recorded with "allowed:*".
+    it.skipIf(process.env.E2E_MODE !== "record")(
       "should allow publish on a channel matching the key's resource scope",
       { timeout: 30000 },
       async () => {
@@ -66,7 +69,7 @@ describe.skipIf(SHOULD_SKIP_CONTROL_E2E)(
           [
             "channels",
             "publish",
-            "allowed-scope-test",
+            "allowed:scope-test",
             "hello-scoped",
             "--json",
           ],
@@ -100,7 +103,9 @@ describe.skipIf(SHOULD_SKIP_CONTROL_E2E)(
           { env: { ABLY_API_KEY: publishOnlyKey } },
         );
 
-        // `channels publish` reports per-message errors inline, not via fail().
+        expect(publishResult.exitCode).toBe(1);
+
+        // The per-message result is still reported alongside the error.
         const result = parseAllJsonRecords(
           stripAnsi(publishResult.stdout),
         ).find((r) => r.type === "result") as Record<string, unknown>;
