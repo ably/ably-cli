@@ -4,16 +4,10 @@ import chalk from "chalk";
 import { AblyBaseCommand } from "../../base-command.js";
 import { CommandError } from "../../errors/command-error.js";
 import { productApiFlags } from "../../flags.js";
+import { prepareMessageFromInput } from "../../utils/message.js";
 import { formatResource } from "../../utils/output.js";
 
 // Define interfaces for the batch-publish command
-interface BatchMessage {
-  name?: string;
-  data?: unknown;
-  encoding?: string;
-  [key: string]: unknown;
-}
-
 interface BatchResponseItem {
   channel: string;
   messageId?: string;
@@ -31,12 +25,6 @@ interface ErrorInfo {
     [key: string]: unknown;
   };
   batchResponse?: BatchResponseItem[];
-  [key: string]: unknown;
-}
-
-interface MessageData {
-  name?: string;
-  data?: unknown;
   [key: string]: unknown;
 }
 
@@ -151,39 +139,7 @@ export default class ChannelsBatchPublish extends AblyBaseCommand {
           );
         }
 
-        // Parse the message
-        let messageData: MessageData;
-        try {
-          messageData = JSON.parse(args.message) as MessageData;
-        } catch {
-          // If parsing fails, use the raw message as data
-          messageData = { data: args.message };
-        }
-
-        // Prepare the message
-        const message: BatchMessage = {};
-
-        // If name is provided in flags, use it. Otherwise, check if it's in the message data
-        if (flags.name) {
-          message.name = flags.name;
-        } else if (messageData.name) {
-          message.name = messageData.name;
-          // Remove the name from the data to avoid duplication
-          delete messageData.name;
-        }
-
-        // If data is explicitly provided in the message, use it
-        if ("data" in messageData) {
-          message.data = messageData.data;
-        } else {
-          // Otherwise use the entire messageData as the data
-          message.data = messageData;
-        }
-
-        // Add encoding if provided
-        if (flags.encoding) {
-          message.encoding = flags.encoding;
-        }
+        const message = prepareMessageFromInput(args.message, flags);
 
         // Create the batch spec
         batchContent = {

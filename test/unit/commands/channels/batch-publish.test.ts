@@ -189,6 +189,51 @@ describe("channels:batch-publish command", () => {
       );
     });
 
+    it("should include extras from the message JSON", async () => {
+      const mock = getMockAblyRest();
+
+      const { error } = await runCommand(
+        [
+          "channels:batch-publish",
+          "--channels",
+          "channel1,channel2",
+          '{"name":"evt","data":"test","extras":{"headers":{"key":"value"}}}',
+        ],
+        import.meta.url,
+      );
+
+      expect(error).toBeUndefined();
+      expect(mock.request).toHaveBeenCalledWith("post", "/messages", 2, null, {
+        channels: ["channel1", "channel2"],
+        messages: {
+          name: "evt",
+          data: "test",
+          extras: { headers: { key: "value" } },
+        },
+      });
+    });
+
+    it.each([
+      ["a number", "42", 42],
+      ["null", "null", null],
+      ["an array", "[1,2]", [1, 2]],
+      ["plain text", "hello", "hello"],
+      ["an object without a data key", '{"text":"hi"}', { text: "hi" }],
+    ])("should publish %s as the message data", async (_, input, data) => {
+      const mock = getMockAblyRest();
+
+      const { error } = await runCommand(
+        ["channels:batch-publish", "--channels", "channel1", input],
+        import.meta.url,
+      );
+
+      expect(error).toBeUndefined();
+      expect(mock.request).toHaveBeenCalledWith("post", "/messages", 2, null, {
+        channels: ["channel1"],
+        messages: { data },
+      });
+    });
+
     it("should output JSON format when --json flag is used", async () => {
       const { stdout, error } = await runCommand(
         [
